@@ -2,10 +2,21 @@ import { useState } from 'react'
 import { Outlet, Route, Routes } from 'react-router-dom'
 import Footer from './components/Footer'
 import Navbar from './components/Navbar'
+import { AdminProvider } from './context/AdminContext'
 import { CustomerProvider } from './context/CustomerContext'
 import { ProviderProvider } from './context/ProviderContext'
 import Home from './pages/Home'
 import Login from './pages/Login'
+import AdminApprovals from './pages/admin/AdminApprovals'
+import AdminBookings from './pages/admin/AdminBookings'
+import AdminCategories from './pages/admin/AdminCategories'
+import AdminComplaints from './pages/admin/AdminComplaints'
+import AdminCustomers from './pages/admin/AdminCustomers'
+import AdminLayout from './pages/admin/AdminLayout'
+import AdminNotifications from './pages/admin/AdminNotifications'
+import AdminOverview from './pages/admin/AdminOverview'
+import AdminProviders from './pages/admin/AdminProviders'
+import AdminStatistics from './pages/admin/AdminStatistics'
 import CustomerBookingDetail from './pages/customer/CustomerBookingDetail'
 import CustomerBookings from './pages/customer/CustomerBookings'
 import CustomerBrowse from './pages/customer/CustomerBrowse'
@@ -43,42 +54,56 @@ export default function App() {
   return (
     <CustomerProvider>
       <ProviderProvider>
-        <Routes>
-          <Route element={<PublicLayout onSelectCategory={setSelectedCategory} />}>
-            <Route
-              path="/"
-              element={
-                <Home
-                  selectedCategory={selectedCategory}
-                  onSelectCategory={setSelectedCategory}
-                />
-              }
-            />
-            <Route path="/login" element={<Login />} />
-          </Route>
+        <AdminProvider>
+          <Routes>
+            <Route element={<PublicLayout onSelectCategory={setSelectedCategory} />}>
+              <Route
+                path="/"
+                element={
+                  <Home
+                    selectedCategory={selectedCategory}
+                    onSelectCategory={setSelectedCategory}
+                  />
+                }
+              />
+              <Route path="/login" element={<Login />} />
+            </Route>
 
-          <Route path="/customer" element={<CustomerLayout />}>
-            <Route index element={<CustomerOverview />} />
-            <Route path="browse" element={<CustomerBrowse />} />
-            <Route path="providers" element={<CustomerProviders />} />
-            <Route path="bookings" element={<CustomerBookings />} />
-            <Route path="bookings/:id" element={<CustomerBookingDetail />} />
-            <Route path="history" element={<CustomerHistory />} />
-            <Route path="reviews" element={<CustomerReviews />} />
-            <Route path="notifications" element={<CustomerNotifications />} />
-            <Route path="profile" element={<CustomerProfile />} />
-          </Route>
+            <Route path="/customer" element={<CustomerLayout />}>
+              <Route index element={<CustomerOverview />} />
+              <Route path="browse" element={<CustomerBrowse />} />
+              <Route path="providers" element={<CustomerProviders />} />
+              <Route path="bookings" element={<CustomerBookings />} />
+              <Route path="bookings/:id" element={<CustomerBookingDetail />} />
+              <Route path="history" element={<CustomerHistory />} />
+              <Route path="reviews" element={<CustomerReviews />} />
+              <Route path="notifications" element={<CustomerNotifications />} />
+              <Route path="profile" element={<CustomerProfile />} />
+            </Route>
 
-          <Route path="/provider" element={<ProviderLayout />}>
-            <Route index element={<ProviderOverview />} />
-            <Route path="services" element={<ProviderServices />} />
-            <Route path="requests" element={<ProviderRequests />} />
-            <Route path="availability" element={<ProviderAvailability />} />
-            <Route path="reviews" element={<ProviderReviews />} />
-            <Route path="notifications" element={<ProviderNotifications />} />
-            <Route path="profile" element={<ProviderProfile />} />
-          </Route>
-        </Routes>
+            <Route path="/provider" element={<ProviderLayout />}>
+              <Route index element={<ProviderOverview />} />
+              <Route path="services" element={<ProviderServices />} />
+              <Route path="requests" element={<ProviderRequests />} />
+              <Route path="availability" element={<ProviderAvailability />} />
+              <Route path="reviews" element={<ProviderReviews />} />
+              <Route path="notifications" element={<ProviderNotifications />} />
+              <Route path="profile" element={<ProviderProfile />} />
+            </Route>
+
+            <Route path="/admin" element={<AdminLayout />}>
+              <Route index element={<AdminOverview />} />
+              <Route path="customers" element={<AdminCustomers />} />
+              <Route path="providers" element={<AdminProviders />} />
+              <Route path="approvals" element={<AdminApprovals />} />
+              <Route path="categories" element={<AdminCategories />} />
+              <Route path="bookings" element={<AdminBookings />} />
+              <Route path="complaints" element={<AdminComplaints />} />
+              <Route path="statistics" element={<AdminStatistics />} />
+              <Route path="notifications" element={<AdminNotifications />} />
+            </Route>
+          </Routes>
+        </AdminProvider>
       </ProviderProvider>
     </CustomerProvider>
   )

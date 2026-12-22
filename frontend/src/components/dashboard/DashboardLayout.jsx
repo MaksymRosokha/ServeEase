@@ -157,6 +157,7 @@ export default function DashboardLayout({
               >
                 <option value="customer">Customer</option>
                 <option value="provider">Provider</option>
+                <option value="admin">Admin</option>
               </select>
             </label>
 

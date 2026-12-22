@@ -244,10 +244,11 @@ export default function Login() {
               {isRegister ? 'Create account (preview)' : 'Log in (preview)'}
             </button>
 
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-3 gap-2">
               {[
                 { role: 'customer', label: 'Customer' },
                 { role: 'provider', label: 'Provider' },
+                { role: 'admin', label: 'Admin' },
               ].map((item) => (
                 <button
                   key={item.role}

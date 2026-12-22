@@ -607,3 +607,143 @@ export const INITIAL_PROVIDER_SLOTS = (() => {
   }
   return active
 })()
+
+// ==================== ADMIN MOCK DATA ====================
+
+export const ADMIN_USER = {
+  id: 99,
+  name: 'Claire Adams',
+  email: 'admin@serveease.example',
+  role: 'ADMIN',
+}
+
+export const INITIAL_ADMIN_CUSTOMERS = [
+  { id: 1, name: 'Emily Stone', email: 'emily.stone@example.com', area: 'Downtown', bookings: 5, joined: '14 Mar 2025', is_active: true },
+  { id: 2, name: 'Ryan Cooper', email: 'ryan.cooper@example.com', area: 'Westside', bookings: 2, joined: '09 Jan 2026', is_active: true },
+  { id: 3, name: 'Olivia Martin', email: 'olivia.martin@example.com', area: 'Oakridge', bookings: 7, joined: '22 Jul 2025', is_active: true },
+  { id: 4, name: 'Ethan Clark', email: 'ethan.clark@example.com', area: 'Downtown', bookings: 3, joined: '02 Nov 2025', is_active: true },
+  { id: 5, name: 'Sophie Turner', email: 'sophie.turner@example.com', area: 'Midtown', bookings: 4, joined: '18 May 2026', is_active: true },
+  { id: 6, name: 'Nathan Hill', email: 'nathan.hill@example.com', area: 'Riverside', bookings: 1, joined: '30 Aug 2026', is_active: false },
+]
+
+export const INITIAL_ADMIN_PROVIDERS = [
+  { id: 'james-miller', name: 'James Miller', specialty: 'Master electrician', area: 'Downtown', rating: 4.9, jobs: 612, approval_status: 'APPROVED', is_active: true },
+  { id: 'david-brooks', name: 'David Brooks', specialty: 'Plumbing specialist', area: 'Midtown', rating: 4.8, jobs: 489, approval_status: 'APPROVED', is_active: true },
+  { id: 'daniel-carter', name: 'Daniel Carter', specialty: 'Home cleaning lead', area: 'Westside', rating: 4.9, jobs: 874, approval_status: 'APPROVED', is_active: true },
+  { id: 'michael-bennett', name: 'Michael Bennett', specialty: 'Appliance technician', area: 'Oakridge', rating: 4.8, jobs: 355, approval_status: 'APPROVED', is_active: true },
+  { id: 'robert-hayes', name: 'Robert Hayes', specialty: 'Painting contractor', area: 'Northside', rating: 4.8, jobs: 208, approval_status: 'APPROVED', is_active: true },
+  { id: 'thomas-walker', name: 'Thomas Walker', specialty: 'Garden caretaker', area: 'Riverside', rating: 4.9, jobs: 194, approval_status: 'APPROVED', is_active: true },
+  { id: 'samuel-scott', name: 'Samuel Scott', specialty: 'Electrician', area: 'Eastgate', rating: 0, jobs: 0, approval_status: 'PENDING', is_active: true },
+  { id: 'hannah-price', name: 'Hannah Price', specialty: 'Cleaning specialist', area: 'Midtown', rating: 0, jobs: 0, approval_status: 'PENDING', is_active: true },
+]
+
+export const INITIAL_ADMIN_APPROVALS = [
+  {
+    id: 'samuel-scott',
+    name: 'Samuel Scott',
+    trade: 'Electrician',
+    area: 'Eastgate',
+    experience: "5 years' experience",
+    bio: 'Residential and small-office electrical maintenance, panels, and lighting upgrades.',
+    image: heroElectrician,
+    imagePosition: 'object-[78%_20%]',
+    docs: { identity: false, certificate: false, address: false },
+  },
+  {
+    id: 'hannah-price',
+    name: 'Hannah Price',
+    trade: 'Home cleaning',
+    area: 'Midtown',
+    experience: "4 years' experience",
+    bio: 'Careful, eco-friendly apartment and move-in deep cleaning services.',
+    image: tradeCleaning,
+    imagePosition: 'object-center',
+    docs: { identity: false, certificate: false, address: false },
+  },
+]
+
+export const INITIAL_ADMIN_CATEGORIES = [
+  { id: 1, name: 'Electrical', description: 'Wiring, fittings, fault finding and safety checks.', serviceCount: 2, is_active: true, image: heroElectrician, imagePosition: 'object-[78%_30%]' },
+  { id: 2, name: 'Plumbing', description: 'Leaks, blockages, installations and water heaters.', serviceCount: 2, is_active: true, iconType: 'plumbing' },
+  { id: 3, name: 'Home cleaning', description: 'Deep cleans, regular upkeep and move-in resets.', serviceCount: 2, is_active: true, image: tradeCleaning },
+  { id: 4, name: 'Appliance repair', description: 'Washers, refrigerators, ovens and dishwashers.', serviceCount: 2, is_active: true, image: tradeAppliance },
+  { id: 5, name: 'Painting', description: 'Single walls to whole homes, with tidy finishing.', serviceCount: 1, is_active: true, iconType: 'painting' },
+  { id: 6, name: 'Garden care', description: 'Hedge trimming, pruning and seasonal tidy-ups.', serviceCount: 1, is_active: true, image: tradeGarden },
+]
+
+export const INITIAL_ADMIN_BOOKINGS = [
+  { id: 'SE-2481', customer: 'Emily Stone', provider: 'James Miller', category: 'Electrical', service: 'Home wiring safety check', date: '23 Dec 2026', amount: 180, status: 'IN_PROGRESS' },
+  { id: 'SE-2476', customer: 'Emily Stone', provider: 'Daniel Carter', category: 'Home cleaning', service: 'Apartment deep cleaning', date: '27 Dec 2026', amount: 220, status: 'ACCEPTED' },
+  { id: 'SE-2470', customer: 'Ryan Cooper', provider: 'James Miller', category: 'Electrical', service: 'Socket and light installation', date: '26 Dec 2026', amount: 150, status: 'REQUESTED' },
+  { id: 'SE-2469', customer: 'Olivia Martin', provider: 'James Miller', category: 'Electrical', service: 'Home wiring safety check', date: '26 Dec 2026', amount: 180, status: 'REQUESTED' },
+  { id: 'SE-2455', customer: 'Emily Stone', provider: 'David Brooks', category: 'Plumbing', service: 'Tap and leak repair', date: '04 Dec 2026', amount: 120, status: 'COMPLETED' },
+  { id: 'SE-2431', customer: 'Emily Stone', provider: 'Michael Bennett', category: 'Appliance repair', service: 'Washing machine repair', date: '18 Nov 2026', amount: 160, status: 'COMPLETED' },
+  { id: 'SE-2417', customer: 'Ethan Clark', provider: 'James Miller', category: 'Electrical', service: 'Socket and light installation', date: '11 Nov 2026', amount: 150, status: 'COMPLETED' },
+  { id: 'SE-2390', customer: 'Emily Stone', provider: 'Thomas Walker', category: 'Garden care', service: 'Hedge trimming & garden care', date: '27 Oct 2026', amount: 190, status: 'CANCELLED' },
+]
+
+export const INITIAL_ADMIN_COMPLAINTS = [
+  {
+    id: 'C-108',
+    bookingId: 'SE-2390',
+    customer: 'Emily Stone',
+    title: 'Cancellation notice dispute',
+    description: 'Customer requested clarification about cancellation timing on booking SE-2390.',
+    priority: 'HIGH',
+    status: 'OPEN',
+    admin_note: '',
+  },
+  {
+    id: 'C-104',
+    bookingId: 'SE-2431',
+    customer: 'Emily Stone',
+    title: 'Invoice missing part details',
+    description: 'Requested itemized breakdown for the replacement drain pump seal.',
+    priority: 'LOW',
+    status: 'INVESTIGATING',
+    admin_note: 'Waiting for provider to upload receipt copy.',
+  },
+  {
+    id: 'C-097',
+    bookingId: 'SE-2417',
+    customer: 'Ethan Clark',
+    title: 'Arrived later than slot',
+    description: 'Provider arrived 25 minutes past the scheduled window due to traffic.',
+    priority: 'MEDIUM',
+    status: 'RESOLVED',
+    admin_note: 'Confirmed with provider and thanked customer for reporting.',
+  },
+]
+
+export const ADMIN_MONTHLY_STATS = [
+  { month: 'Jul', bookings: 642, gbv: 98400 },
+  { month: 'Aug', bookings: 702, gbv: 109200 },
+  { month: 'Sep', bookings: 685, gbv: 106800 },
+  { month: 'Oct', bookings: 814, gbv: 128500 },
+  { month: 'Nov', bookings: 906, gbv: 144200 },
+  { month: 'Dec', bookings: 968, gbv: 156800 },
+]
+
+export const INITIAL_ADMIN_NOTIFICATIONS = [
+  {
+    id: 401,
+    title: 'New provider application',
+    message: 'Samuel Scott applied to offer electrical services in Eastgate.',
+    timeAgo: '18 min ago',
+    is_read: false,
+  },
+  {
+    id: 402,
+    title: 'New complaint filed',
+    message: 'Emily Stone opened complaint C-108 about booking SE-2390.',
+    timeAgo: '2 hours ago',
+    is_read: false,
+  },
+  {
+    id: 403,
+    title: 'Pending approval reminder',
+    message: 'Hannah Price is waiting for document review.',
+    timeAgo: 'Yesterday',
+    is_read: true,
+  },
+]
