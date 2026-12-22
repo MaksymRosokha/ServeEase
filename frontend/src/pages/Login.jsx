@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 
 const INITIAL_FORM = {
   name: '',
@@ -11,6 +11,7 @@ const INITIAL_FORM = {
 }
 
 export default function Login() {
+  const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const isRegister = searchParams.get('mode') === 'register'
   const initialRole = searchParams.get('role') === 'PROVIDER' ? 'PROVIDER' : 'CUSTOMER'
@@ -241,6 +242,14 @@ export default function Login() {
               className="btn-brand-glow mt-2 w-full cursor-pointer rounded-full bg-brand-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-600"
             >
               {isRegister ? 'Create account (preview)' : 'Log in (preview)'}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => navigate('/customer')}
+              className="w-full cursor-pointer rounded-full border border-slate-200 px-6 py-2.5 text-xs font-semibold text-navy-900 transition hover:bg-slate-50"
+            >
+              Open Customer Dashboard (demo)
             </button>
           </form>
         )}

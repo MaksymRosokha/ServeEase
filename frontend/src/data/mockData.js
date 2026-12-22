@@ -244,3 +244,168 @@ export const FAQS = [
 ]
 
 export const DEMO_SLOTS = ['09:00', '11:30', '14:00', '16:30', '17:30']
+
+export const INITIAL_CUSTOMER_USER = {
+  id: 1,
+  name: 'Emily Stone',
+  email: 'emily.stone@example.com',
+  phone: '+1 (555) 234-8910',
+  role: 'CUSTOMER',
+  is_active: true,
+  address: '42 Oak Street, Apt 5, Downtown',
+  preferences: {
+    bookingUpdates: true,
+    visitReminders: true,
+    productNews: false,
+  },
+}
+
+export const INITIAL_CUSTOMER_BOOKINGS = [
+  {
+    id: 'SE-2481',
+    serviceId: 1,
+    serviceTitle: 'Home wiring safety check',
+    category: 'Electrical',
+    provider: 'James Miller',
+    providerSpecialty: 'Master electrician, Downtown',
+    date: '23 Dec 2026',
+    time: '17:30',
+    amount: 180,
+    status: 'IN_PROGRESS',
+    address: '42 Oak Street, Apt 5, Downtown',
+    notes: 'Check kitchen sockets and main breaker panel.',
+    image: heroElectrician,
+    statusHistory: [
+      { to_status: 'REQUESTED', changed_by: 'Emily Stone', changed_at: '22 Dec 2026, 10:15' },
+      { to_status: 'ACCEPTED', changed_by: 'James Miller', changed_at: '22 Dec 2026, 10:42' },
+      { to_status: 'IN_PROGRESS', changed_by: 'James Miller', changed_at: '23 Dec 2026, 17:25' },
+    ],
+  },
+  {
+    id: 'SE-2476',
+    serviceId: 4,
+    serviceTitle: 'Apartment deep cleaning',
+    category: 'Home cleaning',
+    provider: 'Daniel Carter',
+    providerSpecialty: 'Home cleaning lead, Westside',
+    date: '27 Dec 2026',
+    time: '09:00',
+    amount: 220,
+    status: 'ACCEPTED',
+    address: '42 Oak Street, Apt 5, Downtown',
+    notes: 'Focus on kitchen oven and bathroom tiles.',
+    image: tradeCleaning,
+    statusHistory: [
+      { to_status: 'REQUESTED', changed_by: 'Emily Stone', changed_at: '21 Dec 2026, 14:10' },
+      { to_status: 'ACCEPTED', changed_by: 'Daniel Carter', changed_at: '21 Dec 2026, 15:05' },
+    ],
+  },
+  {
+    id: 'SE-2455',
+    serviceId: 3,
+    serviceTitle: 'Tap and leak repair',
+    category: 'Plumbing',
+    provider: 'David Brooks',
+    providerSpecialty: 'Plumbing specialist, Midtown',
+    date: '04 Dec 2026',
+    time: '14:00',
+    amount: 120,
+    status: 'COMPLETED',
+    address: '42 Oak Street, Apt 5, Downtown',
+    notes: 'Kitchen sink trap dripping.',
+    statusHistory: [
+      { to_status: 'REQUESTED', changed_by: 'Emily Stone', changed_at: '03 Dec 2026, 09:20' },
+      { to_status: 'ACCEPTED', changed_by: 'David Brooks', changed_at: '03 Dec 2026, 09:45' },
+      { to_status: 'IN_PROGRESS', changed_by: 'David Brooks', changed_at: '04 Dec 2026, 14:00' },
+      { to_status: 'COMPLETED', changed_by: 'David Brooks', changed_at: '04 Dec 2026, 14:55' },
+    ],
+  },
+  {
+    id: 'SE-2431',
+    serviceId: 5,
+    serviceTitle: 'Washing machine repair',
+    category: 'Appliance repair',
+    provider: 'Michael Bennett',
+    providerSpecialty: 'Appliance technician, Oakridge',
+    date: '18 Nov 2026',
+    time: '10:30',
+    amount: 160,
+    status: 'COMPLETED',
+    address: '42 Oak Street, Apt 5, Downtown',
+    notes: 'Drain pump error code E24.',
+    image: tradeAppliance,
+    statusHistory: [
+      { to_status: 'REQUESTED', changed_by: 'Emily Stone', changed_at: '17 Nov 2026, 16:00' },
+      { to_status: 'ACCEPTED', changed_by: 'Michael Bennett', changed_at: '17 Nov 2026, 16:35' },
+      { to_status: 'IN_PROGRESS', changed_by: 'Michael Bennett', changed_at: '18 Nov 2026, 10:30' },
+      { to_status: 'COMPLETED', changed_by: 'Michael Bennett', changed_at: '18 Nov 2026, 11:45' },
+    ],
+  },
+  {
+    id: 'SE-2390',
+    serviceId: 7,
+    serviceTitle: 'Hedge trimming & garden care',
+    category: 'Garden care',
+    provider: 'Thomas Walker',
+    providerSpecialty: 'Garden caretaker, Riverside',
+    date: '27 Oct 2026',
+    time: '08:30',
+    amount: 190,
+    status: 'CANCELLED',
+    address: '42 Oak Street, Apt 5, Downtown',
+    notes: 'Front yard boxwood hedges.',
+    image: tradeGarden,
+    statusHistory: [
+      { to_status: 'REQUESTED', changed_by: 'Emily Stone', changed_at: '25 Oct 2026, 11:00' },
+      { to_status: 'CANCELLED', changed_by: 'Emily Stone', changed_at: '26 Oct 2026, 18:10' },
+    ],
+  },
+]
+
+export const INITIAL_CUSTOMER_REVIEWS = [
+  {
+    id: 1,
+    bookingId: 'SE-2455',
+    provider: 'David Brooks',
+    serviceTitle: 'Tap and leak repair',
+    rating: 5,
+    comment: 'Leak is completely fixed. Booking a slot was easy and he arrived right on time.',
+    created_at: '05 Dec 2026',
+  },
+]
+
+export const INITIAL_CUSTOMER_NOTIFICATIONS = [
+  {
+    id: 1,
+    bookingId: 'SE-2481',
+    title: 'James started your visit',
+    message: 'Home wiring safety check is now in progress (scheduled 17:30).',
+    timeAgo: '8 min ago',
+    is_read: false,
+  },
+  {
+    id: 2,
+    bookingId: 'SE-2476',
+    title: 'Booking accepted',
+    message: 'Daniel Carter confirmed your apartment deep cleaning for 27 Dec.',
+    timeAgo: 'Yesterday',
+    is_read: false,
+  },
+  {
+    id: 3,
+    bookingId: 'SE-2455',
+    title: 'How was your tap repair?',
+    message: 'Your review helps neighbors choose trusted local professionals.',
+    timeAgo: '18 days ago',
+    is_read: true,
+  },
+]
+
+export const SPEND_LAST_SIX_MONTHS = [
+  { month: 'Jul', amount: 0 },
+  { month: 'Aug', amount: 95 },
+  { month: 'Sep', amount: 0 },
+  { month: 'Oct', amount: 140 },
+  { month: 'Nov', amount: 160 },
+  { month: 'Dec', amount: 120 },
+]

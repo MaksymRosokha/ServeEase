@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import BookingModal from '../components/BookingModal'
+import StarRating from '../components/ui/StarRating'
+import TradeIconTile from '../components/ui/TradeIconTile'
 import {
   CATEGORIES,
-  DEMO_SLOTS,
   FAQS,
   heroElectrician,
   PLATFORM_STATS,
@@ -10,203 +12,6 @@ import {
   SERVICES,
   WORKFLOW_STEPS,
 } from '../data/mockData'
-
-function TradeIconTile({ type }) {
-  if (type === 'plumbing') {
-    return (
-      <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-navy-900 via-navy-800 to-brand-600 text-cyan-accent">
-        <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-          <path
-            d="M12 3.5c0 0-6 6.2-6 10.5a6 6 0 0 0 12 0c0-4.3-6-10.5-6-10.5Z"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5" strokeLinecap="round" />
-        </svg>
-      </div>
-    )
-  }
-
-  return (
-    <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-800 via-navy-800 to-brand-500 text-white">
-      <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-        <rect x="4" y="4" width="13" height="6" rx="1.5" />
-        <path d="M17 7h2a1 1 0 0 1 1 1v2.5a1.5 1.5 0 0 1-1.5 1.5H12v3" strokeLinecap="round" />
-        <rect x="10.25" y="15" width="3.5" height="5.5" rx="1" />
-      </svg>
-    </div>
-  )
-}
-
-function StarRow({ rating }) {
-  return (
-    <div className="flex items-center gap-0.5 text-amber-400" aria-label={`Rated ${rating} out of 5`}>
-      {[0, 1, 2, 3, 4].map((index) => (
-        <svg
-          key={index}
-          className={`h-3.5 w-3.5 ${index < Math.round(rating) ? 'fill-current' : 'fill-slate-200'}`}
-          viewBox="0 0 20 20"
-        >
-          <path d="M10 1.6l2.52 5.1 5.63.82-4.08 3.97.96 5.61L10 14.45 4.97 17.1l.96-5.61L1.85 7.52l5.63-.82L10 1.6z" />
-        </svg>
-      ))}
-    </div>
-  )
-}
-
-function BookingPreviewModal({ service, onClose }) {
-  const [selectedSlot, setSelectedSlot] = useState(DEMO_SLOTS[1])
-  const [address, setAddress] = useState('')
-  const [notes, setNotes] = useState('')
-  const [submitted, setSubmitted] = useState(false)
-
-  if (!service) return null
-
-  return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/65 p-4 backdrop-blur-sm"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="booking-modal-title"
-      onClick={onClose}
-    >
-      <div
-        className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl sm:p-7"
-        onClick={(event) => event.stopPropagation()}
-      >
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-brand-500">
-              Demo booking preview
-            </p>
-            <h3 id="booking-modal-title" className="mt-1 text-xl font-bold text-navy-900">
-              {service.title}
-            </h3>
-            <p className="mt-1 text-sm text-slate-500">
-              {service.provider} · {service.duration} · from ${service.price}
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close booking preview"
-            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-navy-900"
-          >
-            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
-            </svg>
-          </button>
-        </div>
-
-        {submitted ? (
-          <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-center">
-            <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-emerald-500 text-white">
-              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </div>
-            <h4 className="mt-3 text-base font-bold text-navy-900">Request preview created</h4>
-            <p className="mt-1 text-sm text-slate-600">
-              Slot <span className="font-semibold">{selectedSlot}</span> with {service.provider} would be created with status{' '}
-              <span className="rounded bg-amber-100 px-1.5 py-0.5 text-xs font-semibold text-amber-800">
-                REQUESTED
-              </span>
-              .
-            </p>
-            <button
-              type="button"
-              onClick={onClose}
-              className="mt-5 w-full cursor-pointer rounded-full bg-navy-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-navy-800"
-            >
-              Done
-            </button>
-          </div>
-        ) : (
-          <form
-            onSubmit={(event) => {
-              event.preventDefault()
-              setSubmitted(true)
-            }}
-            className="mt-6 space-y-4"
-          >
-            <div>
-              <p className="text-sm font-semibold text-navy-900">Choose a preferred time slot</p>
-              <div className="mt-2.5 grid grid-cols-3 gap-2">
-                {DEMO_SLOTS.map((slot) => (
-                  <button
-                    key={slot}
-                    type="button"
-                    onClick={() => setSelectedSlot(slot)}
-                    className={`cursor-pointer rounded-full px-3 py-2 text-sm font-medium transition ${
-                      selectedSlot === slot
-                        ? 'bg-brand-500 text-white shadow-sm'
-                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                    }`}
-                  >
-                    {slot}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <label
-                htmlFor="booking-address"
-                className="mb-1 block text-xs font-semibold text-navy-900"
-              >
-                Service address
-              </label>
-              <input
-                id="booking-address"
-                type="text"
-                value={address}
-                onChange={(event) => setAddress(event.target.value)}
-                placeholder="42 Oak Street, Apt 5"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-navy-900 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/15"
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="booking-notes"
-                className="mb-1 block text-xs font-semibold text-navy-900"
-              >
-                Notes <span className="font-normal text-slate-400">(optional)</span>
-              </label>
-              <textarea
-                id="booking-notes"
-                rows={2}
-                value={notes}
-                onChange={(event) => setNotes(event.target.value)}
-                placeholder="Gate code, problem details, parking..."
-                className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2 text-sm text-navy-900 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/15"
-              />
-            </div>
-
-            <p className="text-xs leading-relaxed text-slate-500">
-              Preview only. Payment is made directly to the provider after completion once live booking is connected to the backend API.
-            </p>
-            <div className="flex gap-3 pt-1">
-              <button
-                type="button"
-                onClick={onClose}
-                className="flex-1 cursor-pointer rounded-full border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
-              >
-                Cancel
-              </button>
-              <button
-                type="submit"
-                className="btn-brand-glow flex-1 cursor-pointer rounded-full bg-brand-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-600"
-              >
-                Request slot
-              </button>
-            </div>
-          </form>
-        )}
-      </div>
-    </div>
-  )
-}
 
 export default function Home({ selectedCategory, onSelectCategory }) {
   const [query, setQuery] = useState('')
@@ -571,7 +376,7 @@ export default function Home({ selectedCategory, onSelectCategory }) {
                   </h3>
                   <p className="mt-0.5 text-sm text-slate-500">{provider.specialty}</p>
                   <div className="mt-2 flex items-center gap-2">
-                    <StarRow rating={provider.rating} />
+                    <StarRating rating={provider.rating} />
                     <span className="text-xs font-semibold text-navy-900">
                       {provider.rating}
                     </span>
@@ -893,7 +698,7 @@ export default function Home({ selectedCategory, onSelectCategory }) {
         </div>
       </section>
 
-      <BookingPreviewModal
+      <BookingModal
         service={activeBookingService}
         onClose={() => setActiveBookingService(null)}
       />
