@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import Logo from '../Logo'
 
 export default function DashboardLayout({
@@ -8,10 +8,12 @@ export default function DashboardLayout({
   unreadCount = 0,
   notificationsPath = '/customer/notifications',
   roleLabel = 'Customer',
+  roleKey = 'customer',
   children,
 }) {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const location = useLocation()
+  const navigate = useNavigate()
 
   const activeNav =
     navItems.find((item) =>
@@ -145,10 +147,18 @@ export default function DashboardLayout({
           </div>
 
           <div className="flex items-center gap-4">
-            <span className="hidden items-center gap-2 rounded-full border border-slate-200/80 bg-surface px-3 py-1 text-xs font-medium text-slate-600 sm:inline-flex">
-              <span className="text-slate-400">Role:</span>
-              <span className="font-semibold text-navy-900">{roleLabel}</span>
-            </span>
+            <label className="hidden items-center gap-2 rounded-full border border-slate-200/80 bg-surface px-3 py-1 text-xs font-medium text-slate-600 sm:inline-flex">
+              <span className="text-slate-400">Demo role</span>
+              <select
+                value={roleKey}
+                onChange={(event) => navigate(`/${event.target.value}`)}
+                aria-label="Switch demo role"
+                className="cursor-pointer bg-transparent font-semibold text-navy-900 outline-none"
+              >
+                <option value="customer">Customer</option>
+                <option value="provider">Provider</option>
+              </select>
+            </label>
 
             <Link
               to={notificationsPath}

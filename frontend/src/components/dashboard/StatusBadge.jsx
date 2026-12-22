@@ -39,6 +39,16 @@ const STATUS_STYLES = {
     badge: 'bg-amber-50 text-amber-700 ring-1 ring-amber-200/70',
     dot: 'bg-amber-500',
   },
+  ACTIVE: {
+    label: 'Active',
+    badge: 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/70',
+    dot: 'bg-emerald-500',
+  },
+  PAUSED: {
+    label: 'Paused',
+    badge: 'bg-slate-100 text-slate-600 ring-1 ring-slate-200',
+    dot: 'bg-slate-400',
+  },
 }
 
 export default function StatusBadge({ status, dark = false }) {

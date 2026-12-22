@@ -244,13 +244,21 @@ export default function Login() {
               {isRegister ? 'Create account (preview)' : 'Log in (preview)'}
             </button>
 
-            <button
-              type="button"
-              onClick={() => navigate('/customer')}
-              className="w-full cursor-pointer rounded-full border border-slate-200 px-6 py-2.5 text-xs font-semibold text-navy-900 transition hover:bg-slate-50"
-            >
-              Open Customer Dashboard (demo)
-            </button>
+            <div className="grid grid-cols-2 gap-2">
+              {[
+                { role: 'customer', label: 'Customer' },
+                { role: 'provider', label: 'Provider' },
+              ].map((item) => (
+                <button
+                  key={item.role}
+                  type="button"
+                  onClick={() => navigate(`/${item.role}`)}
+                  className="cursor-pointer rounded-full border border-slate-200 px-3 py-2.5 text-xs font-semibold text-navy-900 transition hover:bg-slate-50"
+                >
+                  {item.label} demo
+                </button>
+              ))}
+            </div>
           </form>
         )}
 

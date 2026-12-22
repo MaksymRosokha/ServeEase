@@ -409,3 +409,201 @@ export const SPEND_LAST_SIX_MONTHS = [
   { month: 'Nov', amount: 160 },
   { month: 'Dec', amount: 120 },
 ]
+
+// ==================== PROVIDER MOCK DATA ====================
+
+export const INITIAL_PROVIDER_USER = {
+  id: 2,
+  name: 'James Miller',
+  email: 'james.miller@example.com',
+  phone: '+1 (555) 482-1930',
+  role: 'PROVIDER',
+  service_area: 'Downtown',
+  bio: 'Licensed electrician with 9 years of residential experience. I explain every issue clearly before starting and leave the panel neatly labelled.',
+  approval_status: 'APPROVED',
+  rating_avg: 4.9,
+  preferences: {
+    bookingUpdates: true,
+    visitReminders: true,
+    productNews: false,
+  },
+}
+
+export const INITIAL_PROVIDER_SERVICES = [
+  {
+    id: 101,
+    title: 'Home wiring safety check',
+    category: 'Electrical',
+    description: 'Room-by-room inspection of sockets, switches, and the distribution board, with a written summary of anything that needs attention.',
+    price: 180,
+    duration_min: 60,
+    is_active: true,
+    image: heroElectrician,
+    imagePosition: 'object-[78%_30%]',
+  },
+  {
+    id: 102,
+    title: 'Socket and light installation',
+    category: 'Electrical',
+    description: 'Safe replacement or fitting of sockets, pendants, and ceiling fixtures, including wiring checks before and after.',
+    price: 150,
+    duration_min: 45,
+    is_active: true,
+    image: heroElectrician,
+    imagePosition: 'object-[72%_45%]',
+  },
+]
+
+export const INITIAL_PROVIDER_REQUESTS = [
+  {
+    id: 'SE-2481',
+    customer: 'Emily Stone',
+    serviceTitle: 'Home wiring safety check',
+    date: '23 Dec 2026',
+    time: '17:30',
+    slotKey: 'Tue-17:30',
+    amount: 180,
+    status: 'IN_PROGRESS',
+    address: '42 Oak Street, Apt 5, Downtown',
+    notes: 'Check kitchen sockets and main breaker panel.',
+    cancelReason: '',
+  },
+  {
+    id: 'SE-2470',
+    customer: 'Ryan Cooper',
+    serviceTitle: 'Socket and light installation',
+    date: '26 Dec 2026',
+    time: '11:30',
+    slotKey: 'Fri-11:30',
+    amount: 150,
+    status: 'REQUESTED',
+    address: '18 Maple Ave, Downtown',
+    notes: 'Install two pendant lights over dining table.',
+    cancelReason: '',
+  },
+  {
+    id: 'SE-2469',
+    customer: 'Olivia Martin',
+    serviceTitle: 'Home wiring safety check',
+    date: '26 Dec 2026',
+    time: '11:30',
+    slotKey: 'Fri-11:30',
+    amount: 180,
+    status: 'REQUESTED',
+    address: '9 Cedar Lane, Westside',
+    notes: 'Breaker trips occasionally when using microwave.',
+    cancelReason: '',
+  },
+  {
+    id: 'SE-2464',
+    customer: 'Noah Davis',
+    serviceTitle: 'Socket and light installation',
+    date: '28 Dec 2026',
+    time: '14:30',
+    slotKey: 'Sun-14:30',
+    amount: 150,
+    status: 'ACCEPTED',
+    address: '71 Pine Road, Oakridge',
+    notes: 'Replace three wall outlets in home office.',
+    cancelReason: '',
+  },
+  {
+    id: 'SE-2417',
+    customer: 'Ethan Clark',
+    serviceTitle: 'Socket and light installation',
+    date: '11 Nov 2026',
+    time: '16:00',
+    slotKey: 'Wed-16:00',
+    amount: 150,
+    status: 'COMPLETED',
+    address: '12 Elm Street, Downtown',
+    notes: '',
+    cancelReason: '',
+  },
+  {
+    id: 'SE-2374',
+    customer: 'Sophie Turner',
+    serviceTitle: 'Home wiring safety check',
+    date: '15 Oct 2026',
+    time: '12:00',
+    slotKey: 'Thu-12:00',
+    amount: 180,
+    status: 'COMPLETED',
+    address: '54 Birch Court, Midtown',
+    notes: '',
+    cancelReason: '',
+  },
+]
+
+export const PROVIDER_EARNINGS_SERIES = [
+  { month: 'Jul', amount: 2450 },
+  { month: 'Aug', amount: 2710 },
+  { month: 'Sep', amount: 2640 },
+  { month: 'Oct', amount: 3180 },
+  { month: 'Nov', amount: 3540 },
+  { month: 'Dec', amount: 3920 },
+]
+
+export const INITIAL_PROVIDER_REVIEWS = [
+  {
+    id: 201,
+    customer: 'Ethan Clark',
+    rating: 5,
+    date: '12 Nov 2026',
+    comment: 'Arrived inside the slot, found the loose neutral in ten minutes, and showed me the fix.',
+    reply: '',
+  },
+  {
+    id: 202,
+    customer: 'Sophie Turner',
+    rating: 5,
+    date: '16 Oct 2026',
+    comment: 'The written findings were clear enough to share straight with my landlord.',
+    reply: 'Happy to help! Reach out anytime for follow-up checks.',
+  },
+  {
+    id: 203,
+    customer: 'Lucas Wright',
+    rating: 4,
+    date: '30 Sep 2026',
+    comment: 'Good work on the ceiling fixtures. Would definitely book again.',
+    reply: '',
+  },
+]
+
+export const INITIAL_PROVIDER_NOTIFICATIONS = [
+  {
+    id: 301,
+    title: 'New booking request',
+    message: 'Ryan Cooper requested a socket & light installation on 26 Dec at 11:30.',
+    timeAgo: '22 min ago',
+    is_read: false,
+  },
+  {
+    id: 302,
+    title: 'Competing request on same slot',
+    message: 'Olivia Martin also requested 26 Dec at 11:30. Accepting one will auto-reject the other.',
+    timeAgo: '15 min ago',
+    is_read: false,
+  },
+  {
+    id: 303,
+    title: 'New five-star review',
+    message: 'Ethan Clark left feedback on your last completed visit.',
+    timeAgo: '1 month ago',
+    is_read: true,
+  },
+]
+
+export const AVAILABILITY_DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+export const AVAILABILITY_TIMES = ['08:30', '10:00', '11:30', '13:00', '14:30', '16:00', '17:30']
+
+export const INITIAL_PROVIDER_SLOTS = (() => {
+  const active = []
+  for (const day of ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']) {
+    for (const time of ['08:30', '10:00', '11:30', '13:00', '14:30']) {
+      active.push(`${day}-${time}`)
+    }
+  }
+  return active
+})()
