@@ -1,1 +1,56 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-navy-950: #060d18;
+  --color-navy-900: #0a1424;
+  --color-navy-800: #111f36;
+  --color-navy-700: #1b2f4e;
+  --color-brand-400: #4d86ff;
+  --color-brand-500: #2f6df6;
+  --color-brand-600: #2159dc;
+  --color-cyan-accent: #4dd0e8;
+  --color-surface: #f5f7fb;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+}
+
+.btn-brand-glow {
+  box-shadow: 0 10px 28px -6px rgba(47, 109, 246, 0.55);
+}
+
+.btn-brand-glow:hover {
+  box-shadow: 0 14px 32px -6px rgba(47, 109, 246, 0.68);
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 1;
+  }
+}
+
+.animate-pulse-dot {
+  animation: pulseDot 2.8s ease-in-out infinite;
+}
