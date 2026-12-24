@@ -12,9 +12,10 @@ const HISTORY_TABS = [
 ]
 
 export default function CustomerHistory() {
-  const { bookings } = useCustomer()
+  const { bookings, reviews } = useCustomer()
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState('ALL')
+  const reviewedBookingIds = new Set(reviews.map((review) => review.bookingId))
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase()
@@ -85,7 +86,22 @@ export default function CustomerHistory() {
                       ${booking.amount}
                     </td>
                     <td className="whitespace-nowrap px-6 py-4">
-                      <StatusBadge status={booking.status} />
+                      <div className="flex flex-col items-start gap-1.5">
+                        <StatusBadge status={booking.status} />
+                        {booking.status === 'COMPLETED' &&
+                          (reviewedBookingIds.has(booking.id) ? (
+                            <span className="text-[11px] font-medium text-slate-400">
+                              Reviewed
+                            </span>
+                          ) : (
+                            <Link
+                              to={`/customer/bookings/${booking.id}?review=1`}
+                              className="text-[11px] font-semibold text-brand-500 hover:underline"
+                            >
+                              Leave review
+                            </Link>
+                          ))}
+                      </div>
                     </td>
                   </tr>
                 ))}

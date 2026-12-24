@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import StatusBadge from '../../components/dashboard/StatusBadge'
+import StarRating from '../../components/ui/StarRating'
 import { useCustomer } from '../../context/CustomerContext'
 
 const LIFECYCLE_STEPS = [
@@ -12,12 +13,16 @@ const LIFECYCLE_STEPS = [
 
 export default function CustomerBookingDetail() {
   const { id } = useParams()
-  const { bookings, cancelBooking, fileComplaint } = useCustomer()
+  const [searchParams] = useSearchParams()
+  const { bookings, reviews, cancelBooking, fileComplaint, addReview } = useCustomer()
 
   const booking = bookings.find((item) => item.id === id)
   const [complaintOpen, setComplaintOpen] = useState(false)
   const [complaintText, setComplaintText] = useState('')
   const [complaintSent, setComplaintSent] = useState(false)
+  const [reviewOpen, setReviewOpen] = useState(searchParams.get('review') === '1')
+  const [reviewRating, setReviewRating] = useState(5)
+  const [reviewComment, setReviewComment] = useState('')
 
   if (!booking) {
     return (
@@ -36,6 +41,8 @@ export default function CustomerBookingDetail() {
   const canCancel = booking.status === 'REQUESTED' || booking.status === 'ACCEPTED'
   const isTerminalAlt = booking.status === 'CANCELLED' || booking.status === 'REJECTED'
   const stepIndex = LIFECYCLE_STEPS.findIndex((s) => s.key === booking.status)
+  const existingReview = reviews.find((item) => item.bookingId === booking.id)
+  const canReview = booking.status === 'COMPLETED' && !existingReview
 
   const handleComplaintSubmit = (event) => {
     event.preventDefault()
@@ -44,6 +51,15 @@ export default function CustomerBookingDetail() {
     setComplaintText('')
     setComplaintSent(true)
     setComplaintOpen(false)
+  }
+
+  const handleReviewSubmit = (event) => {
+    event.preventDefault()
+    if (!reviewComment.trim()) return
+    addReview({ booking, rating: reviewRating, comment: reviewComment.trim() })
+    setReviewComment('')
+    setReviewRating(5)
+    setReviewOpen(false)
   }
 
   return (
@@ -117,6 +133,15 @@ export default function CustomerBookingDetail() {
                 Cancel booking
               </button>
             )}
+            {canReview && (
+              <button
+                type="button"
+                onClick={() => setReviewOpen((prev) => !prev)}
+                className="btn-brand-glow cursor-pointer rounded-md bg-brand-500 px-4 py-2 text-xs font-semibold text-white transition hover:bg-brand-600"
+              >
+                {reviewOpen ? 'Close review form' : 'Leave a review'}
+              </button>
+            )}
             <button
               type="button"
               onClick={() => setComplaintOpen((prev) => !prev)}
@@ -132,6 +157,81 @@ export default function CustomerBookingDetail() {
               Print
             </button>
           </div>
+
+          {canReview && reviewOpen && (
+            <form
+              onSubmit={handleReviewSubmit}
+              className="mt-5 space-y-4 rounded-md border border-ink-900/15 bg-surface p-4"
+            >
+              <div>
+                <p className="text-xs font-semibold text-ink-900">
+                  Rate {booking.provider}
+                </p>
+                <p className="mt-0.5 text-[11px] text-slate-500">
+                  Your review helps neighbors choose trusted local professionals.
+                </p>
+              </div>
+              <StarRating
+                rating={reviewRating}
+                size="lg"
+                interactive
+                onChange={setReviewRating}
+              />
+              <div>
+                <label
+                  htmlFor="booking-review-comment"
+                  className="mb-1.5 block text-xs font-semibold text-ink-900"
+                >
+                  Comment
+                </label>
+                <textarea
+                  id="booking-review-comment"
+                  rows={3}
+                  required
+                  value={reviewComment}
+                  onChange={(event) => setReviewComment(event.target.value)}
+                  placeholder="Share how the visit went..."
+                  className="w-full rounded-md border border-ink-900/15 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-brand-500"
+                />
+              </div>
+              <div className="flex justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => setReviewOpen(false)}
+                  className="cursor-pointer rounded-md px-4 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-200/60"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="btn-brand-glow cursor-pointer rounded-md bg-brand-500 px-4 py-1.5 text-xs font-semibold text-white hover:bg-brand-600"
+                >
+                  Publish review
+                </button>
+              </div>
+            </form>
+          )}
+
+          {existingReview && (
+            <div className="mt-5 rounded-md border border-emerald-200 bg-emerald-50 p-4">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <p className="text-xs font-semibold text-emerald-900">Your review</p>
+                <StarRating rating={existingReview.rating} />
+                <span className="text-[11px] text-emerald-700">
+                  {existingReview.created_at}
+                </span>
+              </div>
+              <p className="mt-2 text-sm leading-relaxed text-emerald-900">
+                {existingReview.comment}
+              </p>
+              <Link
+                to="/customer/reviews"
+                className="mt-2.5 inline-block text-xs font-semibold text-brand-500 hover:underline"
+              >
+                Manage reviews
+              </Link>
+            </div>
+          )}
 
           {complaintOpen && (
             <form
