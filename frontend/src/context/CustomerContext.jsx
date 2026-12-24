@@ -14,11 +14,6 @@ export function CustomerProvider({ children }) {
   const [reviews, setReviews] = useState(INITIAL_CUSTOMER_REVIEWS)
   const [notifications, setNotifications] = useState(INITIAL_CUSTOMER_NOTIFICATIONS)
   const [complaints, setComplaints] = useState([])
-  const [savedProviderIds, setSavedProviderIds] = useState([
-    'james-miller',
-    'daniel-carter',
-    'michael-bennett',
-  ])
 
   const unreadCount = useMemo(
     () => notifications.filter((item) => !item.is_read).length,
@@ -136,14 +131,6 @@ export function CustomerProvider({ children }) {
     setNotifications((prev) => prev.filter((item) => item.id !== id))
   }
 
-  const toggleSavedProvider = (providerId) => {
-    setSavedProviderIds((prev) =>
-      prev.includes(providerId)
-        ? prev.filter((id) => id !== providerId)
-        : [...prev, providerId]
-    )
-  }
-
   const updateProfile = (updates) => {
     setUser((prev) => ({ ...prev, ...updates }))
   }
@@ -164,7 +151,6 @@ export function CustomerProvider({ children }) {
     reviews,
     notifications,
     complaints,
-    savedProviderIds,
     unreadCount,
     createBooking,
     cancelBooking,
@@ -173,7 +159,6 @@ export function CustomerProvider({ children }) {
     fileComplaint,
     markNotificationRead,
     dismissNotification,
-    toggleSavedProvider,
     updateProfile,
     updatePreferences,
   }

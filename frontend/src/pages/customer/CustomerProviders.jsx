@@ -1,12 +1,10 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import StarRating from '../../components/ui/StarRating'
-import { useCustomer } from '../../context/CustomerContext'
 import { CATEGORIES, PROVIDERS } from '../../data/mockData'
 
 export default function CustomerProviders() {
   const navigate = useNavigate()
-  const { savedProviderIds, toggleSavedProvider } = useCustomer()
   const [query, setQuery] = useState('')
   const [trade, setTrade] = useState('All')
   const [sortBy, setSortBy] = useState('rating')
@@ -85,63 +83,36 @@ export default function CustomerProviders() {
         </div>
       ) : (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {filtered.map((provider) => {
-            const saved = savedProviderIds.includes(provider.id)
-            return (
-              <article key={provider.id} className="group">
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-slate-100">
-                  <img
-                    src={provider.image}
-                    alt={provider.name}
-                    onClick={() =>
-                      navigate(`/customer/browse?category=${encodeURIComponent(provider.category)}`)
-                    }
-                    className={`h-full w-full cursor-pointer object-cover transition-transform duration-500 group-hover:scale-105 ${provider.imagePosition}`}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => toggleSavedProvider(provider.id)}
-                    aria-label={saved ? 'Remove from saved' : 'Save professional'}
-                    className={`absolute bottom-3 right-3 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full shadow-md transition ${
-                      saved
-                        ? 'bg-brand-500 text-white'
-                        : 'bg-white/90 text-ink-900 hover:bg-white'
-                    }`}
-                  >
-                    <svg
-                      className="h-4 w-4"
-                      viewBox="0 0 24 24"
-                      fill={saved ? 'currentColor' : 'none'}
-                      stroke="currentColor"
-                      strokeWidth="2"
-                    >
-                      <path
-                        d="M12 21s-7-4.4-9-9a5.2 5.2 0 0 1 9-5 5.2 5.2 0 0 1 9 5c0 4.6-9 9-9 9Z"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </button>
-                </div>
-                <div
+          {filtered.map((provider) => (
+            <article key={provider.id} className="group">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-slate-100">
+                <img
+                  src={provider.image}
+                  alt={provider.name}
                   onClick={() =>
                     navigate(`/customer/browse?category=${encodeURIComponent(provider.category)}`)
                   }
-                  className="mt-3.5 cursor-pointer"
-                >
-                  <h2 className="text-sm font-bold text-ink-900 group-hover:text-brand-500">
-                    {provider.name}
-                  </h2>
-                  <p className="mt-0.5 text-xs text-slate-500">{provider.specialty}</p>
-                  <div className="mt-1.5 flex items-center gap-1.5">
-                    <StarRating rating={provider.rating} />
-                    <span className="text-xs font-semibold text-ink-900">{provider.rating}</span>
-                    <span className="text-xs text-slate-400">({provider.reviews})</span>
-                  </div>
+                  className={`h-full w-full cursor-pointer object-cover transition-transform duration-500 group-hover:scale-105 ${provider.imagePosition}`}
+                />
+              </div>
+              <div
+                onClick={() =>
+                  navigate(`/customer/browse?category=${encodeURIComponent(provider.category)}`)
+                }
+                className="mt-3.5 cursor-pointer"
+              >
+                <h2 className="text-sm font-bold text-ink-900 group-hover:text-brand-500">
+                  {provider.name}
+                </h2>
+                <p className="mt-0.5 text-xs text-slate-500">{provider.specialty}</p>
+                <div className="mt-1.5 flex items-center gap-1.5">
+                  <StarRating rating={provider.rating} />
+                  <span className="text-xs font-semibold text-ink-900">{provider.rating}</span>
+                  <span className="text-xs text-slate-400">({provider.reviews})</span>
                 </div>
-              </article>
-            )
-          })}
+              </div>
+            </article>
+          ))}
         </div>
       )}
     </div>

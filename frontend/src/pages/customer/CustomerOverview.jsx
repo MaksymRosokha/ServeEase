@@ -12,7 +12,7 @@ const LIFECYCLE_STEPS = [
 ]
 
 export default function CustomerOverview() {
-  const { user, bookings, savedProviderIds } = useCustomer()
+  const { user, bookings } = useCustomer()
 
   const activeBookings = bookings.filter((b) =>
     ['REQUESTED', 'ACCEPTED', 'IN_PROGRESS'].includes(b.status)
@@ -26,7 +26,6 @@ export default function CustomerOverview() {
     { label: 'Upcoming visits', value: activeBookings.length, dark: true },
     { label: 'Completed', value: completedBookings.length },
     { label: 'Spent on completed visits', value: `$${totalSpent}` },
-    { label: 'Saved professionals', value: savedProviderIds.length },
   ]
 
   const maxSpend = Math.max(...SPEND_LAST_SIX_MONTHS.map((m) => m.amount), 180)
