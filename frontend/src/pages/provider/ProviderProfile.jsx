@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
 import StatusBadge from '../../components/dashboard/StatusBadge'
 import { useProvider } from '../../context/ProviderContext'
 
@@ -22,16 +21,10 @@ export default function ProviderProfile() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+      <div>
         <h1 className="text-2xl font-semibold tracking-tight text-ink-900 sm:text-3xl">
           Profile settings
         </h1>
-        <Link
-          to="/"
-          className="inline-flex items-center justify-center rounded-md border border-ink-900/15 bg-white px-4 py-2 text-xs font-semibold text-ink-900 transition hover:bg-slate-50"
-        >
-          View public site
-        </Link>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-12">

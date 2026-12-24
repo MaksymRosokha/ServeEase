@@ -82,17 +82,7 @@ export default function DashboardLayout({
         ))}
       </nav>
 
-      <div className="space-y-3 border-t border-white/10 p-4">
-        <div className="flex items-center gap-3 rounded-md border border-white/10 bg-white/[0.04] p-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-sun text-xs font-bold text-ink-950">
-            {initials}
-          </div>
-          <div className="min-w-0 leading-tight">
-            <p className="truncate text-xs font-bold text-white">{user.name}</p>
-            <p className="truncate text-[11px] text-white/50">{roleLabel}</p>
-          </div>
-        </div>
-
+      <div className="border-t border-white/10 p-4">
         <div className="grid grid-cols-2 gap-1.5">
           <Link
             to="/"
