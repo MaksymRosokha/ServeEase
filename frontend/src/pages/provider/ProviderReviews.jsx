@@ -13,14 +13,14 @@ export default function ProviderReviews() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-extrabold tracking-tight text-navy-900 sm:text-3xl">
+      <h1 className="text-2xl font-semibold tracking-tight text-ink-900 sm:text-3xl">
         Customer reviews
       </h1>
 
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Rating summary */}
-        <div className="h-fit rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs lg:col-span-4">
-          <p className="text-5xl font-extrabold tracking-tight text-navy-900">{avg}</p>
+        <div className="h-fit surface-card p-6 lg:col-span-4">
+          <p className="text-5xl font-semibold tracking-tight text-ink-900">{avg}</p>
           <div className="mt-2">
             <StarRating rating={Number(avg)} size="md" />
           </div>
@@ -32,7 +32,7 @@ export default function ProviderReviews() {
               const pct = reviews.length > 0 ? (count / reviews.length) * 100 : 0
               return (
                 <li key={star} className="flex items-center gap-3 text-xs">
-                  <span className="w-3 font-semibold text-navy-900">{star}</span>
+                  <span className="w-3 font-semibold text-ink-900">{star}</span>
                   <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100">
                     <div
                       style={{ width: `${pct}%` }}
@@ -51,18 +51,18 @@ export default function ProviderReviews() {
           {reviews.map((review) => (
             <article
               key={review.id}
-              className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs"
+              className="surface-card p-6"
             >
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="text-sm font-bold text-navy-900">{review.customer}</span>
+                <span className="text-sm font-bold text-ink-900">{review.customer}</span>
                 <StarRating rating={review.rating} />
                 <span className="text-xs text-slate-400">{review.date}</span>
               </div>
               <p className="mt-2 text-sm text-slate-600">{review.comment}</p>
 
               {review.reply ? (
-                <div className="mt-4 rounded-2xl bg-surface px-4 py-3 text-xs text-slate-700">
-                  <span className="font-semibold text-navy-900">Your reply: </span>
+                <div className="mt-4 rounded-lg bg-surface px-4 py-3 text-xs text-slate-700">
+                  <span className="font-semibold text-ink-900">Your reply: </span>
                   {review.reply}
                 </div>
               ) : (
@@ -82,11 +82,11 @@ export default function ProviderReviews() {
                       setDrafts((prev) => ({ ...prev, [review.id]: event.target.value }))
                     }
                     placeholder="Write a reply"
-                    className="flex-1 rounded-xl border border-slate-200 bg-surface px-3.5 py-2 text-sm outline-none focus:border-brand-500 focus:bg-white"
+                    className="flex-1 rounded-md border border-ink-900/15 bg-surface px-3.5 py-2 text-sm outline-none focus:border-brand-500 focus:bg-white"
                   />
                   <button
                     type="submit"
-                    className="btn-brand-glow cursor-pointer rounded-full bg-brand-500 px-5 py-2 text-xs font-semibold text-white transition hover:bg-brand-600"
+                    className="btn-brand-glow cursor-pointer rounded-md bg-brand-500 px-5 py-2 text-xs font-semibold text-white transition hover:bg-brand-600"
                   >
                     Reply
                   </button>

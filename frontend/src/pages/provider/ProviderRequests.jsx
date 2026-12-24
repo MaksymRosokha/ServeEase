@@ -49,7 +49,7 @@ export default function ProviderRequests() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold tracking-tight text-navy-900 sm:text-3xl">
+        <h1 className="text-2xl font-semibold tracking-tight text-ink-900 sm:text-3xl">
           Booking requests
         </h1>
         <p className="mt-1 text-sm text-slate-500">
@@ -57,7 +57,7 @@ export default function ProviderRequests() {
         </p>
       </div>
 
-      <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-xs">
+      <div className="overflow-hidden surface-card">
         <FilterBar
           searchValue={search}
           onSearchChange={setSearch}
@@ -69,7 +69,7 @@ export default function ProviderRequests() {
 
         {filtered.length === 0 ? (
           <div className="px-6 py-14 text-center">
-            <p className="text-sm font-semibold text-navy-900">No requests match this filter</p>
+            <p className="text-sm font-semibold text-ink-900">No requests match this filter</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -90,7 +90,7 @@ export default function ProviderRequests() {
                     <td className="whitespace-nowrap px-6 py-4 font-semibold text-brand-500">
                       {req.id}
                     </td>
-                    <td className="whitespace-nowrap px-6 py-4 font-medium text-navy-900">
+                    <td className="whitespace-nowrap px-6 py-4 font-medium text-ink-900">
                       {req.customer}
                     </td>
                     <td className="px-6 py-4 text-slate-600">{req.serviceTitle}</td>
@@ -106,14 +106,14 @@ export default function ProviderRequests() {
                           <button
                             type="button"
                             onClick={() => acceptRequest(req.id)}
-                            className="cursor-pointer rounded-full bg-brand-500 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-brand-600"
+                            className="cursor-pointer rounded-md bg-brand-500 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-brand-600"
                           >
                             Accept
                           </button>
                           <button
                             type="button"
                             onClick={() => declineRequest(req.id)}
-                            className="cursor-pointer rounded-full border border-rose-200 px-3.5 py-1.5 text-xs font-semibold text-rose-600 hover:bg-rose-50"
+                            className="cursor-pointer rounded-md border border-rose-200 px-3.5 py-1.5 text-xs font-semibold text-rose-600 hover:bg-rose-50"
                           >
                             Decline
                           </button>
@@ -124,7 +124,7 @@ export default function ProviderRequests() {
                           <button
                             type="button"
                             onClick={() => startWork(req.id)}
-                            className="cursor-pointer rounded-full bg-navy-900 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-brand-500"
+                            className="cursor-pointer rounded-md bg-ink-900 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-brand-500"
                           >
                             Start work
                           </button>
@@ -134,7 +134,7 @@ export default function ProviderRequests() {
                               setCancelTarget(req)
                               setCancelReason('')
                             }}
-                            className="cursor-pointer rounded-full border border-rose-200 px-3.5 py-1.5 text-xs font-semibold text-rose-600 hover:bg-rose-50"
+                            className="cursor-pointer rounded-md border border-rose-200 px-3.5 py-1.5 text-xs font-semibold text-rose-600 hover:bg-rose-50"
                           >
                             Cancel
                           </button>
@@ -144,7 +144,7 @@ export default function ProviderRequests() {
                         <button
                           type="button"
                           onClick={() => completeWork(req.id)}
-                          className="cursor-pointer rounded-full bg-emerald-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700"
+                          className="cursor-pointer rounded-md bg-emerald-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700"
                         >
                           Complete
                         </button>
@@ -166,7 +166,7 @@ export default function ProviderRequests() {
       {/* Cancel with required reason modal */}
       {cancelTarget && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/65 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink-950/65 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           onClick={() => setCancelTarget(null)}
@@ -174,9 +174,9 @@ export default function ProviderRequests() {
           <form
             onSubmit={handleConfirmCancel}
             onClick={(event) => event.stopPropagation()}
-            className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl"
+            className="w-full max-w-md rounded-lg border border-ink-900/15 bg-white p-6 shadow-2xl"
           >
-            <h3 className="text-lg font-bold text-navy-900">
+            <h3 className="text-lg font-bold text-ink-900">
               Cancel booking {cancelTarget.id}
             </h3>
             <p className="mt-1 text-xs text-slate-500">
@@ -188,19 +188,19 @@ export default function ProviderRequests() {
               value={cancelReason}
               onChange={(event) => setCancelReason(event.target.value)}
               placeholder="Explain why this visit must be cancelled..."
-              className="mt-4 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-brand-500"
+              className="mt-4 w-full rounded-md border border-ink-900/15 px-3.5 py-2.5 text-sm outline-none focus:border-brand-500"
             />
             <div className="mt-5 flex gap-3">
               <button
                 type="button"
                 onClick={() => setCancelTarget(null)}
-                className="flex-1 cursor-pointer rounded-full border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700"
+                className="flex-1 cursor-pointer rounded-md border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700"
               >
                 Keep booking
               </button>
               <button
                 type="submit"
-                className="flex-1 cursor-pointer rounded-full bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-700"
+                className="flex-1 cursor-pointer rounded-md bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-700"
               >
                 Confirm cancel
               </button>

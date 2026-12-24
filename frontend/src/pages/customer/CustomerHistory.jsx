@@ -31,13 +31,13 @@ export default function CustomerHistory() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold tracking-tight text-navy-900 sm:text-3xl">
+        <h1 className="text-2xl font-semibold tracking-tight text-ink-900 sm:text-3xl">
           Booking history
         </h1>
         <p className="mt-1 text-sm text-slate-500">Completed and cancelled visits.</p>
       </div>
 
-      <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-xs">
+      <div className="overflow-hidden surface-card">
         <FilterBar
           searchValue={search}
           onSearchChange={setSearch}
@@ -49,7 +49,7 @@ export default function CustomerHistory() {
 
         {filtered.length === 0 ? (
           <div className="px-6 py-14 text-center">
-            <p className="text-sm font-semibold text-navy-900">No past bookings found</p>
+            <p className="text-sm font-semibold text-ink-900">No past bookings found</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -72,7 +72,7 @@ export default function CustomerHistory() {
                         {booking.id}
                       </Link>
                     </td>
-                    <td className="px-6 py-4 font-medium text-navy-900">
+                    <td className="px-6 py-4 font-medium text-ink-900">
                       {booking.serviceTitle}
                     </td>
                     <td className="whitespace-nowrap px-6 py-4 text-slate-600">
@@ -81,7 +81,7 @@ export default function CustomerHistory() {
                     <td className="whitespace-nowrap px-6 py-4 text-slate-600">
                       {booking.date}, {booking.time}
                     </td>
-                    <td className="whitespace-nowrap px-6 py-4 font-semibold text-navy-900">
+                    <td className="whitespace-nowrap px-6 py-4 font-semibold text-ink-900">
                       ${booking.amount}
                     </td>
                     <td className="whitespace-nowrap px-6 py-4">

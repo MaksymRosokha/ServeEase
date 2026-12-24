@@ -29,7 +29,7 @@ export default function AdminApprovals() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold tracking-tight text-navy-900 sm:text-3xl">
+        <h1 className="text-2xl font-semibold tracking-tight text-ink-900 sm:text-3xl">
           Provider approvals
         </h1>
         <p className="mt-1 text-sm text-slate-500">
@@ -38,8 +38,8 @@ export default function AdminApprovals() {
       </div>
 
       {approvals.length === 0 ? (
-        <div className="rounded-3xl border border-slate-200/80 bg-white p-12 text-center shadow-xs">
-          <p className="text-sm font-semibold text-navy-900">No pending provider approvals</p>
+        <div className="surface-card p-12 text-center shadow-xs">
+          <p className="text-sm font-semibold text-ink-900">No pending provider approvals</p>
           <p className="mt-1 text-xs text-slate-500">
             New provider applications will appear here for document review.
           </p>
@@ -53,7 +53,7 @@ export default function AdminApprovals() {
             return (
               <article
                 key={item.id}
-                className="flex flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-xs sm:flex-row"
+                className="flex flex-col overflow-hidden surface-card sm:flex-row"
               >
                 <div className="h-44 w-full shrink-0 bg-slate-100 sm:h-auto sm:w-56">
                   {item.image ? (
@@ -68,7 +68,7 @@ export default function AdminApprovals() {
                 </div>
 
                 <div className="flex min-w-0 flex-1 flex-col justify-center p-6">
-                  <h2 className="text-lg font-bold text-navy-900">{item.name}</h2>
+                  <h2 className="text-lg font-bold text-ink-900">{item.name}</h2>
                   <p className="mt-0.5 text-xs text-slate-500">
                     {item.trade}, {item.area}, {item.experience}
                   </p>
@@ -96,7 +96,7 @@ export default function AdminApprovals() {
                       type="button"
                       disabled={!allChecked}
                       onClick={() => approveProvider(item.id)}
-                      className={`rounded-full px-5 py-2 text-xs font-semibold transition ${
+                      className={`rounded-md px-5 py-2 text-xs font-semibold transition ${
                         allChecked
                           ? 'btn-brand-glow cursor-pointer bg-brand-500 text-white hover:bg-brand-600'
                           : 'cursor-not-allowed bg-slate-200 text-slate-400'
@@ -107,7 +107,7 @@ export default function AdminApprovals() {
                     <button
                       type="button"
                       onClick={() => rejectProvider(item.id)}
-                      className="cursor-pointer rounded-full border border-rose-200 px-5 py-2 text-xs font-semibold text-rose-600 transition hover:bg-rose-50"
+                      className="cursor-pointer rounded-md border border-rose-200 px-5 py-2 text-xs font-semibold text-rose-600 transition hover:bg-rose-50"
                     >
                       Reject
                     </button>

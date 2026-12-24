@@ -23,12 +23,12 @@ export default function ProviderProfile() {
   return (
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <h1 className="text-2xl font-extrabold tracking-tight text-navy-900 sm:text-3xl">
+        <h1 className="text-2xl font-semibold tracking-tight text-ink-900 sm:text-3xl">
           Profile settings
         </h1>
         <Link
           to="/"
-          className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-navy-900 transition hover:bg-slate-50"
+          className="inline-flex items-center justify-center rounded-md border border-ink-900/15 bg-white px-4 py-2 text-xs font-semibold text-ink-900 transition hover:bg-slate-50"
         >
           View public site
         </Link>
@@ -37,22 +37,22 @@ export default function ProviderProfile() {
       <div className="grid gap-6 lg:grid-cols-12">
         <form
           onSubmit={handleSave}
-          className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs lg:col-span-7"
+          className="surface-card p-6 lg:col-span-7"
         >
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-navy-900">Your details</h2>
+            <h2 className="text-base font-bold text-ink-900">Your details</h2>
             {editing ? (
               <div className="flex gap-2">
                 <button
                   type="button"
                   onClick={() => setEditing(false)}
-                  className="cursor-pointer rounded-full border border-slate-200 px-3.5 py-1.5 text-xs font-semibold text-slate-600"
+                  className="cursor-pointer rounded-md border border-slate-200 px-3.5 py-1.5 text-xs font-semibold text-slate-600"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="cursor-pointer rounded-full bg-brand-500 px-4 py-1.5 text-xs font-semibold text-white"
+                  className="cursor-pointer rounded-md bg-brand-500 px-4 py-1.5 text-xs font-semibold text-white"
                 >
                   Save
                 </button>
@@ -61,7 +61,7 @@ export default function ProviderProfile() {
               <button
                 type="button"
                 onClick={() => setEditing(true)}
-                className="cursor-pointer rounded-full border border-slate-200 px-4 py-1.5 text-xs font-semibold text-navy-900 hover:bg-slate-50"
+                className="cursor-pointer rounded-md border border-slate-200 px-4 py-1.5 text-xs font-semibold text-ink-900 hover:bg-slate-50"
               >
                 Edit profile
               </button>
@@ -84,7 +84,7 @@ export default function ProviderProfile() {
                   disabled={!editing}
                   value={form[field.key]}
                   onChange={(e) => setForm((p) => ({ ...p, [field.key]: e.target.value }))}
-                  className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition ${
+                  className={`w-full rounded-lg border px-3.5 py-2.5 text-sm outline-none transition ${
                     editing
                       ? 'border-slate-300 bg-white focus:border-brand-500'
                       : 'border-slate-100 bg-surface text-slate-700'
@@ -99,7 +99,7 @@ export default function ProviderProfile() {
                 disabled={!editing}
                 value={form.bio}
                 onChange={(e) => setForm((p) => ({ ...p, bio: e.target.value }))}
-                className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition ${
+                className={`w-full rounded-lg border px-3.5 py-2.5 text-sm outline-none transition ${
                   editing
                     ? 'border-slate-300 bg-white focus:border-brand-500'
                     : 'border-slate-100 bg-surface text-slate-700'
@@ -110,8 +110,8 @@ export default function ProviderProfile() {
         </form>
 
         <div className="space-y-6 lg:col-span-5">
-          <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs">
-            <h2 className="text-base font-bold text-navy-900">Verification</h2>
+          <div className="surface-card p-6">
+            <h2 className="text-base font-bold text-ink-900">Verification</h2>
             <ul className="mt-4 space-y-3 text-sm">
               {['Identity document', 'Trade certificate', 'Address proof'].map((doc) => (
                 <li key={doc} className="flex items-center justify-between">
@@ -122,8 +122,8 @@ export default function ProviderProfile() {
             </ul>
           </div>
 
-          <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs">
-            <h2 className="text-base font-bold text-navy-900">Notification preferences</h2>
+          <div className="surface-card p-6">
+            <h2 className="text-base font-bold text-ink-900">Notification preferences</h2>
             <ul className="mt-4 space-y-4">
               {[
                 { key: 'bookingUpdates', label: 'Booking updates' },

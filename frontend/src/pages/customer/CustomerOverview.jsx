@@ -39,7 +39,7 @@ export default function CustomerOverview() {
       {/* Header */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-navy-900 sm:text-3xl">
+          <h1 className="text-2xl font-semibold tracking-tight text-ink-900 sm:text-3xl">
             Good to see you, {firstName}
           </h1>
           <p className="mt-1 text-sm text-slate-500">
@@ -48,7 +48,7 @@ export default function CustomerOverview() {
         </div>
         <Link
           to="/customer/browse"
-          className="btn-brand-glow inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-600"
+          className="btn-brand-glow inline-flex items-center justify-center gap-2 rounded-md bg-brand-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-600"
         >
           Book a service
           <svg className="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2">
@@ -59,11 +59,11 @@ export default function CustomerOverview() {
 
       {/* Featured active booking banner */}
       {featured ? (
-        <div className="grid overflow-hidden rounded-3xl bg-navy-950 text-white shadow-md md:grid-cols-12">
+        <div className="grid overflow-hidden rounded-lg bg-ink-950 text-white shadow-md md:grid-cols-12">
           <div className="flex flex-col justify-between p-6 sm:p-8 md:col-span-7">
             <div>
               <StatusBadge status={featured.status} dark />
-              <h2 className="mt-5 text-2xl font-extrabold tracking-tight sm:text-3xl">
+              <h2 className="mt-5 text-2xl font-semibold tracking-tight sm:text-3xl">
                 {featured.serviceTitle}
               </h2>
               <p className="mt-1.5 text-sm text-slate-300">
@@ -73,7 +73,7 @@ export default function CustomerOverview() {
             <div className="mt-6">
               <Link
                 to={`/customer/bookings/${featured.id}`}
-                className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-navy-900 transition hover:bg-slate-100"
+                className="inline-flex items-center gap-2 rounded-md bg-white px-5 py-2.5 text-sm font-semibold text-ink-900 transition hover:bg-slate-100"
               >
                 Track booking
                 <svg className="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2">
@@ -91,14 +91,14 @@ export default function CustomerOverview() {
           </div>
         </div>
       ) : (
-        <div className="rounded-3xl border border-slate-200/80 bg-white p-8 text-center">
-          <h2 className="text-lg font-bold text-navy-900">No upcoming visits</h2>
+        <div className="surface-card p-8 text-center">
+          <h2 className="text-lg font-bold text-ink-900">No upcoming visits</h2>
           <p className="mt-1 text-sm text-slate-500">
             Browse verified local services to book your next visit.
           </p>
           <Link
             to="/customer/browse"
-            className="mt-4 inline-flex rounded-full bg-brand-500 px-5 py-2.5 text-sm font-semibold text-white"
+            className="mt-4 inline-flex rounded-md bg-brand-500 px-5 py-2.5 text-sm font-semibold text-white"
           >
             Browse services
           </Link>
@@ -111,9 +111,9 @@ export default function CustomerOverview() {
       {/* Bottom 2-column row */}
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Spend bar chart */}
-        <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs lg:col-span-7">
+        <div className="surface-card p-6 lg:col-span-7">
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-bold text-navy-900">
+            <h3 className="text-base font-bold text-ink-900">
               Home care spend, last six months
             </h3>
             <span className="text-xs text-slate-400">Sample USD figures</span>
@@ -130,7 +130,7 @@ export default function CustomerOverview() {
                   <div className="flex h-32 w-full items-end justify-center">
                     <div
                       style={{ height: `${heightPct}%` }}
-                      className={`w-full max-w-10 rounded-t-xl transition-all ${
+                      className={`w-full max-w-10 rounded-t-md transition-all ${
                         item.amount > 0 ? 'bg-brand-500' : 'bg-slate-100'
                       }`}
                     />
@@ -152,9 +152,9 @@ export default function CustomerOverview() {
         </div>
 
         {/* Next visit progress */}
-        <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs lg:col-span-5">
+        <div className="surface-card p-6 lg:col-span-5">
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-bold text-navy-900">Next visit progress</h3>
+            <h3 className="text-base font-bold text-ink-900">Next visit progress</h3>
             {featured && (
               <Link
                 to={`/customer/bookings/${featured.id}`}
@@ -195,7 +195,7 @@ export default function CustomerOverview() {
                   </span>
                   <span
                     className={`text-sm font-semibold ${
-                      done ? 'text-navy-900' : 'text-slate-400'
+                      done ? 'text-ink-900' : 'text-slate-400'
                     }`}
                   >
                     {step.label}

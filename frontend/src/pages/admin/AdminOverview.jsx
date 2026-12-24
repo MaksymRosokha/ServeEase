@@ -67,7 +67,7 @@ export default function AdminOverview() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold tracking-tight text-navy-900 sm:text-3xl">
+        <h1 className="text-2xl font-semibold tracking-tight text-ink-900 sm:text-3xl">
           Platform overview
         </h1>
         <p className="mt-1 text-sm text-slate-500">
@@ -79,9 +79,9 @@ export default function AdminOverview() {
 
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Bookings per month */}
-        <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs lg:col-span-7">
+        <div className="surface-card p-6 lg:col-span-7">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-navy-900">Bookings per month</h2>
+            <h2 className="text-base font-bold text-ink-900">Bookings per month</h2>
             <span className="text-xs text-slate-400">Sample data</span>
           </div>
           <div className="mt-5">
@@ -95,14 +95,14 @@ export default function AdminOverview() {
         </div>
 
         {/* Live bookings by trade */}
-        <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs lg:col-span-5">
-          <h2 className="text-base font-bold text-navy-900">Live bookings by trade</h2>
+        <div className="surface-card p-6 lg:col-span-5">
+          <h2 className="text-base font-bold text-ink-900">Live bookings by trade</h2>
           <ul className="mt-6 space-y-4">
             {liveByTrade.map((item) => (
               <li key={item.name}>
                 <div className="flex items-center justify-between text-sm">
                   <span className="font-medium text-slate-700">{item.name}</span>
-                  <span className="font-bold text-navy-900">{item.count}</span>
+                  <span className="font-bold text-ink-900">{item.count}</span>
                 </div>
                 <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-100">
                   <div
@@ -120,9 +120,9 @@ export default function AdminOverview() {
 
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Needs approval */}
-        <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs">
+        <div className="surface-card p-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-navy-900">Needs approval</h2>
+            <h2 className="text-base font-bold text-ink-900">Needs approval</h2>
             <Link
               to="/admin/approvals"
               className="text-xs font-semibold text-brand-500 hover:underline"
@@ -138,7 +138,7 @@ export default function AdminOverview() {
               {pendingApprovals.map((item) => (
                 <li key={item.id} className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
                   <div className="flex min-w-0 items-center gap-3">
-                    <div className="h-10 w-10 shrink-0 overflow-hidden rounded-xl bg-slate-100">
+                    <div className="h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-slate-100">
                       {item.image ? (
                         <img
                           src={item.image}
@@ -150,7 +150,7 @@ export default function AdminOverview() {
                       )}
                     </div>
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-bold text-navy-900">{item.name}</p>
+                      <p className="truncate text-sm font-bold text-ink-900">{item.name}</p>
                       <p className="truncate text-xs text-slate-500">
                         {item.trade} · {item.area}
                       </p>
@@ -164,9 +164,9 @@ export default function AdminOverview() {
         </div>
 
         {/* Open complaints */}
-        <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs">
+        <div className="surface-card p-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-navy-900">Open complaints</h2>
+            <h2 className="text-base font-bold text-ink-900">Open complaints</h2>
             <Link
               to="/admin/complaints"
               className="text-xs font-semibold text-brand-500 hover:underline"
@@ -182,7 +182,7 @@ export default function AdminOverview() {
               {highlightedComplaints.map((item) => (
                 <li key={item.id} className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-bold text-navy-900">{item.title}</p>
+                    <p className="truncate text-sm font-bold text-ink-900">{item.title}</p>
                     <p className="truncate text-xs text-slate-500">
                       {item.id} · {item.customer}
                     </p>

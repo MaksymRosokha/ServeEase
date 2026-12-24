@@ -1,25 +1,41 @@
 export default function StatGrid({ stats }) {
   return (
-    <div className="grid overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-xs sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-slate-100">
-      {stats.map((stat) => (
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {stats.map((stat, index) => (
         <div
           key={stat.label}
-          className={`p-6 ${
-            stat.dark ? 'bg-navy-900 text-white' : 'bg-white text-navy-900'
+          className={`relative overflow-hidden rounded-lg border p-5 ${
+            stat.dark
+              ? 'border-ink-950 bg-ink-950 text-white'
+              : 'border-ink-900/12 bg-white text-ink-950'
           }`}
         >
-          <p
-            className={`text-xs font-medium ${
-              stat.dark ? 'text-slate-300' : 'text-slate-500'
-            }`}
-          >
-            {stat.label}
+          {stat.dark && (
+            <span className="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full bg-sun/80" />
+          )}
+          <div className="relative flex items-start justify-between gap-3">
+            <p
+              className={`text-[10px] font-bold uppercase tracking-[0.16em] ${
+                stat.dark ? 'text-white/60' : 'text-slate-500'
+              }`}
+            >
+              {stat.label}
+            </p>
+            <span
+              className={`font-display text-xs ${
+                stat.dark ? 'text-sun' : 'text-brand-500'
+              }`}
+            >
+              0{index + 1}
+            </span>
+          </div>
+          <p className="relative mt-4 font-display text-4xl font-semibold leading-none tracking-tight">
+            {stat.value}
           </p>
-          <p className="mt-2.5 text-3xl font-extrabold tracking-tight">{stat.value}</p>
           {stat.note && (
             <p
-              className={`mt-1 text-xs ${
-                stat.dark ? 'text-cyan-accent' : 'text-slate-400'
+              className={`relative mt-2.5 text-xs font-medium ${
+                stat.dark ? 'text-sun' : 'text-slate-500'
               }`}
             >
               {stat.note}

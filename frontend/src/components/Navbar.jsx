@@ -60,8 +60,8 @@ export default function Navbar({ onSelectCategory }) {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         solidLight
-          ? 'border-b border-slate-200/80 bg-white/95 text-navy-900 shadow-sm backdrop-blur-md'
-          : 'bg-transparent text-white'
+          ? 'border-b border-ink-900/10 bg-surface/90 text-ink-950 shadow-[0_14px_36px_-32px_rgba(8,9,12,0.65)] backdrop-blur-md'
+          : 'bg-transparent text-ink-950'
       }`}
     >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-10">
@@ -70,29 +70,23 @@ export default function Navbar({ onSelectCategory }) {
           onClick={() => setMobileOpen(false)}
           className="inline-flex items-center gap-2.5"
         >
-          <Logo className="h-7 w-7" />
-          <span className="text-lg font-bold tracking-tight">ServeEase</span>
+          <Logo className="h-8 w-8" />
+          <span className="font-display text-xl font-semibold tracking-tight">ServeEase</span>
         </Link>
 
         {/* Desktop navigation */}
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
           <button
             type="button"
             onClick={() => {
               onSelectCategory?.('All')
               handleSectionLink('top')
             }}
-            className={`relative cursor-pointer py-1 text-sm font-medium transition-colors ${
-              isHome
-                ? solidLight
-                  ? 'text-navy-900'
-                  : 'text-white'
-                : 'text-slate-600 hover:text-navy-900'
-            }`}
+            className="relative cursor-pointer py-1 text-sm font-semibold text-ink-900 transition-colors hover:text-brand-500"
           >
             Home
             {isHome && (
-              <span className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-cyan-accent" />
+              <span className="absolute inset-x-0 -bottom-1.5 h-0.5 bg-brand-500" />
             )}
           </button>
 
@@ -101,11 +95,7 @@ export default function Navbar({ onSelectCategory }) {
               type="button"
               onClick={() => setServicesOpen((prev) => !prev)}
               aria-expanded={servicesOpen}
-              className={`inline-flex cursor-pointer items-center gap-1 py-1 text-sm font-medium transition-colors ${
-                solidLight
-                  ? 'text-slate-600 hover:text-navy-900'
-                  : 'text-slate-200 hover:text-white'
-              }`}
+              className="inline-flex cursor-pointer items-center gap-1 py-1 text-sm font-semibold text-ink-900 transition-colors hover:text-brand-500"
             >
               Services
               <svg
@@ -122,21 +112,21 @@ export default function Navbar({ onSelectCategory }) {
             </button>
 
             {servicesOpen && (
-              <div className="absolute left-0 top-full mt-3 w-52 overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-2 text-navy-900 shadow-xl">
+              <div className="absolute left-0 top-full mt-3 w-56 overflow-hidden rounded-lg border border-ink-900/12 bg-white p-2 text-ink-950 shadow-[0_24px_48px_-28px_rgba(8,9,12,0.5)]">
                 <button
                   type="button"
                   onClick={() => handleSectionLink('services', 'All')}
-                  className="flex w-full cursor-pointer items-center rounded-xl px-3 py-2 text-left text-sm font-semibold text-brand-500 transition-colors hover:bg-slate-50"
+                  className="flex w-full cursor-pointer items-center rounded-md px-3 py-2 text-left text-sm font-bold text-brand-500 transition-colors hover:bg-surface"
                 >
                   All services
                 </button>
-                <div className="my-1 border-t border-slate-100" />
+                <div className="my-1 border-t border-ink-900/10" />
                 {SERVICE_CATEGORIES.map((category) => (
                   <button
                     key={category}
                     type="button"
                     onClick={() => handleSectionLink('services', category)}
-                    className="flex w-full cursor-pointer items-center rounded-xl px-3 py-2 text-left text-sm text-slate-700 transition-colors hover:bg-slate-50 hover:text-navy-900"
+                    className="flex w-full cursor-pointer items-center rounded-md px-3 py-2 text-left text-sm font-medium text-slate-700 transition-colors hover:bg-surface hover:text-ink-950"
                   >
                     {category}
                   </button>
@@ -148,11 +138,7 @@ export default function Navbar({ onSelectCategory }) {
           <button
             type="button"
             onClick={() => handleSectionLink('about')}
-            className={`cursor-pointer py-1 text-sm font-medium transition-colors ${
-              solidLight
-                ? 'text-slate-600 hover:text-navy-900'
-                : 'text-slate-200 hover:text-white'
-            }`}
+            className="cursor-pointer py-1 text-sm font-semibold text-ink-900 transition-colors hover:text-brand-500"
           >
             About
           </button>
@@ -160,11 +146,7 @@ export default function Navbar({ onSelectCategory }) {
           <button
             type="button"
             onClick={() => handleSectionLink('contact')}
-            className={`cursor-pointer py-1 text-sm font-medium transition-colors ${
-              solidLight
-                ? 'text-slate-600 hover:text-navy-900'
-                : 'text-slate-200 hover:text-white'
-            }`}
+            className="cursor-pointer py-1 text-sm font-semibold text-ink-900 transition-colors hover:text-brand-500"
           >
             Contact
           </button>
@@ -174,21 +156,13 @@ export default function Navbar({ onSelectCategory }) {
         <div className="hidden items-center gap-5 md:flex">
           <Link
             to="/login"
-            className={`text-sm font-medium transition-colors ${
-              solidLight
-                ? 'text-slate-700 hover:text-navy-900'
-                : 'text-slate-200 hover:text-white'
-            }`}
+            className="text-sm font-semibold text-ink-900 transition-colors hover:text-brand-500"
           >
             Log in
           </Link>
           <Link
             to="/login?mode=register"
-            className={`rounded-full px-5 py-2.5 text-sm font-semibold transition-all ${
-              solidLight
-                ? 'bg-navy-900 text-white hover:bg-navy-800'
-                : 'bg-white text-navy-900 hover:bg-slate-100'
-            }`}
+            className="rounded-md bg-ink-950 px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-brand-500"
           >
             Create account
           </Link>
@@ -200,9 +174,7 @@ export default function Navbar({ onSelectCategory }) {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={mobileOpen}
-          className={`inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl md:hidden ${
-            solidLight ? 'text-navy-900 hover:bg-slate-100' : 'text-white hover:bg-white/10'
-          }`}
+          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-ink-900/15 bg-white/60 text-ink-950 md:hidden"
         >
           {mobileOpen ? (
             <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -218,49 +190,49 @@ export default function Navbar({ onSelectCategory }) {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="border-t border-slate-200 bg-white px-6 pb-6 pt-4 text-navy-900 shadow-lg md:hidden">
+        <div className="border-t border-ink-900/10 bg-white px-6 pb-6 pt-4 text-ink-950 shadow-xl md:hidden">
           <div className="flex flex-col gap-1">
             <button
               type="button"
               onClick={() => handleSectionLink('top')}
-              className="rounded-xl px-3 py-2.5 text-left text-sm font-medium hover:bg-slate-50"
+              className="rounded-md px-3 py-2.5 text-left text-sm font-semibold hover:bg-surface"
             >
               Home
             </button>
             <button
               type="button"
               onClick={() => handleSectionLink('services', 'All')}
-              className="rounded-xl px-3 py-2.5 text-left text-sm font-medium hover:bg-slate-50"
+              className="rounded-md px-3 py-2.5 text-left text-sm font-semibold hover:bg-surface"
             >
               Services
             </button>
             <button
               type="button"
               onClick={() => handleSectionLink('about')}
-              className="rounded-xl px-3 py-2.5 text-left text-sm font-medium hover:bg-slate-50"
+              className="rounded-md px-3 py-2.5 text-left text-sm font-semibold hover:bg-surface"
             >
               About
             </button>
             <button
               type="button"
               onClick={() => handleSectionLink('contact')}
-              className="rounded-xl px-3 py-2.5 text-left text-sm font-medium hover:bg-slate-50"
+              className="rounded-md px-3 py-2.5 text-left text-sm font-semibold hover:bg-surface"
             >
               Contact
             </button>
           </div>
-          <div className="mt-4 flex flex-col gap-2.5 border-t border-slate-100 pt-4">
+          <div className="mt-4 flex flex-col gap-2.5 border-t border-ink-900/10 pt-4">
             <Link
               to="/login"
               onClick={() => setMobileOpen(false)}
-              className="rounded-full border border-slate-200 px-4 py-2.5 text-center text-sm font-semibold text-navy-900"
+              className="rounded-md border border-ink-900/15 px-4 py-2.5 text-center text-sm font-semibold text-ink-950"
             >
               Log in
             </Link>
             <Link
               to="/login?mode=register"
               onClick={() => setMobileOpen(false)}
-              className="rounded-full bg-navy-900 px-4 py-2.5 text-center text-sm font-semibold text-white"
+              className="rounded-md bg-ink-950 px-4 py-2.5 text-center text-sm font-semibold text-white"
             >
               Create account
             </Link>

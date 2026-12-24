@@ -33,7 +33,7 @@ export default function AdminBookings() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold tracking-tight text-navy-900 sm:text-3xl">
+        <h1 className="text-2xl font-semibold tracking-tight text-ink-900 sm:text-3xl">
           Bookings
         </h1>
         <p className="mt-1 text-sm text-slate-500">
@@ -41,7 +41,7 @@ export default function AdminBookings() {
         </p>
       </div>
 
-      <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-xs">
+      <div className="overflow-hidden surface-card">
         <FilterBar
           searchValue={search}
           onSearchChange={setSearch}
@@ -53,7 +53,7 @@ export default function AdminBookings() {
 
         {filtered.length === 0 ? (
           <div className="px-6 py-14 text-center">
-            <p className="text-sm font-semibold text-navy-900">No bookings match this filter</p>
+            <p className="text-sm font-semibold text-ink-900">No bookings match this filter</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -75,7 +75,7 @@ export default function AdminBookings() {
                     <td className="whitespace-nowrap px-6 py-4 font-semibold text-brand-500">
                       {booking.id}
                     </td>
-                    <td className="whitespace-nowrap px-6 py-4 font-medium text-navy-900">
+                    <td className="whitespace-nowrap px-6 py-4 font-medium text-ink-900">
                       {booking.customer}
                     </td>
                     <td className="whitespace-nowrap px-6 py-4 text-slate-600">
@@ -85,7 +85,7 @@ export default function AdminBookings() {
                     <td className="whitespace-nowrap px-6 py-4 text-slate-600">
                       {booking.date}
                     </td>
-                    <td className="whitespace-nowrap px-6 py-4 font-semibold text-navy-900">
+                    <td className="whitespace-nowrap px-6 py-4 font-semibold text-ink-900">
                       ${booking.amount}
                     </td>
                     <td className="whitespace-nowrap px-6 py-4">

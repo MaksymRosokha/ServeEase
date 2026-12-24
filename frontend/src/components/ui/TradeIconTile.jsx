@@ -2,7 +2,7 @@ export default function TradeIconTile({ type, className = '' }) {
   if (type === 'plumbing') {
     return (
       <div
-        className={`flex h-full w-full items-center justify-center bg-gradient-to-br from-navy-900 via-navy-800 to-brand-600 text-cyan-accent ${className}`}
+        className={`flex h-full w-full items-center justify-center bg-gradient-to-br from-ink-900 via-ink-800 to-brand-500 text-sun ${className}`}
       >
         <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
           <path
@@ -18,7 +18,7 @@ export default function TradeIconTile({ type, className = '' }) {
 
   return (
     <div
-      className={`flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-800 via-navy-800 to-brand-500 text-white ${className}`}
+      className={`flex h-full w-full items-center justify-center bg-gradient-to-br from-ink-950 via-ink-800 to-brand-400 text-white ${className}`}
     >
       <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
         <rect x="4" y="4" width="13" height="6" rx="1.5" />

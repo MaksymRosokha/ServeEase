@@ -31,7 +31,7 @@ export default function AdminCustomers() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold tracking-tight text-navy-900 sm:text-3xl">
+        <h1 className="text-2xl font-semibold tracking-tight text-ink-900 sm:text-3xl">
           Customers
         </h1>
         <p className="mt-1 text-sm text-slate-500">
@@ -39,7 +39,7 @@ export default function AdminCustomers() {
         </p>
       </div>
 
-      <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-xs">
+      <div className="overflow-hidden surface-card">
         <FilterBar
           searchValue={search}
           onSearchChange={setSearch}
@@ -51,7 +51,7 @@ export default function AdminCustomers() {
 
         {filtered.length === 0 ? (
           <div className="px-6 py-14 text-center">
-            <p className="text-sm font-semibold text-navy-900">No customers match this filter</p>
+            <p className="text-sm font-semibold text-ink-900">No customers match this filter</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -70,7 +70,7 @@ export default function AdminCustomers() {
                 {filtered.map((customer) => (
                   <tr key={customer.id} className="transition-colors hover:bg-slate-50/70">
                     <td className="px-6 py-4">
-                      <p className="font-bold text-navy-900">{customer.name}</p>
+                      <p className="font-bold text-ink-900">{customer.name}</p>
                       <p className="mt-0.5 text-xs text-slate-500">{customer.email}</p>
                     </td>
                     <td className="whitespace-nowrap px-6 py-4 text-slate-600">
@@ -89,10 +89,10 @@ export default function AdminCustomers() {
                       <button
                         type="button"
                         onClick={() => toggleCustomerActive(customer.id)}
-                        className={`cursor-pointer rounded-full border px-4 py-1.5 text-xs font-semibold transition ${
+                        className={`cursor-pointer rounded-md border px-4 py-1.5 text-xs font-semibold transition ${
                           customer.is_active
                             ? 'border-rose-200 text-rose-600 hover:bg-rose-50'
-                            : 'border-slate-200 text-navy-900 hover:bg-slate-50'
+                            : 'border-slate-200 text-ink-900 hover:bg-slate-50'
                         }`}
                       >
                         {customer.is_active ? 'Suspend' : 'Reactivate'}

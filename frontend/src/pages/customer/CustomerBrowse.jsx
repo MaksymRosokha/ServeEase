@@ -32,7 +32,7 @@ export default function CustomerBrowse() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold tracking-tight text-navy-900 sm:text-3xl">
+        <h1 className="text-2xl font-semibold tracking-tight text-ink-900 sm:text-3xl">
           Browse services
         </h1>
         <p className="mt-1 text-sm text-slate-500">Pick a service to choose a time.</p>
@@ -55,7 +55,7 @@ export default function CustomerBrowse() {
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Search services"
-          className="w-full rounded-2xl border border-slate-200/80 bg-white py-3 pl-11 pr-4 text-sm text-navy-900 shadow-xs outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/15"
+          className="w-full rounded-md border border-ink-900/15 bg-white py-3 pl-11 pr-4 text-sm text-ink-900 shadow-xs outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/15"
         />
       </div>
 
@@ -68,10 +68,10 @@ export default function CustomerBrowse() {
               key={item}
               type="button"
               onClick={() => setCategory(item)}
-              className={`cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+              className={`cursor-pointer rounded-md px-4 py-1.5 text-xs font-semibold transition ${
                 active
-                  ? 'bg-navy-900 text-white'
-                  : 'bg-white text-slate-600 ring-1 ring-slate-200/80 hover:bg-slate-50 hover:text-navy-900'
+                  ? 'bg-ink-900 text-white'
+                  : 'bg-white text-slate-600 ring-1 ring-slate-200/80 hover:bg-slate-50 hover:text-ink-900'
               }`}
             >
               {item}
@@ -81,17 +81,17 @@ export default function CustomerBrowse() {
       </div>
 
       {/* Services list */}
-      <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-xs">
+      <div className="overflow-hidden surface-card">
         {filtered.length === 0 ? (
           <div className="px-6 py-14 text-center">
-            <p className="text-sm font-semibold text-navy-900">No services match your filter</p>
+            <p className="text-sm font-semibold text-ink-900">No services match your filter</p>
             <button
               type="button"
               onClick={() => {
                 setQuery('')
                 setCategory('All')
               }}
-              className="mt-3 cursor-pointer rounded-full bg-navy-900 px-4 py-2 text-xs font-semibold text-white"
+              className="mt-3 cursor-pointer rounded-md bg-ink-900 px-4 py-2 text-xs font-semibold text-white"
             >
               Reset filters
             </button>
@@ -104,7 +104,7 @@ export default function CustomerBrowse() {
                 className="flex flex-col gap-4 p-5 transition-colors hover:bg-slate-50/70 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="flex items-center gap-4">
-                  <div className="h-14 w-14 shrink-0 overflow-hidden rounded-2xl rounded-t-full bg-slate-100">
+                  <div className="h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-slate-100">
                     {service.image ? (
                       <img
                         src={service.image}
@@ -116,7 +116,7 @@ export default function CustomerBrowse() {
                     )}
                   </div>
                   <div>
-                    <h2 className="text-sm font-bold text-navy-900">{service.title}</h2>
+                    <h2 className="text-sm font-bold text-ink-900">{service.title}</h2>
                     <p className="mt-0.5 text-xs text-slate-500">
                       {service.provider}, {service.duration}
                     </p>
@@ -124,13 +124,13 @@ export default function CustomerBrowse() {
                 </div>
 
                 <div className="flex items-center justify-between gap-5 sm:justify-end">
-                  <span className="text-base font-extrabold text-navy-900">
+                  <span className="text-base font-semibold text-ink-900">
                     ${service.price}
                   </span>
                   <button
                     type="button"
                     onClick={() => setBookingService(service)}
-                    className="cursor-pointer rounded-full bg-navy-900 px-5 py-2 text-xs font-semibold text-white transition hover:bg-brand-500"
+                    className="cursor-pointer rounded-md bg-ink-900 px-5 py-2 text-xs font-semibold text-white transition hover:bg-brand-500"
                   >
                     Book
                   </button>

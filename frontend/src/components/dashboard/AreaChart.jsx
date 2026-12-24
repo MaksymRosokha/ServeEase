@@ -52,8 +52,8 @@ export default function AreaChart({
     >
       <defs>
         <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#2f6df6" stopOpacity="0.28" />
-          <stop offset="100%" stopColor="#2f6df6" stopOpacity="0.02" />
+          <stop offset="0%" stopColor="#6d4aff" stopOpacity="0.24" />
+          <stop offset="100%" stopColor="#6d4aff" stopOpacity="0.02" />
         </linearGradient>
       </defs>
 
@@ -64,8 +64,9 @@ export default function AreaChart({
             x2={width - padding.right}
             y1={tick.y}
             y2={tick.y}
-            stroke="#eef2f8"
+            stroke="#dfe3ee"
             strokeWidth="1"
+            strokeDasharray="2 5"
           />
           <text
             x={padding.left - 10}
@@ -84,7 +85,7 @@ export default function AreaChart({
         <path
           d={linePath}
           fill="none"
-          stroke="#2f6df6"
+          stroke="#6d4aff"
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -93,7 +94,7 @@ export default function AreaChart({
 
       {points.map((point) => (
         <g key={point.label}>
-          <circle cx={point.x} cy={point.y} r="3.5" fill="#ffffff" stroke="#2f6df6" strokeWidth="2">
+          <circle cx={point.x} cy={point.y} r="4" fill="#ffffff" stroke="#6d4aff" strokeWidth="2">
             <title>{`${point.label}: ${formatPoint(point.value)}`}</title>
           </circle>
           <text

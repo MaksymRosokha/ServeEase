@@ -15,7 +15,7 @@ export default function ProviderAvailability() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-navy-900 sm:text-3xl">
+          <h1 className="text-2xl font-semibold tracking-tight text-ink-900 sm:text-3xl">
             Availability
           </h1>
           <p className="mt-1 text-sm text-slate-500">
@@ -25,22 +25,22 @@ export default function ProviderAvailability() {
         <button
           type="button"
           onClick={handleSave}
-          className="btn-brand-glow cursor-pointer rounded-full bg-brand-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-600"
+          className="btn-brand-glow cursor-pointer rounded-md bg-brand-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-600"
         >
           Save availability
         </button>
       </div>
 
       {savedNotice && (
-        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-3 text-sm font-medium text-emerald-900">
+        <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-5 py-3 text-sm font-medium text-emerald-900">
           Weekly availability saved ({openSlots.length} open slots).
         </div>
       )}
 
       {/* Away mode toggle */}
-      <div className="flex items-center justify-between gap-4 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs">
+      <div className="flex items-center justify-between gap-4 surface-card p-6">
         <div>
-          <h2 className="text-sm font-bold text-navy-900">Away mode</h2>
+          <h2 className="text-sm font-bold text-ink-900">Away mode</h2>
           <p className="mt-0.5 text-xs text-slate-500">
             Pause new requests without losing your weekly hours.
           </p>
@@ -63,11 +63,11 @@ export default function ProviderAvailability() {
       </div>
 
       {/* Weekly slot matrix */}
-      <div className="overflow-x-auto rounded-3xl border border-slate-200/80 bg-white p-5 shadow-xs sm:p-6">
+      <div className="overflow-x-auto surface-card p-5 sm:p-6">
         <div className="grid min-w-[680px] grid-cols-7 gap-2.5">
           {AVAILABILITY_DAYS.map((day) => (
             <div key={day} className="space-y-2.5">
-              <div className="rounded-xl bg-surface py-2 text-center text-xs font-bold text-navy-900">
+              <div className="rounded-lg bg-surface py-2 text-center text-xs font-bold text-ink-900">
                 {day}
               </div>
               {AVAILABILITY_TIMES.map((time) => {
@@ -78,7 +78,7 @@ export default function ProviderAvailability() {
                     key={slotKey}
                     type="button"
                     onClick={() => toggleSlot(slotKey)}
-                    className={`w-full cursor-pointer rounded-xl py-2.5 text-xs font-semibold transition ${
+                    className={`w-full cursor-pointer rounded-lg py-2.5 text-xs font-semibold transition ${
                       active
                         ? 'bg-brand-500 text-white shadow-xs hover:bg-brand-600'
                         : 'bg-surface text-slate-500 hover:bg-slate-200/70'

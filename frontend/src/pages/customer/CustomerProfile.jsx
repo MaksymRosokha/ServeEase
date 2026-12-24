@@ -19,7 +19,7 @@ export default function CustomerProfile() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-extrabold tracking-tight text-navy-900 sm:text-3xl">
+      <h1 className="text-2xl font-semibold tracking-tight text-ink-900 sm:text-3xl">
         Profile settings
       </h1>
 
@@ -27,10 +27,10 @@ export default function CustomerProfile() {
         {/* User details */}
         <form
           onSubmit={handleSave}
-          className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs lg:col-span-7"
+          className="surface-card p-6 lg:col-span-7"
         >
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-navy-900">Your details</h2>
+            <h2 className="text-base font-bold text-ink-900">Your details</h2>
             {editing ? (
               <div className="flex items-center gap-2">
                 <button
@@ -44,13 +44,13 @@ export default function CustomerProfile() {
                     })
                     setEditing(false)
                   }}
-                  className="cursor-pointer rounded-full border border-slate-200 px-3.5 py-1.5 text-xs font-semibold text-slate-600"
+                  className="cursor-pointer rounded-md border border-slate-200 px-3.5 py-1.5 text-xs font-semibold text-slate-600"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="cursor-pointer rounded-full bg-brand-500 px-4 py-1.5 text-xs font-semibold text-white"
+                  className="cursor-pointer rounded-md bg-brand-500 px-4 py-1.5 text-xs font-semibold text-white"
                 >
                   Save
                 </button>
@@ -59,7 +59,7 @@ export default function CustomerProfile() {
               <button
                 type="button"
                 onClick={() => setEditing(true)}
-                className="cursor-pointer rounded-full border border-slate-200 px-4 py-1.5 text-xs font-semibold text-navy-900 transition hover:bg-slate-50"
+                className="cursor-pointer rounded-md border border-slate-200 px-4 py-1.5 text-xs font-semibold text-ink-900 transition hover:bg-slate-50"
               >
                 Edit profile
               </button>
@@ -88,7 +88,7 @@ export default function CustomerProfile() {
                   onChange={(event) =>
                     setForm((prev) => ({ ...prev, [field.key]: event.target.value }))
                   }
-                  className={`w-full rounded-xl border px-3.5 py-2.5 text-sm text-navy-900 outline-none transition ${
+                  className={`w-full rounded-lg border px-3.5 py-2.5 text-sm text-ink-900 outline-none transition ${
                     editing
                       ? 'border-slate-300 bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-500/15'
                       : 'border-slate-100 bg-surface text-slate-700'
@@ -100,8 +100,8 @@ export default function CustomerProfile() {
         </form>
 
         {/* Notification preferences */}
-        <div className="h-fit rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs lg:col-span-5">
-          <h2 className="text-base font-bold text-navy-900">Notification preferences</h2>
+        <div className="h-fit surface-card p-6 lg:col-span-5">
+          <h2 className="text-base font-bold text-ink-900">Notification preferences</h2>
 
           <ul className="mt-5 space-y-4">
             {[

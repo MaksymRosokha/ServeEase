@@ -38,7 +38,7 @@ import ProviderServices from './pages/provider/ProviderServices'
 
 function PublicLayout({ onSelectCategory }) {
   return (
-    <div className="flex min-h-screen flex-col bg-surface text-navy-900">
+    <div className="flex min-h-screen flex-col bg-surface text-ink-900">
       <Navbar onSelectCategory={onSelectCategory} />
       <main className="flex-1">
         <Outlet />

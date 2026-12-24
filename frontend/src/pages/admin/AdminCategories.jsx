@@ -38,7 +38,7 @@ export default function AdminCategories() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-navy-900 sm:text-3xl">
+          <h1 className="text-2xl font-semibold tracking-tight text-ink-900 sm:text-3xl">
             Service categories
           </h1>
           <p className="mt-1 text-sm text-slate-500">
@@ -48,7 +48,7 @@ export default function AdminCategories() {
         <button
           type="button"
           onClick={openCreate}
-          className="btn-brand-glow cursor-pointer rounded-full bg-brand-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-600"
+          className="btn-brand-glow cursor-pointer rounded-md bg-brand-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-600"
         >
           Add category
         </button>
@@ -56,16 +56,16 @@ export default function AdminCategories() {
 
       <div className="space-y-3">
         {categories.length === 0 ? (
-          <div className="rounded-3xl border border-slate-200/80 bg-white p-12 text-center">
-            <p className="text-sm font-semibold text-navy-900">No categories yet</p>
+          <div className="surface-card p-12 text-center">
+            <p className="text-sm font-semibold text-ink-900">No categories yet</p>
           </div>
         ) : (
           categories.map((category) => (
             <article
               key={category.id}
-              className="flex flex-col gap-4 rounded-3xl border border-slate-200/80 bg-white p-5 shadow-xs sm:flex-row sm:items-center"
+              className="flex flex-col gap-4 surface-card p-5 sm:flex-row sm:items-center"
             >
-              <div className="h-14 w-14 shrink-0 overflow-hidden rounded-2xl bg-slate-100">
+              <div className="h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-slate-100">
                 {category.image ? (
                   <img
                     src={category.image}
@@ -78,7 +78,7 @@ export default function AdminCategories() {
               </div>
 
               <div className="min-w-0 flex-1">
-                <h2 className="text-sm font-bold text-navy-900">{category.name}</h2>
+                <h2 className="text-sm font-bold text-ink-900">{category.name}</h2>
                 <p className="mt-0.5 text-xs text-slate-500">{category.description}</p>
               </div>
 
@@ -92,14 +92,14 @@ export default function AdminCategories() {
                   <button
                     type="button"
                     onClick={() => openEdit(category)}
-                    className="cursor-pointer rounded-full border border-slate-200 px-4 py-1.5 text-xs font-semibold text-navy-900 transition hover:bg-slate-50"
+                    className="cursor-pointer rounded-md border border-slate-200 px-4 py-1.5 text-xs font-semibold text-ink-900 transition hover:bg-slate-50"
                   >
                     Edit
                   </button>
                   <button
                     type="button"
                     onClick={() => toggleCategoryActive(category.id)}
-                    className="cursor-pointer rounded-full border border-slate-200 px-4 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
+                    className="cursor-pointer rounded-md border border-slate-200 px-4 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
                   >
                     {category.is_active ? 'Hide' : 'Show'}
                   </button>
@@ -112,7 +112,7 @@ export default function AdminCategories() {
 
       {modalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/65 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink-950/65 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           onClick={() => setModalOpen(false)}
@@ -120,14 +120,14 @@ export default function AdminCategories() {
           <form
             onSubmit={handleSubmit}
             onClick={(event) => event.stopPropagation()}
-            className="w-full max-w-md space-y-4 rounded-3xl bg-white p-6 shadow-2xl"
+            className="w-full max-w-md space-y-4 rounded-lg border border-ink-900/15 bg-white p-6 shadow-2xl"
           >
-            <h3 className="text-lg font-bold text-navy-900">
+            <h3 className="text-lg font-bold text-ink-900">
               {editingId ? 'Edit category' : 'Add category'}
             </h3>
 
             <div>
-              <label htmlFor="category-name" className="mb-1 block text-xs font-semibold text-navy-900">
+              <label htmlFor="category-name" className="mb-1 block text-xs font-semibold text-ink-900">
                 Name
               </label>
               <input
@@ -137,12 +137,12 @@ export default function AdminCategories() {
                 value={form.name}
                 onChange={(event) => setForm((prev) => ({ ...prev, name: event.target.value }))}
                 placeholder="e.g. Moving help"
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-brand-500"
+                className="w-full rounded-md border border-ink-900/15 px-3.5 py-2.5 text-sm outline-none focus:border-brand-500"
               />
             </div>
 
             <div>
-              <label htmlFor="category-description" className="mb-1 block text-xs font-semibold text-navy-900">
+              <label htmlFor="category-description" className="mb-1 block text-xs font-semibold text-ink-900">
                 Description
               </label>
               <textarea
@@ -154,7 +154,7 @@ export default function AdminCategories() {
                   setForm((prev) => ({ ...prev, description: event.target.value }))
                 }
                 placeholder="Short summary shown on the public site."
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-brand-500"
+                className="w-full rounded-md border border-ink-900/15 px-3.5 py-2.5 text-sm outline-none focus:border-brand-500"
               />
             </div>
 
@@ -162,13 +162,13 @@ export default function AdminCategories() {
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="flex-1 cursor-pointer rounded-full border border-slate-200 px-4 py-2.5 text-xs font-semibold text-slate-700"
+                className="flex-1 cursor-pointer rounded-md border border-slate-200 px-4 py-2.5 text-xs font-semibold text-slate-700"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="btn-brand-glow flex-1 cursor-pointer rounded-full bg-brand-500 px-4 py-2.5 text-xs font-semibold text-white"
+                className="btn-brand-glow flex-1 cursor-pointer rounded-md bg-brand-500 px-4 py-2.5 text-xs font-semibold text-white"
               >
                 {editingId ? 'Save changes' : 'Create category'}
               </button>

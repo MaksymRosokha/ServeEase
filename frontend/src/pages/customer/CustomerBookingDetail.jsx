@@ -21,11 +21,11 @@ export default function CustomerBookingDetail() {
 
   if (!booking) {
     return (
-      <div className="rounded-3xl border border-slate-200/80 bg-white p-10 text-center">
-        <h1 className="text-xl font-bold text-navy-900">Booking not found</h1>
+      <div className="surface-card p-10 text-center">
+        <h1 className="text-xl font-bold text-ink-900">Booking not found</h1>
         <Link
           to="/customer/bookings"
-          className="mt-4 inline-flex rounded-full bg-navy-900 px-5 py-2.5 text-sm font-semibold text-white"
+          className="mt-4 inline-flex rounded-md bg-ink-900 px-5 py-2.5 text-sm font-semibold text-white"
         >
           Back to bookings
         </Link>
@@ -52,14 +52,14 @@ export default function CustomerBookingDetail() {
         <div>
           <Link
             to="/customer/bookings"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-navy-900"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-ink-900"
           >
             <svg className="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M12 4l-6 6 6 6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             Back to My bookings
           </Link>
-          <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-navy-900 sm:text-3xl">
+          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-ink-900 sm:text-3xl">
             {booking.serviceTitle}
           </h1>
           <p className="mt-1 text-sm text-slate-500">Booking {booking.id}</p>
@@ -68,40 +68,40 @@ export default function CustomerBookingDetail() {
       </div>
 
       {complaintSent && (
-        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-3.5 text-sm text-emerald-900">
+        <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-5 py-3.5 text-sm text-emerald-900">
           Your complaint for booking <span className="font-semibold">{booking.id}</span> has been logged for admin review.
         </div>
       )}
 
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Visit details */}
-        <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs lg:col-span-7">
-          <h2 className="text-base font-bold text-navy-900">Visit</h2>
+        <div className="surface-card p-6 lg:col-span-7">
+          <h2 className="text-base font-bold text-ink-900">Visit</h2>
 
           <dl className="mt-5 grid gap-5 sm:grid-cols-2">
             <div>
               <dt className="text-xs font-medium text-slate-400">Date</dt>
-              <dd className="mt-1 text-sm font-semibold text-navy-900">{booking.date}</dd>
+              <dd className="mt-1 text-sm font-semibold text-ink-900">{booking.date}</dd>
             </div>
             <div>
               <dt className="text-xs font-medium text-slate-400">Time</dt>
-              <dd className="mt-1 text-sm font-semibold text-navy-900">{booking.time}</dd>
+              <dd className="mt-1 text-sm font-semibold text-ink-900">{booking.time}</dd>
             </div>
             <div>
               <dt className="text-xs font-medium text-slate-400">Professional</dt>
-              <dd className="mt-1 text-sm font-semibold text-navy-900">{booking.provider}</dd>
+              <dd className="mt-1 text-sm font-semibold text-ink-900">{booking.provider}</dd>
             </div>
             <div>
               <dt className="text-xs font-medium text-slate-400">Amount</dt>
-              <dd className="mt-1 text-sm font-semibold text-navy-900">${booking.amount}</dd>
+              <dd className="mt-1 text-sm font-semibold text-ink-900">${booking.amount}</dd>
             </div>
             <div>
               <dt className="text-xs font-medium text-slate-400">Address</dt>
-              <dd className="mt-1 text-sm font-semibold text-navy-900">{booking.address}</dd>
+              <dd className="mt-1 text-sm font-semibold text-ink-900">{booking.address}</dd>
             </div>
             <div>
               <dt className="text-xs font-medium text-slate-400">Notes</dt>
-              <dd className="mt-1 text-sm font-semibold text-navy-900">
+              <dd className="mt-1 text-sm font-semibold text-ink-900">
                 {booking.notes || 'None added'}
               </dd>
             </div>
@@ -112,7 +112,7 @@ export default function CustomerBookingDetail() {
               <button
                 type="button"
                 onClick={() => cancelBooking(booking.id)}
-                className="cursor-pointer rounded-full border border-rose-200 px-4 py-2 text-xs font-semibold text-rose-600 transition hover:bg-rose-50"
+                className="cursor-pointer rounded-md border border-rose-200 px-4 py-2 text-xs font-semibold text-rose-600 transition hover:bg-rose-50"
               >
                 Cancel booking
               </button>
@@ -120,14 +120,14 @@ export default function CustomerBookingDetail() {
             <button
               type="button"
               onClick={() => setComplaintOpen((prev) => !prev)}
-              className="cursor-pointer rounded-full border border-slate-200 px-4 py-2 text-xs font-semibold text-navy-900 transition hover:bg-slate-50"
+              className="cursor-pointer rounded-md border border-slate-200 px-4 py-2 text-xs font-semibold text-ink-900 transition hover:bg-slate-50"
             >
               Report a problem
             </button>
             <button
               type="button"
               onClick={() => window.print()}
-              className="cursor-pointer rounded-full border border-slate-200 px-4 py-2 text-xs font-semibold text-navy-900 transition hover:bg-slate-50"
+              className="cursor-pointer rounded-md border border-slate-200 px-4 py-2 text-xs font-semibold text-ink-900 transition hover:bg-slate-50"
             >
               Print
             </button>
@@ -136,11 +136,11 @@ export default function CustomerBookingDetail() {
           {complaintOpen && (
             <form
               onSubmit={handleComplaintSubmit}
-              className="mt-5 space-y-3 rounded-2xl border border-slate-200/80 bg-surface p-4"
+              className="mt-5 space-y-3 rounded-md border border-ink-900/15 bg-surface p-4"
             >
               <label
                 htmlFor="complaint-desc"
-                className="block text-xs font-semibold text-navy-900"
+                className="block text-xs font-semibold text-ink-900"
               >
                 Describe the issue (sent to platform admin)
               </label>
@@ -151,19 +151,19 @@ export default function CustomerBookingDetail() {
                 value={complaintText}
                 onChange={(event) => setComplaintText(event.target.value)}
                 placeholder="Share what went wrong with this booking..."
-                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-brand-500"
+                className="w-full rounded-md border border-ink-900/15 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-brand-500"
               />
               <div className="flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setComplaintOpen(false)}
-                  className="cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-200/60"
+                  className="cursor-pointer rounded-md px-4 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-200/60"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="cursor-pointer rounded-full bg-navy-900 px-4 py-1.5 text-xs font-semibold text-white hover:bg-navy-800"
+                  className="cursor-pointer rounded-md bg-ink-900 px-4 py-1.5 text-xs font-semibold text-white hover:bg-ink-800"
                 >
                   Submit report
                 </button>
@@ -173,13 +173,13 @@ export default function CustomerBookingDetail() {
         </div>
 
         {/* Progress & status history */}
-        <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs lg:col-span-5">
-          <h2 className="text-base font-bold text-navy-900">Progress</h2>
+        <div className="surface-card p-6 lg:col-span-5">
+          <h2 className="text-base font-bold text-ink-900">Progress</h2>
 
           {isTerminalAlt ? (
-            <div className="mt-5 rounded-2xl bg-slate-50 p-4 text-sm text-slate-600">
+            <div className="mt-5 rounded-lg bg-slate-50 p-4 text-sm text-slate-600">
               This booking ended with status{' '}
-              <span className="font-semibold text-navy-900">{booking.status}</span>.
+              <span className="font-semibold text-ink-900">{booking.status}</span>.
             </div>
           ) : (
             <ol className="mt-6 space-y-5">
@@ -212,7 +212,7 @@ export default function CustomerBookingDetail() {
                     </span>
                     <span
                       className={`text-sm font-semibold ${
-                        done ? 'text-navy-900' : 'text-slate-400'
+                        done ? 'text-ink-900' : 'text-slate-400'
                       }`}
                     >
                       {step.label}
@@ -231,7 +231,7 @@ export default function CustomerBookingDetail() {
             <ul className="mt-3 space-y-2.5">
               {booking.statusHistory.map((entry, idx) => (
                 <li key={idx} className="flex items-center justify-between text-xs">
-                  <span className="font-semibold text-navy-900">{entry.to_status}</span>
+                  <span className="font-semibold text-ink-900">{entry.to_status}</span>
                   <span className="text-slate-400">{entry.changed_at}</span>
                 </li>
               ))}

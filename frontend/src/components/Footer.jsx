@@ -22,15 +22,19 @@ const TRADE_LINKS = [
 
 export default function Footer({ onSelectCategory }) {
   return (
-    <footer className="bg-navy-950 text-slate-300">
-      <div className="mx-auto max-w-7xl px-6 py-14 lg:px-10">
+    <footer className="relative overflow-hidden bg-ink-950 text-slate-300">
+      <div className="pointer-events-none absolute -right-20 top-0 h-64 w-64 rounded-full bg-brand-500/20 blur-3xl" />
+      <div className="relative mx-auto max-w-7xl px-6 py-16 lg:px-10">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
             <Link to="/" className="inline-flex items-center gap-2.5 text-white">
-              <Logo className="h-7 w-7" />
-              <span className="text-lg font-bold tracking-tight">ServeEase</span>
+              <Logo className="h-8 w-8" />
+              <span className="font-display text-xl font-semibold tracking-tight">ServeEase</span>
             </Link>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
+            <p className="mt-5 max-w-sm font-display text-2xl font-medium leading-tight text-white">
+              Good help, one booking away.
+            </p>
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-400">
               Trusted local professionals for electrical work, plumbing, cleaning,
               and home repairs. Simple booking with clear status tracking from
               request to completion.
@@ -38,7 +42,7 @@ export default function Footer({ onSelectCategory }) {
           </div>
 
           <div className="md:col-span-3">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.18em] text-sun">
               Navigation
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -56,7 +60,7 @@ export default function Footer({ onSelectCategory }) {
           </div>
 
           <div className="md:col-span-2">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.18em] text-sun">
               Services
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -75,7 +79,7 @@ export default function Footer({ onSelectCategory }) {
           </div>
 
           <div className="md:col-span-2">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.18em] text-sun">
               Account
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -104,7 +108,7 @@ export default function Footer({ onSelectCategory }) {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center">
           <p>© {CURRENT_YEAR} ServeEase. All rights reserved.</p>
           <p>Demo frontend with sample data.</p>
         </div>
