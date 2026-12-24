@@ -61,31 +61,12 @@ export default function AdminLayout() {
       ),
     },
     {
-      to: '/admin/bookings',
-      label: 'Bookings',
-      icon: (
-        <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-          <circle cx="12" cy="12" r="9" />
-          <path d="M12 7v5l3 2" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      ),
-    },
-    {
       to: '/admin/complaints',
       label: 'Complaints',
       icon: (
         <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
           <path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1z" strokeLinejoin="round" />
           <path d="M8 9h8M8 12.5h5" strokeLinecap="round" />
-        </svg>
-      ),
-    },
-    {
-      to: '/admin/statistics',
-      label: 'Platform statistics',
-      icon: (
-        <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-          <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" strokeLinecap="round" />
         </svg>
       ),
     },

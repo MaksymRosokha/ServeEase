@@ -8,7 +8,6 @@ import { ProviderProvider } from './context/ProviderContext'
 import Home from './pages/Home'
 import Login from './pages/Login'
 import AdminApprovals from './pages/admin/AdminApprovals'
-import AdminBookings from './pages/admin/AdminBookings'
 import AdminCategories from './pages/admin/AdminCategories'
 import AdminComplaints from './pages/admin/AdminComplaints'
 import AdminCustomers from './pages/admin/AdminCustomers'
@@ -16,7 +15,6 @@ import AdminLayout from './pages/admin/AdminLayout'
 import AdminNotifications from './pages/admin/AdminNotifications'
 import AdminOverview from './pages/admin/AdminOverview'
 import AdminProviders from './pages/admin/AdminProviders'
-import AdminStatistics from './pages/admin/AdminStatistics'
 import CustomerBookingDetail from './pages/customer/CustomerBookingDetail'
 import CustomerBookings from './pages/customer/CustomerBookings'
 import CustomerBrowse from './pages/customer/CustomerBrowse'
@@ -97,9 +95,7 @@ export default function App() {
               <Route path="providers" element={<AdminProviders />} />
               <Route path="approvals" element={<AdminApprovals />} />
               <Route path="categories" element={<AdminCategories />} />
-              <Route path="bookings" element={<AdminBookings />} />
               <Route path="complaints" element={<AdminComplaints />} />
-              <Route path="statistics" element={<AdminStatistics />} />
               <Route path="notifications" element={<AdminNotifications />} />
             </Route>
           </Routes>
