@@ -696,6 +696,7 @@ export const ADMIN_USER = {
   id: 99,
   name: 'Claire Adams',
   email: 'admin@serveease.example',
+  phone: '+1 (555) 610-4420',
   role: 'ADMIN',
 }
 

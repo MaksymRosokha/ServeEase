@@ -13,7 +13,7 @@ import {
 const AdminContext = createContext(null)
 
 export function AdminProvider({ children }) {
-  const [user] = useState(ADMIN_USER)
+  const [user, setUser] = useState(ADMIN_USER)
   const [customers, setCustomers] = useState(INITIAL_ADMIN_CUSTOMERS)
   const [providers, setProviders] = useState(INITIAL_ADMIN_PROVIDERS)
   const [approvals, setApprovals] = useState(INITIAL_ADMIN_APPROVALS)
@@ -168,6 +168,10 @@ export function AdminProvider({ children }) {
     }
   }
 
+  const updateProfile = (updates) => {
+    setUser((prev) => ({ ...prev, ...updates }))
+  }
+
   const markNotificationRead = (id) => {
     setNotifications((prev) =>
       prev.map((item) => (item.id === id ? { ...item, is_read: true } : item))
@@ -196,6 +200,7 @@ export function AdminProvider({ children }) {
     updateCategory,
     toggleCategoryActive,
     updateComplaint,
+    updateProfile,
     markNotificationRead,
     dismissNotification,
   }

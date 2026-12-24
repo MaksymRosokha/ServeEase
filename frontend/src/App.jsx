@@ -14,6 +14,7 @@ import AdminCustomers from './pages/admin/AdminCustomers'
 import AdminLayout from './pages/admin/AdminLayout'
 import AdminNotifications from './pages/admin/AdminNotifications'
 import AdminOverview from './pages/admin/AdminOverview'
+import AdminProfile from './pages/admin/AdminProfile'
 import AdminProviders from './pages/admin/AdminProviders'
 import CustomerBookingDetail from './pages/customer/CustomerBookingDetail'
 import CustomerBookings from './pages/customer/CustomerBookings'
@@ -97,6 +98,7 @@ export default function App() {
               <Route path="categories" element={<AdminCategories />} />
               <Route path="complaints" element={<AdminComplaints />} />
               <Route path="notifications" element={<AdminNotifications />} />
+              <Route path="profile" element={<AdminProfile />} />
             </Route>
           </Routes>
         </AdminProvider>
