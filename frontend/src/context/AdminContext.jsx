@@ -115,6 +115,8 @@ export function AdminProvider({ children }) {
         description: data.description.trim(),
         serviceCount: 0,
         is_active: true,
+        image: data.image || '',
+        imagePosition: data.imagePosition || 'object-center',
         iconType: /plumb/i.test(name) ? 'plumbing' : 'painting',
       },
       ...prev,
@@ -129,6 +131,8 @@ export function AdminProvider({ children }) {
               ...category,
               name: data.name.trim(),
               description: data.description.trim(),
+              image: data.image || '',
+              imagePosition: data.imagePosition || 'object-center',
             }
           : category
       )

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import ImageUploadField from '../../components/ui/ImageUploadField'
 import { useAdmin } from '../../context/AdminContext'
 
 export default function AdminProfile() {
@@ -8,11 +9,22 @@ export default function AdminProfile() {
     name: user.name,
     email: user.email,
     phone: user.phone,
+    photo: user.photo || '',
   })
 
   const handleSave = (event) => {
     event.preventDefault()
     updateProfile(form)
+    setEditing(false)
+  }
+
+  const handleCancel = () => {
+    setForm({
+      name: user.name,
+      email: user.email,
+      phone: user.phone,
+      photo: user.photo || '',
+    })
     setEditing(false)
   }
 
@@ -30,14 +42,7 @@ export default function AdminProfile() {
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => {
-                  setForm({
-                    name: user.name,
-                    email: user.email,
-                    phone: user.phone,
-                  })
-                  setEditing(false)
-                }}
+                onClick={handleCancel}
                 className="cursor-pointer rounded-md border border-slate-200 px-3.5 py-1.5 text-xs font-semibold text-slate-600"
               >
                 Cancel
@@ -61,6 +66,16 @@ export default function AdminProfile() {
         </div>
 
         <div className="mt-5 space-y-4">
+          <ImageUploadField
+            id="admin-photo"
+            label="Profile photo"
+            value={form.photo}
+            onChange={(photo) => setForm((prev) => ({ ...prev, photo }))}
+            disabled={!editing}
+            previewClassName="aspect-square w-28"
+            hint={editing ? 'Shown in your account header. JPG, PNG or WebP, up to 2 MB.' : 'Click Edit profile to change your photo.'}
+          />
+
           {[
             { key: 'name', label: 'Full name', type: 'text' },
             { key: 'email', label: 'Email', type: 'email' },

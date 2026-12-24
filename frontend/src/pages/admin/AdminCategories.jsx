@@ -1,9 +1,15 @@
 import { useState } from 'react'
 import StatusBadge from '../../components/dashboard/StatusBadge'
+import ImageUploadField from '../../components/ui/ImageUploadField'
 import TradeIconTile from '../../components/ui/TradeIconTile'
 import { useAdmin } from '../../context/AdminContext'
 
-const EMPTY_FORM = { name: '', description: '' }
+const EMPTY_FORM = {
+  name: '',
+  description: '',
+  image: '',
+  imagePosition: 'object-center',
+}
 
 export default function AdminCategories() {
   const { categories, addCategory, updateCategory, toggleCategoryActive } = useAdmin()
@@ -19,7 +25,12 @@ export default function AdminCategories() {
 
   const openEdit = (category) => {
     setEditingId(category.id)
-    setForm({ name: category.name, description: category.description })
+    setForm({
+      name: category.name,
+      description: category.description,
+      image: category.image || '',
+      imagePosition: category.imagePosition || 'object-center',
+    })
     setModalOpen(true)
   }
 
@@ -125,6 +136,16 @@ export default function AdminCategories() {
             <h3 className="text-lg font-bold text-ink-900">
               {editingId ? 'Edit category' : 'Add category'}
             </h3>
+
+            <ImageUploadField
+              id="category-image"
+              label="Category photo"
+              value={form.image}
+              onChange={(image) =>
+                setForm((prev) => ({ ...prev, image, imagePosition: 'object-center' }))
+              }
+              hint="Optional. Without a photo, the trade icon is shown."
+            />
 
             <div>
               <label htmlFor="category-name" className="mb-1 block text-xs font-semibold text-ink-900">

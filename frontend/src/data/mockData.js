@@ -479,6 +479,7 @@ export const INITIAL_PROVIDER_USER = {
   phone: '+1 (555) 482-1930',
   role: 'PROVIDER',
   service_area: 'Downtown',
+  photo: heroElectrician,
   bio: 'Licensed electrician with 9 years of residential experience. I explain every issue clearly before starting and leave the panel neatly labelled.',
   approval_status: 'APPROVED',
   rating_avg: 4.9,

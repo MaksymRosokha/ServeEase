@@ -190,9 +190,17 @@ export default function DashboardLayout({
             </Link>
 
             <div className="flex items-center gap-2.5 border-l border-ink-900/10 pl-3.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-md bg-brand-500 text-xs font-bold text-white">
-                {initials}
-              </div>
+              {user.photo ? (
+                <img
+                  src={user.photo}
+                  alt={user.name}
+                  className="h-9 w-9 rounded-md object-cover"
+                />
+              ) : (
+                <div className="flex h-9 w-9 items-center justify-center rounded-md bg-brand-500 text-xs font-bold text-white">
+                  {initials}
+                </div>
+              )}
               <div className="hidden leading-tight sm:block">
                 <p className="text-xs font-bold text-ink-950">{user.name}</p>
                 <p className="text-[11px] text-slate-500">{roleLabel}</p>

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import StatusBadge from '../../components/dashboard/StatusBadge'
+import ImageUploadField from '../../components/ui/ImageUploadField'
 import { useProvider } from '../../context/ProviderContext'
 
 export default function ProviderProfile() {
@@ -10,12 +11,25 @@ export default function ProviderProfile() {
     email: user.email,
     phone: user.phone,
     service_area: user.service_area,
+    photo: user.photo || '',
     bio: user.bio,
   })
 
   const handleSave = (event) => {
     event.preventDefault()
     updateProfile(form)
+    setEditing(false)
+  }
+
+  const handleCancel = () => {
+    setForm({
+      name: user.name,
+      email: user.email,
+      phone: user.phone,
+      service_area: user.service_area,
+      photo: user.photo || '',
+      bio: user.bio,
+    })
     setEditing(false)
   }
 
@@ -38,7 +52,7 @@ export default function ProviderProfile() {
               <div className="flex gap-2">
                 <button
                   type="button"
-                  onClick={() => setEditing(false)}
+                  onClick={handleCancel}
                   className="cursor-pointer rounded-md border border-slate-200 px-3.5 py-1.5 text-xs font-semibold text-slate-600"
                 >
                   Cancel
@@ -62,6 +76,16 @@ export default function ProviderProfile() {
           </div>
 
           <div className="mt-5 space-y-4">
+            <ImageUploadField
+              id="provider-photo"
+              label="Profile photo"
+              value={form.photo}
+              onChange={(photo) => setForm((prev) => ({ ...prev, photo }))}
+              disabled={!editing}
+              previewClassName="aspect-square w-28"
+              hint={editing ? 'Shown on your public provider card. JPG, PNG or WebP, up to 2 MB.' : 'Click Edit profile to change your photo.'}
+            />
+
             {[
               { key: 'name', label: 'Full name', type: 'text' },
               { key: 'email', label: 'Email', type: 'email' },

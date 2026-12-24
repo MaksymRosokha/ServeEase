@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import StatusBadge from '../../components/dashboard/StatusBadge'
+import ImageUploadField from '../../components/ui/ImageUploadField'
 import TradeIconTile from '../../components/ui/TradeIconTile'
 import { useProvider } from '../../context/ProviderContext'
 import { CATEGORIES } from '../../data/mockData'
@@ -10,6 +11,8 @@ const EMPTY_FORM = {
   price: '',
   duration_min: 60,
   description: '',
+  image: '',
+  imagePosition: 'object-center',
 }
 
 export default function ProviderServices() {
@@ -39,6 +42,8 @@ export default function ProviderServices() {
       price: svc.price,
       duration_min: svc.duration_min,
       description: svc.description,
+      image: svc.image || '',
+      imagePosition: svc.imagePosition || 'object-center',
     })
     setModalOpen(true)
   }
@@ -156,6 +161,16 @@ export default function ProviderServices() {
             <h3 className="text-lg font-bold text-ink-900">
               {editingId ? 'Edit service' : 'Add service'}
             </h3>
+
+            <ImageUploadField
+              id="service-image"
+              label="Service photo"
+              value={form.image}
+              onChange={(image) =>
+                setForm((prev) => ({ ...prev, image, imagePosition: 'object-center' }))
+              }
+              hint="Optional. Without a photo, the category icon is shown."
+            />
 
             <div>
               <label className="mb-1 block text-xs font-semibold text-ink-900">Title</label>
