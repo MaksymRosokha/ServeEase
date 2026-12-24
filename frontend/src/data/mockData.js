@@ -674,12 +674,26 @@ export const INITIAL_PROVIDER_NOTIFICATIONS = [
 ]
 
 export const AVAILABILITY_DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
-export const AVAILABILITY_TIMES = ['08:30', '10:00', '11:30', '13:00', '14:30', '16:00', '17:30']
+export const AVAILABILITY_TIMES = [
+  '06:00',
+  '07:00',
+  '08:00',
+  '09:00',
+  '10:00',
+  '11:00',
+  '12:00',
+  '13:00',
+  '14:00',
+  '15:00',
+  '16:00',
+  '17:00',
+  '18:00',
+]
 
 export const INITIAL_PROVIDER_SLOTS = (() => {
   const active = []
   for (const day of ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']) {
-    for (const time of ['08:30', '10:00', '11:30', '13:00', '14:30']) {
+    for (const time of AVAILABILITY_TIMES.slice(0, -2)) {
       active.push(`${day}-${time}`)
     }
   }
