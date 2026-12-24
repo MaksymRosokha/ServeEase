@@ -135,16 +135,6 @@ export function CustomerProvider({ children }) {
     setUser((prev) => ({ ...prev, ...updates }))
   }
 
-  const updatePreferences = (key) => {
-    setUser((prev) => ({
-      ...prev,
-      preferences: {
-        ...prev.preferences,
-        [key]: !prev.preferences[key],
-      },
-    }))
-  }
-
   const value = {
     user,
     bookings,
@@ -160,7 +150,6 @@ export function CustomerProvider({ children }) {
     markNotificationRead,
     dismissNotification,
     updateProfile,
-    updatePreferences,
   }
 
   return <CustomerContext.Provider value={value}>{children}</CustomerContext.Provider>

@@ -3,7 +3,7 @@ import StatusBadge from '../../components/dashboard/StatusBadge'
 import { useProvider } from '../../context/ProviderContext'
 
 export default function ProviderProfile() {
-  const { user, updateProfile, updatePreferences } = useProvider()
+  const { user, updateProfile } = useProvider()
   const [editing, setEditing] = useState(false)
   const [form, setForm] = useState({
     name: user.name,
@@ -112,39 +112,6 @@ export default function ProviderProfile() {
                   <StatusBadge status={user.approval_status} />
                 </li>
               ))}
-            </ul>
-          </div>
-
-          <div className="surface-card p-6">
-            <h2 className="text-base font-bold text-ink-900">Notification preferences</h2>
-            <ul className="mt-4 space-y-4">
-              {[
-                { key: 'bookingUpdates', label: 'Booking updates' },
-                { key: 'visitReminders', label: 'Reminders before a visit' },
-                { key: 'productNews', label: 'Product news' },
-              ].map((pref) => {
-                const enabled = user.preferences[pref.key]
-                return (
-                  <li key={pref.key} className="flex items-center justify-between">
-                    <span className="text-sm text-slate-700">{pref.label}</span>
-                    <button
-                      type="button"
-                      role="switch"
-                      aria-checked={enabled}
-                      onClick={() => updatePreferences(pref.key)}
-                      className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors ${
-                        enabled ? 'bg-brand-500' : 'bg-slate-200'
-                      }`}
-                    >
-                      <span
-                        className={`inline-block h-4.5 w-4.5 rounded-full bg-white shadow-xs transition-transform ${
-                          enabled ? 'translate-x-5.5' : 'translate-x-1'
-                        }`}
-                      />
-                    </button>
-                  </li>
-                )
-              })}
             </ul>
           </div>
         </div>

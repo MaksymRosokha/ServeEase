@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useCustomer } from '../../context/CustomerContext'
 
 export default function CustomerProfile() {
-  const { user, updateProfile, updatePreferences } = useCustomer()
+  const { user, updateProfile } = useCustomer()
   const [editing, setEditing] = useState(false)
   const [form, setForm] = useState({
     name: user.name,
@@ -23,12 +23,8 @@ export default function CustomerProfile() {
         Profile settings
       </h1>
 
-      <div className="grid gap-6 lg:grid-cols-12">
-        {/* User details */}
-        <form
-          onSubmit={handleSave}
-          className="surface-card p-6 lg:col-span-7"
-        >
+      {/* User details */}
+      <form onSubmit={handleSave} className="surface-card p-6">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-bold text-ink-900">Your details</h2>
             {editing ? (
@@ -97,43 +93,7 @@ export default function CustomerProfile() {
               </div>
             ))}
           </div>
-        </form>
-
-        {/* Notification preferences */}
-        <div className="h-fit surface-card p-6 lg:col-span-5">
-          <h2 className="text-base font-bold text-ink-900">Notification preferences</h2>
-
-          <ul className="mt-5 space-y-4">
-            {[
-              { key: 'bookingUpdates', label: 'Booking updates' },
-              { key: 'visitReminders', label: 'Reminders before a visit' },
-              { key: 'productNews', label: 'Product news' },
-            ].map((pref) => {
-              const enabled = user.preferences[pref.key]
-              return (
-                <li key={pref.key} className="flex items-center justify-between gap-4">
-                  <span className="text-sm text-slate-700">{pref.label}</span>
-                  <button
-                    type="button"
-                    role="switch"
-                    aria-checked={enabled}
-                    onClick={() => updatePreferences(pref.key)}
-                    className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors ${
-                      enabled ? 'bg-brand-500' : 'bg-slate-200'
-                    }`}
-                  >
-                    <span
-                      className={`inline-block h-4.5 w-4.5 rounded-full bg-white shadow-xs transition-transform ${
-                        enabled ? 'translate-x-5.5' : 'translate-x-1'
-                      }`}
-                    />
-                  </button>
-                </li>
-              )
-            })}
-          </ul>
-        </div>
-      </div>
+      </form>
     </div>
   )
 }

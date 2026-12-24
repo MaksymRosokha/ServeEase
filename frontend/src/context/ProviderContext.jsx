@@ -162,13 +162,6 @@ export function ProviderProvider({ children }) {
     setUser((prev) => ({ ...prev, ...updates }))
   }
 
-  const updatePreferences = (key) => {
-    setUser((prev) => ({
-      ...prev,
-      preferences: { ...prev.preferences, [key]: !prev.preferences[key] },
-    }))
-  }
-
   const value = {
     user,
     services,
@@ -193,7 +186,6 @@ export function ProviderProvider({ children }) {
     markNotificationRead,
     dismissNotification,
     updateProfile,
-    updatePreferences,
   }
 
   return <ProviderContext.Provider value={value}>{children}</ProviderContext.Provider>

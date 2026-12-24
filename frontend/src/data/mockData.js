@@ -253,11 +253,6 @@ export const INITIAL_CUSTOMER_USER = {
   role: 'CUSTOMER',
   is_active: true,
   address: '42 Oak Street, Apt 5, Downtown',
-  preferences: {
-    bookingUpdates: true,
-    visitReminders: true,
-    productNews: false,
-  },
 }
 
 export const INITIAL_CUSTOMER_BOOKINGS = [
@@ -487,11 +482,6 @@ export const INITIAL_PROVIDER_USER = {
   bio: 'Licensed electrician with 9 years of residential experience. I explain every issue clearly before starting and leave the panel neatly labelled.',
   approval_status: 'APPROVED',
   rating_avg: 4.9,
-  preferences: {
-    bookingUpdates: true,
-    visitReminders: true,
-    productNews: false,
-  },
 }
 
 export const INITIAL_PROVIDER_SERVICES = [
