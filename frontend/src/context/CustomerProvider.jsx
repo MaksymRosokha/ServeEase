@@ -1,12 +1,11 @@
-import { createContext, useContext, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import {
   INITIAL_CUSTOMER_BOOKINGS,
   INITIAL_CUSTOMER_NOTIFICATIONS,
   INITIAL_CUSTOMER_REVIEWS,
   INITIAL_CUSTOMER_USER,
 } from '../data/mockData'
-
-const CustomerContext = createContext(null)
+import { CustomerContext } from './CustomerContext'
 
 export function CustomerProvider({ children }) {
   const [user, setUser] = useState(INITIAL_CUSTOMER_USER)
@@ -153,12 +152,4 @@ export function CustomerProvider({ children }) {
   }
 
   return <CustomerContext.Provider value={value}>{children}</CustomerContext.Provider>
-}
-
-export function useCustomer() {
-  const ctx = useContext(CustomerContext)
-  if (!ctx) {
-    throw new Error('useCustomer must be used inside CustomerProvider')
-  }
-  return ctx
 }

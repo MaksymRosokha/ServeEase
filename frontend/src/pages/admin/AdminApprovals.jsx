@@ -5,14 +5,15 @@ import { useAdmin } from '../../context/AdminContext'
 const DOCUMENTS = [
   { key: 'identity', label: 'Identity document' },
   { key: 'certificate', label: 'Trade certificate' },
-  { key: 'address', label: 'Address proof' },
 ]
+
+const EMPTY_CHECKED = { identity: false, certificate: false }
 
 export default function AdminApprovals() {
   const { approvals, approveProvider, rejectProvider } = useAdmin()
   const [checked, setChecked] = useState(() =>
     Object.fromEntries(
-      approvals.map((item) => [item.id, { identity: false, certificate: false, address: false }])
+      approvals.map((item) => [item.id, { ...EMPTY_CHECKED }])
     )
   )
 
@@ -20,7 +21,7 @@ export default function AdminApprovals() {
     setChecked((prev) => ({
       ...prev,
       [approvalId]: {
-        ...(prev[approvalId] || { identity: false, certificate: false, address: false }),
+        ...(prev[approvalId] || EMPTY_CHECKED),
         [docKey]: !prev[approvalId]?.[docKey],
       },
     }))
@@ -33,7 +34,7 @@ export default function AdminApprovals() {
           Provider approvals
         </h1>
         <p className="mt-1 text-sm text-slate-500">
-          Confirm each document before approving.
+          Review the uploaded documents and confirm each one before approving.
         </p>
       </div>
 
@@ -47,7 +48,7 @@ export default function AdminApprovals() {
       ) : (
         <div className="space-y-5">
           {approvals.map((item) => {
-            const docs = checked[item.id] || { identity: false, certificate: false, address: false }
+            const docs = checked[item.id] || EMPTY_CHECKED
             const allChecked = DOCUMENTS.every((doc) => docs[doc.key])
 
             return (
@@ -74,21 +75,43 @@ export default function AdminApprovals() {
                   </p>
                   <p className="mt-2 text-sm text-slate-600">{item.bio}</p>
 
-                  <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-                    {DOCUMENTS.map((doc) => (
-                      <label
-                        key={doc.key}
-                        className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-slate-700"
-                      >
-                        <input
-                          type="checkbox"
-                          checked={docs[doc.key]}
-                          onChange={() => toggleDoc(item.id, doc.key)}
-                          className="h-4 w-4 cursor-pointer accent-brand-500"
-                        />
-                        {doc.label}
-                      </label>
-                    ))}
+                  <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                    {DOCUMENTS.map((doc) => {
+                      const docImage = item.documents?.[doc.key]
+
+                      return (
+                        <div
+                          key={doc.key}
+                          className="rounded-lg border border-ink-900/10 bg-surface/50 p-3"
+                        >
+                          <div className="mb-2 flex items-center justify-between gap-2">
+                            <p className="text-xs font-semibold text-ink-900">{doc.label}</p>
+                            <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] font-medium text-slate-600">
+                              <input
+                                type="checkbox"
+                                checked={docs[doc.key]}
+                                onChange={() => toggleDoc(item.id, doc.key)}
+                                className="h-4 w-4 cursor-pointer accent-brand-500"
+                              />
+                              Verified
+                            </label>
+                          </div>
+                          <div className="aspect-[4/3] w-full overflow-hidden rounded-md border border-ink-900/10 bg-slate-100">
+                            {docImage ? (
+                              <img
+                                src={docImage}
+                                alt={`${item.name} — ${doc.label}`}
+                                className="h-full w-full object-contain"
+                              />
+                            ) : (
+                              <div className="flex h-full items-center justify-center text-xs text-slate-400">
+                                Not uploaded
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      )
+                    })}
                   </div>
 
                   <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -113,7 +136,7 @@ export default function AdminApprovals() {
                     </button>
                     {!allChecked && (
                       <span className="text-xs text-slate-400">
-                        Tick all three documents to approve.
+                        Verify both documents to approve.
                       </span>
                     )}
                   </div>

@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import {
   INITIAL_PROVIDER_NOTIFICATIONS,
   INITIAL_PROVIDER_REQUESTS,
@@ -7,8 +7,7 @@ import {
   INITIAL_PROVIDER_SLOTS,
   INITIAL_PROVIDER_USER,
 } from '../data/mockData'
-
-const ProviderContext = createContext(null)
+import { ProviderContext } from './ProviderContext'
 
 export function ProviderProvider({ children }) {
   const [user, setUser] = useState(INITIAL_PROVIDER_USER)
@@ -189,10 +188,4 @@ export function ProviderProvider({ children }) {
   }
 
   return <ProviderContext.Provider value={value}>{children}</ProviderContext.Provider>
-}
-
-export function useProvider() {
-  const ctx = useContext(ProviderContext)
-  if (!ctx) throw new Error('useProvider must be used inside ProviderProvider')
-  return ctx
 }

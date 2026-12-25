@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import {
   ADMIN_USER,
   INITIAL_ADMIN_APPROVALS,
@@ -9,8 +9,7 @@ import {
   INITIAL_ADMIN_NOTIFICATIONS,
   INITIAL_ADMIN_PROVIDERS,
 } from '../data/mockData'
-
-const AdminContext = createContext(null)
+import { AdminContext } from './AdminContext'
 
 export function AdminProvider({ children }) {
   const [user, setUser] = useState(ADMIN_USER)
@@ -58,6 +57,44 @@ export function AdminProvider({ children }) {
           : provider
       )
     )
+  }
+
+  const submitProviderApplication = (data) => {
+    const id = `application-${Date.now()}`
+    const area = data.serviceArea || 'Not specified'
+    const application = {
+      id,
+      name: data.name,
+      trade: 'Service provider',
+      area,
+      experience: 'New applicant',
+      bio: data.bio || 'No bio provided.',
+      documents: {
+        identity: data.identityDocument || '',
+        certificate: data.certificate || '',
+      },
+    }
+
+    setApprovals((prev) => [application, ...prev])
+    setProviders((prev) => [
+      ...prev,
+      {
+        id,
+        name: data.name,
+        specialty: 'Service provider',
+        area,
+        rating: 0,
+        jobs: 0,
+        approval_status: 'PENDING',
+        is_active: true,
+      },
+    ])
+    pushNotification(
+      'New provider application',
+      `${data.name} applied to offer services in ${area}.`
+    )
+
+    return id
   }
 
   const approveProvider = (approvalId) => {
@@ -198,6 +235,7 @@ export function AdminProvider({ children }) {
     unreadCount,
     toggleCustomerActive,
     toggleProviderActive,
+    submitProviderApplication,
     approveProvider,
     rejectProvider,
     addCategory,
@@ -210,10 +248,4 @@ export function AdminProvider({ children }) {
   }
 
   return <AdminContext.Provider value={value}>{children}</AdminContext.Provider>
-}
-
-export function useAdmin() {
-  const ctx = useContext(AdminContext)
-  if (!ctx) throw new Error('useAdmin must be used inside AdminProvider')
-  return ctx
 }

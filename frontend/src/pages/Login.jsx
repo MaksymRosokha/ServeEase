@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import Logo from '../components/Logo'
+import ImageUploadField from '../components/ui/ImageUploadField'
+import { useAdmin } from '../context/AdminContext'
 
 const INITIAL_FORM = {
   name: '',
@@ -9,6 +11,8 @@ const INITIAL_FORM = {
   phone: '',
   service_area: '',
   bio: '',
+  identityDocument: '',
+  certificate: '',
 }
 
 const INPUT_CLASS =
@@ -19,24 +23,47 @@ const LABEL_CLASS = 'mb-1.5 block text-sm font-semibold text-ink-950'
 export default function Login() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
+  const { submitProviderApplication } = useAdmin()
   const isRegister = searchParams.get('mode') === 'register'
   const initialRole = searchParams.get('role') === 'PROVIDER' ? 'PROVIDER' : 'CUSTOMER'
 
   const [role, setRole] = useState(initialRole)
   const [form, setForm] = useState(INITIAL_FORM)
   const [submitted, setSubmitted] = useState(false)
+  const [formError, setFormError] = useState('')
 
   const handleChange = (field) => (event) => {
+    setFormError('')
     setForm((prev) => ({ ...prev, [field]: event.target.value }))
   }
 
   const handleSubmit = (event) => {
     event.preventDefault()
+
+    if (isRegister && role === 'PROVIDER') {
+      if (!form.identityDocument || !form.certificate) {
+        setFormError('Upload both your identity document and trade certificate to register.')
+        return
+      }
+
+      submitProviderApplication({
+        name: form.name.trim(),
+        email: form.email.trim(),
+        phone: form.phone.trim(),
+        serviceArea: form.service_area.trim(),
+        bio: form.bio.trim(),
+        identityDocument: form.identityDocument,
+        certificate: form.certificate,
+      })
+    }
+
+    setFormError('')
     setSubmitted(true)
   }
 
   const handleModeSwitch = () => {
     setSubmitted(false)
+    setFormError('')
     setForm(INITIAL_FORM)
   }
 
@@ -123,7 +150,8 @@ export default function Login() {
                         with profile status{' '}
                         <span className="rounded bg-amber-100 px-1.5 py-0.5 font-semibold text-amber-800">
                           PENDING
-                        </span>
+                        </span>{' '}
+                        and identity/trade documents attached for admin review
                       </>
                     )}
                     .
@@ -273,14 +301,43 @@ export default function Login() {
                       className="w-full resize-none rounded-md border border-ink-900/15 bg-white px-4 py-2.5 text-sm text-ink-950 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/15"
                     />
                   </div>
+
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <ImageUploadField
+                      id="identity-document"
+                      label="Identity document *"
+                      value={form.identityDocument}
+                      onChange={(identityDocument) =>
+                        setForm((prev) => ({ ...prev, identityDocument }))
+                      }
+                      hint="Passport or ID. JPG, PNG or WebP, up to 2 MB."
+                      previewClassName="aspect-[4/3] w-full"
+                    />
+                    <ImageUploadField
+                      id="trade-certificate"
+                      label="Trade certificate *"
+                      value={form.certificate}
+                      onChange={(certificate) =>
+                        setForm((prev) => ({ ...prev, certificate }))
+                      }
+                      hint="Certificate or licence. JPG, PNG or WebP, up to 2 MB."
+                      previewClassName="aspect-[4/3] w-full"
+                    />
+                  </div>
                 </div>
+              )}
+
+              {formError && (
+                <p className="rounded-md border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
+                  {formError}
+                </p>
               )}
 
               <button
                 type="submit"
                 className="btn-brand-glow mt-2 w-full cursor-pointer rounded-md bg-brand-500 px-6 py-3 text-sm font-bold text-white transition hover:bg-brand-600"
               >
-                {isRegister ? 'Create account (preview)' : 'Log in (preview)'}
+                {isRegister ? 'Create account' : 'Log in'}
               </button>
 
               <div className="grid grid-cols-3 gap-2">

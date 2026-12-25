@@ -721,6 +721,23 @@ export const INITIAL_ADMIN_PROVIDERS = [
   { id: 'hannah-price', name: 'Hannah Price', specialty: 'Cleaning specialist', area: 'Midtown', rating: 0, jobs: 0, approval_status: 'PENDING', is_active: true },
 ]
 
+function mockDocumentImage(title, name) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420">
+    <rect width="640" height="420" fill="#f8fafc"/>
+    <rect x="38" y="30" width="564" height="360" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="72" y="70" width="150" height="150" rx="12" fill="#e2e8f0"/>
+    <circle cx="147" cy="125" r="34" fill="#94a3b8"/>
+    <path d="M99 205c11-30 85-30 96 0" fill="#94a3b8"/>
+    <text x="250" y="108" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#0f172a">${title}</text>
+    <text x="250" y="148" font-family="Arial, sans-serif" font-size="20" fill="#475569">${name}</text>
+    <rect x="250" y="182" width="270" height="14" rx="7" fill="#e2e8f0"/>
+    <rect x="250" y="212" width="220" height="14" rx="7" fill="#e2e8f0"/>
+    <rect x="250" y="242" width="245" height="14" rx="7" fill="#e2e8f0"/>
+    <text x="72" y="350" font-family="Arial, sans-serif" font-size="14" fill="#94a3b8">Sample document preview</text>
+  </svg>`
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
+}
+
 export const INITIAL_ADMIN_APPROVALS = [
   {
     id: 'samuel-scott',
@@ -731,7 +748,10 @@ export const INITIAL_ADMIN_APPROVALS = [
     bio: 'Residential and small-office electrical maintenance, panels, and lighting upgrades.',
     image: heroElectrician,
     imagePosition: 'object-[78%_20%]',
-    docs: { identity: false, certificate: false, address: false },
+    documents: {
+      identity: mockDocumentImage('Identity document', 'Samuel Scott'),
+      certificate: mockDocumentImage('Trade certificate', 'Samuel Scott'),
+    },
   },
   {
     id: 'hannah-price',
@@ -742,7 +762,10 @@ export const INITIAL_ADMIN_APPROVALS = [
     bio: 'Careful, eco-friendly apartment and move-in deep cleaning services.',
     image: tradeCleaning,
     imagePosition: 'object-center',
-    docs: { identity: false, certificate: false, address: false },
+    documents: {
+      identity: mockDocumentImage('Identity document', 'Hannah Price'),
+      certificate: mockDocumentImage('Trade certificate', 'Hannah Price'),
+    },
   },
 ]
 

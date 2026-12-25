@@ -130,7 +130,7 @@ export default function ProviderProfile() {
           <div className="surface-card p-6">
             <h2 className="text-base font-bold text-ink-900">Verification</h2>
             <ul className="mt-4 space-y-3 text-sm">
-              {['Identity document', 'Trade certificate', 'Address proof'].map((doc) => (
+              {['Identity document', 'Trade certificate'].map((doc) => (
                 <li key={doc} className="flex items-center justify-between">
                   <span className="text-slate-600">{doc}</span>
                   <StatusBadge status={user.approval_status} />
