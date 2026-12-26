@@ -9,6 +9,19 @@
       content="ServeEase connects you with trusted neighbourhood professionals for electrical, plumbing, cleaning and home repair services."
     />
     <title>ServeEase — Home help, on demand.</title>
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('serveease-theme')
+          var dark = stored
+            ? stored === 'dark'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+          if (dark) document.documentElement.classList.add('dark')
+        } catch (error) {
+          // Theme preference is optional; fall back to the default light theme.
+        }
+      })()
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import ThemeToggle from './ui/ThemeToggle'
 import Logo from './Logo'
 
 const SERVICE_CATEGORIES = [
@@ -112,7 +113,7 @@ export default function Navbar({ onSelectCategory }) {
             </button>
 
             {servicesOpen && (
-              <div className="absolute left-0 top-full mt-3 w-56 overflow-hidden rounded-lg border border-ink-900/12 bg-white p-2 text-ink-950 shadow-[0_24px_48px_-28px_rgba(8,9,12,0.5)]">
+              <div className="absolute left-0 top-full mt-3 w-56 overflow-hidden rounded-lg border border-ink-900/12 bg-white p-2 text-ink-950 shadow-[0_24px_48px_-28px_rgba(8,9,12,0.5)] animate-menu-in">
                 <button
                   type="button"
                   onClick={() => handleSectionLink('services', 'All')}
@@ -153,7 +154,8 @@ export default function Navbar({ onSelectCategory }) {
         </nav>
 
         {/* Right actions */}
-        <div className="hidden items-center gap-5 md:flex">
+        <div className="hidden items-center gap-4 md:flex">
+          <ThemeToggle />
           <Link
             to="/login"
             className="text-sm font-semibold text-ink-900 transition-colors hover:text-brand-500"
@@ -168,29 +170,32 @@ export default function Navbar({ onSelectCategory }) {
           </Link>
         </div>
 
-        {/* Mobile toggle */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={mobileOpen}
-          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-ink-900/15 bg-white/60 text-ink-950 md:hidden"
-        >
-          {mobileOpen ? (
-            <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
-            </svg>
-          ) : (
-            <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
-            </svg>
-          )}
-        </button>
+        {/* Mobile actions */}
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileOpen}
+            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-ink-900/15 bg-white/60 text-ink-950 md:hidden"
+          >
+            {mobileOpen ? (
+              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
+              </svg>
+            ) : (
+              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
+              </svg>
+            )}
+          </button>
+        </div>
       </div>
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="border-t border-ink-900/10 bg-white px-6 pb-6 pt-4 text-ink-950 shadow-xl md:hidden">
+        <div className="border-t border-ink-900/10 bg-white px-6 pb-6 pt-4 text-ink-950 shadow-xl md:hidden animate-menu-in">
           <div className="flex flex-col gap-1">
             <button
               type="button"

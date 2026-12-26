@@ -22,14 +22,14 @@ export default function BookingModal({ service, defaultAddress = '', onConfirm, 
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink-950/65 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-ink-950/65 p-4 backdrop-blur-sm animate-fade-in"
       role="dialog"
       aria-modal="true"
       aria-labelledby="booking-modal-title"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md rounded-lg border border-ink-900/15 bg-white p-6 shadow-2xl sm:p-7"
+        className="w-full max-w-md rounded-lg border border-ink-900/15 bg-white p-6 shadow-2xl sm:p-7 animate-modal-in"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">

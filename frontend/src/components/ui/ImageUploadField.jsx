@@ -47,7 +47,7 @@ export default function ImageUploadField({
           className={`${previewClassName} shrink-0 overflow-hidden rounded-lg border border-ink-900/12 bg-slate-100`}
         >
           {value ? (
-            <img src={value} alt={label} className="h-full w-full object-cover" />
+            <img src={value} alt={label} className="h-full w-full object-cover animate-fade-in" />
           ) : (
             <div className="flex h-full w-full items-center justify-center text-slate-400">
               <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">

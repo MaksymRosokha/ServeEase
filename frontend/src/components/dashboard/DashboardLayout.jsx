@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import Logo from '../Logo'
+import ThemeToggle from '../ui/ThemeToggle'
 
 export default function DashboardLayout({
   navItems,
@@ -30,8 +31,13 @@ export default function DashboardLayout({
     .toUpperCase()
 
   const SidebarContent = (
-    <div className="flex h-full flex-col border-r border-white/10 bg-ink-950 text-white">
-      <div className="flex h-20 items-center justify-between px-5">
+    <div className="relative flex h-full flex-col overflow-hidden border-r border-white/10 bg-ink-950 text-white">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div className="animate-sidebar-glow absolute -right-24 top-8 h-60 w-60 rounded-full bg-brand-500/30 blur-3xl" />
+        <div className="animate-sidebar-glow-reverse absolute -left-20 bottom-14 h-52 w-52 rounded-full bg-sun/10 blur-3xl" />
+      </div>
+
+      <div className="relative flex h-20 items-center justify-between px-5">
         <Link to="/" className="inline-flex items-center gap-2.5 text-white">
           <Logo className="h-8 w-8" />
           <span className="font-display text-xl font-semibold tracking-tight">ServeEase</span>
@@ -48,13 +54,14 @@ export default function DashboardLayout({
         </button>
       </div>
 
-      <div className="px-5 pb-2">
-        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">
+      <div className="relative px-5 pb-2">
+        <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">
+          <span className="animate-pulse-dot h-1.5 w-1.5 rounded-full bg-sun" />
           {roleLabel} workspace
         </p>
       </div>
 
-      <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-3" aria-label="Dashboard">
+      <nav className="relative flex-1 space-y-1 overflow-y-auto px-3 py-3" aria-label="Dashboard">
         {navItems.map((item) => (
           <NavLink
             key={item.to}
@@ -82,7 +89,7 @@ export default function DashboardLayout({
         ))}
       </nav>
 
-      <div className="border-t border-white/10 p-4">
+      <div className="relative border-t border-white/10 p-4">
         <div className="grid grid-cols-2 gap-1.5">
           <Link
             to="/"
@@ -122,16 +129,24 @@ export default function DashboardLayout({
           aria-modal="true"
         >
           <div
-            className="fixed inset-0 bg-ink-950/55 backdrop-blur-xs"
+            className="fixed inset-0 bg-ink-950/55 backdrop-blur-xs animate-fade-in"
             onClick={() => setSidebarOpen(false)}
           />
-          <div className="relative z-10 w-68 max-w-[82vw]">{SidebarContent}</div>
+          <div className="relative z-10 w-68 max-w-[82vw] animate-drawer-in">
+            {SidebarContent}
+          </div>
         </div>
       )}
 
       {/* Main area */}
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex h-20 items-center justify-between border-b border-ink-900/10 bg-surface/90 px-5 backdrop-blur-md lg:px-9">
+          <span
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] overflow-hidden"
+            aria-hidden="true"
+          >
+            <span className="animate-header-beam block h-full w-1/3 bg-gradient-to-r from-transparent via-brand-500/70 to-transparent" />
+          </span>
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -144,7 +159,8 @@ export default function DashboardLayout({
               </svg>
             </button>
             <div className="leading-tight">
-              <p className="hidden text-[10px] font-bold uppercase tracking-[0.18em] text-ink-900/45 sm:block">
+              <p className="hidden items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-ink-900/45 sm:flex">
+                <span className="animate-pulse-dot h-1.5 w-1.5 rounded-full bg-emerald-500" />
                 {roleLabel} workspace
               </p>
               <p className="font-display text-lg font-semibold text-ink-950">
@@ -170,6 +186,8 @@ export default function DashboardLayout({
               </select>
             </label>
 
+            <ThemeToggle />
+
             <Link
               to={notificationsPath}
               aria-label="Notifications"
@@ -183,7 +201,7 @@ export default function DashboardLayout({
                 />
               </svg>
               {unreadCount > 0 && (
-                <span className="absolute -right-1.5 -top-1.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-md bg-brand-500 px-1 text-[10px] font-bold text-white">
+                <span className="animate-badge-pulse absolute -right-1.5 -top-1.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-md bg-brand-500 px-1 text-[10px] font-bold text-white">
                   {unreadCount}
                 </span>
               )}
@@ -210,7 +228,9 @@ export default function DashboardLayout({
         </header>
 
         <main className="flex-1 p-5 sm:p-7 lg:p-9">
-          <div className="mx-auto max-w-6xl">{children}</div>
+          <div key={location.pathname} className="dashboard-page mx-auto max-w-6xl animate-page-in">
+            {children}
+          </div>
         </main>
       </div>
     </div>

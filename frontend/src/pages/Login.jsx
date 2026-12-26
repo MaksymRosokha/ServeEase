@@ -69,7 +69,7 @@ export default function Login() {
 
   return (
     <section className="bg-surface px-5 pb-16 pt-28 sm:px-6">
-      <div className="mx-auto grid w-full max-w-5xl overflow-hidden rounded-xl border border-ink-900/12 bg-white shadow-[0_32px_70px_-48px_rgba(8,9,12,0.65)] lg:grid-cols-12">
+      <div className="animate-rise mx-auto grid w-full max-w-5xl overflow-hidden rounded-xl border border-ink-900/12 bg-white shadow-[0_32px_70px_-48px_rgba(8,9,12,0.65)] lg:grid-cols-12">
         {/* Editorial side panel */}
         <div className="relative hidden flex-col justify-between overflow-hidden bg-ink-950 p-10 text-white lg:col-span-5 lg:flex">
           <Link to="/" className="relative inline-flex items-center gap-2.5 text-white">

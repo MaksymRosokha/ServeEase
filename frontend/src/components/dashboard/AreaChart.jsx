@@ -64,7 +64,7 @@ export default function AreaChart({
             x2={width - padding.right}
             y1={tick.y}
             y2={tick.y}
-            stroke="#dfe3ee"
+            stroke="var(--color-slate-200)"
             strokeWidth="1"
             strokeDasharray="2 5"
           />
@@ -94,7 +94,14 @@ export default function AreaChart({
 
       {points.map((point) => (
         <g key={point.label}>
-          <circle cx={point.x} cy={point.y} r="4" fill="#ffffff" stroke="#6d4aff" strokeWidth="2">
+          <circle
+            cx={point.x}
+            cy={point.y}
+            r="4"
+            fill="var(--color-paper)"
+            stroke="#6d4aff"
+            strokeWidth="2"
+          >
             <title>{`${point.label}: ${formatPoint(point.value)}`}</title>
           </circle>
           <text

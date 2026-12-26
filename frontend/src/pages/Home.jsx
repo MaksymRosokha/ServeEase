@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import BookingModal from '../components/BookingModal'
+import ElectricOrb from '../components/ui/ElectricOrb'
 import StarRating from '../components/ui/StarRating'
 import TradeIconTile from '../components/ui/TradeIconTile'
 import {
@@ -27,6 +28,41 @@ export default function Home({ selectedCategory, onSelectCategory }) {
   const [contactForm, setContactForm] = useState({ name: '', email: '', message: '' })
   const [contactSent, setContactSent] = useState(false)
   const [activeBookingService, setActiveBookingService] = useState(null)
+  const heroPhotoRef = useRef(null)
+
+  useEffect(() => {
+    const node = heroPhotoRef.current
+    if (!node) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    let rafId = 0
+
+    const update = () => {
+      rafId = 0
+      const range = Math.max(560, window.innerHeight * 0.95)
+      const progress = Math.min(Math.max(window.scrollY / range, 0), 1)
+      node.style.setProperty('--photo-scroll-y', `${(progress * 72).toFixed(2)}px`)
+      node.style.setProperty('--photo-scroll-tilt', `${(progress * -4).toFixed(2)}deg`)
+      node.style.setProperty('--photo-scroll-scale', `${(1 - progress * 0.05).toFixed(4)}`)
+      node.style.setProperty('--photo-image-shift', `${(progress * -52).toFixed(2)}px`)
+      node.style.setProperty('--photo-backdrop-y', `${(progress * 118).toFixed(2)}px`)
+    }
+
+    const onScroll = () => {
+      if (rafId) return
+      rafId = requestAnimationFrame(update)
+    }
+
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
 
   const filteredServices = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase()
@@ -55,18 +91,18 @@ export default function Home({ selectedCategory, onSelectCategory }) {
     <div id="top">
       {/* HERO SECTION */}
       <section className="relative overflow-hidden bg-surface pb-16 pt-28 lg:pb-24 lg:pt-36">
-        <div className="pointer-events-none absolute -right-20 top-16 hidden h-[24rem] w-[24rem] rotate-12 border border-brand-500/25 lg:block" />
-        <div className="pointer-events-none absolute -left-14 bottom-28 hidden h-36 w-36 -rotate-6 border border-ink-900/10 bg-sun/60 lg:block" />
+        <div className="pointer-events-none absolute -right-20 top-16 hidden h-[24rem] w-[24rem] animate-drift-slow border border-brand-500/25 lg:block" />
+        <div className="pointer-events-none absolute -left-14 bottom-28 hidden h-36 w-36 animate-drift-reverse border border-ink-900/10 bg-sun/60 lg:block" />
 
         <div className="relative mx-auto grid w-full max-w-7xl items-center gap-14 px-6 lg:grid-cols-12 lg:gap-10 lg:px-10">
           {/* Left hero copy */}
           <div className="lg:col-span-7">
-            <span className="inline-flex items-center gap-2 rounded-md border border-ink-900/15 bg-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.17em] text-ink-900">
+            <span className="animate-rise inline-flex items-center gap-2 rounded-md border border-ink-900/15 bg-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.17em] text-ink-900">
               <span className="h-1.5 w-1.5 rounded-full bg-brand-500" />
               Local pros, zero guesswork
             </span>
 
-            <h1 className="isolate mt-7 font-display text-[clamp(3.2rem,8vw,6.4rem)] font-bold leading-[0.92] tracking-[-0.045em] text-ink-950">
+            <h1 className="animate-rise [animation-delay:90ms] isolate mt-7 font-display text-[clamp(3.2rem,8vw,6.4rem)] font-bold leading-[0.92] tracking-[-0.045em] text-ink-950">
               Home help,
               <span className="relative block w-fit text-brand-500">
                 beautifully
@@ -75,12 +111,12 @@ export default function Home({ selectedCategory, onSelectCategory }) {
               booked.
             </h1>
 
-            <p className="mt-7 max-w-lg text-base leading-relaxed text-slate-600 sm:text-lg">
+            <p className="animate-rise [animation-delay:180ms] mt-7 max-w-lg text-base leading-relaxed text-slate-600 sm:text-lg">
               From a dripping tap to a full rewiring, find trusted neighbourhood
               professionals and follow every visit from request to done.
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-3.5">
+            <div className="animate-rise [animation-delay:260ms] mt-9 flex flex-wrap items-center gap-3.5">
               <a
                 href="#services"
                 className="btn-brand-glow inline-flex items-center gap-2 rounded-md bg-brand-500 px-7 py-3.5 text-sm font-bold text-white transition-all hover:bg-brand-600"
@@ -98,7 +134,7 @@ export default function Home({ selectedCategory, onSelectCategory }) {
               </a>
             </div>
 
-            <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-ink-900/15 pt-6">
+            <div className="animate-rise [animation-delay:340ms] mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-ink-900/15 pt-6">
               <div>
                 <p className="font-display text-2xl font-semibold text-ink-950">4.9/5</p>
                 <p className="text-xs font-medium text-slate-500">Average verified rating</p>
@@ -117,15 +153,22 @@ export default function Home({ selectedCategory, onSelectCategory }) {
           </div>
 
           {/* Right photo composition */}
-          <div className="lg:col-span-5">
-            <div className="relative mx-auto max-w-md pb-10 pl-4 sm:pl-6">
-              <div className="absolute -left-1 top-5 h-full w-full rounded-xl border border-ink-950 bg-sun" />
-              <div className="relative overflow-hidden rounded-xl border border-ink-900/15 bg-white p-3 shadow-[0_30px_70px_-45px_rgba(8,9,12,0.65)]">
-                <img
-                  src={heroElectrician}
-                  alt="Electrician inspecting a modern electrical distribution panel"
-                  className="h-[380px] w-full rounded-lg object-cover object-[72%_center] sm:h-[430px]"
-                />
+          <div className="animate-rise [animation-delay:200ms] lg:col-span-5">
+            <div
+              ref={heroPhotoRef}
+              className="hero-photo-scene relative mx-auto max-w-md pb-10 pl-4 sm:pl-6"
+            >
+              <div className="hero-photo-backdrop absolute -left-1 top-5 h-full w-full">
+                <div className="h-full w-full rounded-xl border border-ink-950 bg-sun animate-float-frame" />
+              </div>
+              <div className="animate-photo-float relative overflow-hidden rounded-xl border border-ink-900/15 bg-white p-3 shadow-[0_30px_70px_-45px_rgba(8,9,12,0.65)]">
+                <div className="overflow-hidden rounded-lg">
+                  <img
+                    src={heroElectrician}
+                    alt="Electrician inspecting a modern electrical distribution panel"
+                    className="hero-photo-image h-[380px] w-full object-cover object-[72%_center] sm:h-[430px]"
+                  />
+                </div>
                 <div className="absolute right-6 top-6 rotate-2 rounded-lg border border-white/15 bg-ink-950 px-4 py-3 text-white shadow-lg">
                   <p className="font-display text-3xl font-semibold leading-none">4.9</p>
                   <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.15em] text-sun">
@@ -134,6 +177,9 @@ export default function Home({ selectedCategory, onSelectCategory }) {
                 </div>
               </div>
 
+              <div className="animate-float-visual absolute bottom-0 right-0 z-10 h-24 w-24 overflow-hidden rounded-2xl border-4 border-white bg-ink-950 shadow-[0_24px_40px_-24px_rgba(8,9,12,0.7)] sm:h-28 sm:w-28">
+                <ElectricOrb className="h-full w-full" />
+              </div>
             </div>
           </div>
         </div>
@@ -463,7 +509,7 @@ export default function Home({ selectedCategory, onSelectCategory }) {
             className="relative mt-16 scroll-mt-24 overflow-hidden rounded-lg border border-ink-950 bg-brand-500 px-7 py-12 text-white shadow-[0_28px_54px_-38px_rgba(8,9,12,0.8)] sm:px-12 lg:flex lg:items-center lg:justify-between lg:gap-10"
           >
             <svg
-              className="pointer-events-none absolute -right-12 -top-16 h-72 w-72 text-ink-950/15"
+              className="pointer-events-none absolute -right-12 -top-16 h-72 w-72 animate-spin-slow text-ink-950/15"
               viewBox="0 0 200 200"
               fill="none"
               aria-hidden="true"

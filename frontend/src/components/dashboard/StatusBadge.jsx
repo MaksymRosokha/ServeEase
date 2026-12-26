@@ -13,6 +13,7 @@ const STATUS_STYLES = {
     label: 'In progress',
     badge: 'bg-yellow-50 text-yellow-800 border-yellow-400/70',
     dot: 'bg-yellow-600',
+    pulse: true,
   },
   COMPLETED: {
     label: 'Completed',
@@ -63,6 +64,7 @@ const STATUS_STYLES = {
     label: 'Open',
     badge: 'bg-rose-50 text-rose-700 border-rose-300/70',
     dot: 'bg-rose-500',
+    pulse: true,
   },
   INVESTIGATING: {
     label: 'Investigating',
@@ -98,10 +100,14 @@ export default function StatusBadge({ status, dark = false }) {
     dot: 'bg-stone-400',
   }
 
+  const dotClass = `h-1.5 w-1.5 rounded-full ${config.dot}${
+    config.pulse ? ' animate-pulse-dot' : ''
+  }`
+
   if (dark) {
     return (
       <span className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-white/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-white">
-        <span className={`h-1.5 w-1.5 rounded-full ${config.dot}`} />
+        <span className={dotClass} />
         {config.label}
       </span>
     )
@@ -111,7 +117,7 @@ export default function StatusBadge({ status, dark = false }) {
     <span
       className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] ${config.badge}`}
     >
-      <span className={`h-1.5 w-1.5 rounded-full ${config.dot}`} />
+      <span className={dotClass} />
       {config.label}
     </span>
   )

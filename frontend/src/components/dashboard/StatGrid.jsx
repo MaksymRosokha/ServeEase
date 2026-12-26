@@ -4,14 +4,14 @@ export default function StatGrid({ stats }) {
       {stats.map((stat, index) => (
         <div
           key={stat.label}
-          className={`relative overflow-hidden rounded-lg border p-5 ${
+          className={`relative overflow-hidden rounded-lg border p-5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_32px_-22px_rgba(8,9,12,0.45)] ${
             stat.dark
               ? 'border-ink-950 bg-ink-950 text-white'
               : 'border-ink-900/12 bg-white text-ink-950'
           }`}
         >
           {stat.dark && (
-            <span className="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full bg-sun/80" />
+            <span className="stat-orb pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full bg-sun/80" />
           )}
           <div className="relative flex items-start justify-between gap-3">
             <p
