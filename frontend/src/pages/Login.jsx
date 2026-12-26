@@ -72,20 +72,6 @@ export default function Login() {
       <div className="mx-auto grid w-full max-w-5xl overflow-hidden rounded-xl border border-ink-900/12 bg-white shadow-[0_32px_70px_-48px_rgba(8,9,12,0.65)] lg:grid-cols-12">
         {/* Editorial side panel */}
         <div className="relative hidden flex-col justify-between overflow-hidden bg-ink-950 p-10 text-white lg:col-span-5 lg:flex">
-          <svg
-            className="pointer-events-none absolute -bottom-20 -right-16 h-80 w-80 text-brand-500/35"
-            viewBox="0 0 200 200"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M100 10v180M10 100h180M36 36l128 128M164 36 36 164"
-              stroke="currentColor"
-              strokeWidth="16"
-              strokeLinecap="round"
-            />
-          </svg>
-
           <Link to="/" className="relative inline-flex items-center gap-2.5 text-white">
             <Logo className="h-8 w-8" />
             <span className="font-display text-xl font-semibold tracking-tight">ServeEase</span>

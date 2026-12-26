@@ -134,24 +134,6 @@ export default function Home({ selectedCategory, onSelectCategory }) {
                 </div>
               </div>
 
-              {/* Floating live booking card */}
-              <div className="animate-float-slow absolute -bottom-2 -left-1 w-[17rem] rounded-lg border border-ink-900/15 bg-white p-4 shadow-[0_24px_50px_-30px_rgba(8,9,12,0.55)] sm:-left-6">
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-brand-500">
-                    <span className="h-1.5 w-1.5 rounded-full bg-brand-500" />
-                    Visit in progress
-                  </span>
-                  <span className="font-display text-sm text-ink-900/60">#SE-2481</span>
-                </div>
-                <p className="mt-3 text-sm font-bold text-ink-950">Home wiring safety check</p>
-                <p className="mt-0.5 text-xs text-slate-500">James Miller · today, 17:30</p>
-                <div className="mt-4 grid grid-cols-4 gap-1.5">
-                  <span className="h-1.5 rounded-sm bg-brand-500" />
-                  <span className="h-1.5 rounded-sm bg-brand-500" />
-                  <span className="h-1.5 rounded-sm bg-brand-500" />
-                  <span className="h-1.5 rounded-sm bg-slate-200" />
-                </div>
-              </div>
             </div>
           </div>
         </div>
