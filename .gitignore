@@ -1,0 +1,12 @@
+# Local environment variables (secrets) - never commit
+.env
+.env.*
+!.env.example
+
+# Local Spring Boot config overrides
+application-local.yml
+application-local.yaml
+
+# IDE files
+.idea/
+*.iml
