@@ -12,6 +12,9 @@ spring:
   flyway:
     enabled: true
 
+server:
+  port: 8081
+
 jwt:
   secret: ${JWT_SECRET}
   access-ttl-minutes: ${JWT_ACCESS_TTL_MINUTES}
