@@ -63,6 +63,10 @@ public class JwtService {
             Date expiration = claims.getExpiration();
 
             return userDetails.getUsername().equals(claims.getSubject())
+                    && userDetails.isEnabled()
+                    && userDetails.isAccountNonLocked()
+                    && userDetails.isAccountNonExpired()
+                    && userDetails.isCredentialsNonExpired()
                     && expiration != null
                     && expiration.toInstant().isAfter(Instant.now());
         } catch (JwtException | IllegalArgumentException e) {
