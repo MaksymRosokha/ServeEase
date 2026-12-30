@@ -20,19 +20,19 @@ public class AuthController {
         this.authService = authService;
     }
 
-//    @Operation(
-//            summary = "Log in",
-//            description = "Authenticates a user by email and password and returns access and refresh tokens."
-//    )
-//    @ApiResponses({
-//            @ApiResponse(responseCode = "200", description = "Login successful"),
-//            @ApiResponse(responseCode = "400", description = "Validation failed"),
-//            @ApiResponse(responseCode = "401", description = "Invalid email or password")
-//    })
-//    @PostMapping("/login")
-//    public ResponseEntity<TokenResponse> login(@RequestBody LoginRequest request) {
-//        return authService.login(request);
-//    }
+    @Operation(
+            summary = "Log in",
+            description = "Authenticates a user by email and password and returns access and refresh tokens."
+    )
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Login successful"),
+            @ApiResponse(responseCode = "400", description = "Validation failed"),
+            @ApiResponse(responseCode = "401", description = "Invalid email or password")
+    })
+    @PostMapping("/login")
+    public ResponseEntity<TokenResponse> login(@Valid @RequestBody LoginRequest request) {
+        return authService.login(request);
+    }
 
     @Operation(
             summary = "Register a customer",

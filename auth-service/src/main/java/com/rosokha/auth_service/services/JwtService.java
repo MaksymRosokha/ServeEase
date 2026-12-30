@@ -1,5 +1,6 @@
 package com.rosokha.auth_service.services;
 
+import com.rosokha.auth_service.model.User;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
@@ -29,15 +30,21 @@ public class JwtService {
         this.accessTtl = Duration.ofMinutes(accessTtlMinutes);
     }
 
-    public String generateToken(UserDetails userDetails) {
+    public String generateToken(User user) {
         Instant now = Instant.now();
 
         return Jwts.builder()
-                .subject(userDetails.getUsername())
+                .subject(user.getEmail())
+                .claim("userId", user.getId().toString())
+                .claim("role", user.getRole().name())
                 .issuedAt(Date.from(now))
                 .expiration(Date.from(now.plus(accessTtl)))
                 .signWith(jwtSecret)
                 .compact();
+    }
+
+    public long getAccessTtlSeconds() {
+        return accessTtl.toSeconds();
     }
 
     public String extractUsername(String token) {
