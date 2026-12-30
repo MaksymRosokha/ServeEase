@@ -1,4 +1,4 @@
-package com.rosokha.auth_service.entity;
+package com.rosokha.auth_service.model;
 
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 

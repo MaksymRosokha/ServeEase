@@ -1,6 +1,6 @@
 package com.rosokha.auth_service.repository;
 
-import com.rosokha.auth_service.entity.User;
+import com.rosokha.auth_service.model.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

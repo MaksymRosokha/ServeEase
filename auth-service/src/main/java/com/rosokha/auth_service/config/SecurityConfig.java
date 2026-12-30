@@ -1,7 +1,7 @@
 package com.rosokha.auth_service.config;
 
-import com.rosokha.auth_service.entity.User;
-import com.rosokha.auth_service.entity.UserRole;
+import com.rosokha.auth_service.model.User;
+import com.rosokha.auth_service.model.UserRole;
 import com.rosokha.auth_service.repository.UserRepository;
 import com.rosokha.auth_service.security.JwtAuthenticationFilter;
 import com.rosokha.auth_service.services.JwtService;
@@ -55,7 +55,7 @@ public class SecurityConfig {
                     response.getWriter().write("{\"error\":\"Unauthorized\"}");
                 }))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/register", "/api/auth/login", "/api/auth/refresh").permitAll()
+                        .requestMatchers("/api/auth/register/**", "/api/auth/login", "/api/auth/refresh").permitAll()
                         .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                         .requestMatchers("/api/customer/**").hasRole(UserRole.CUSTOMER.name())
                         .requestMatchers("/api/provider/**").hasRole(UserRole.PROVIDER.name())

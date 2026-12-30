@@ -1,6 +1,6 @@
 package com.rosokha.auth_service.repository;
 
-import com.rosokha.auth_service.entity.RefreshToken;
+import com.rosokha.auth_service.model.RefreshToken;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

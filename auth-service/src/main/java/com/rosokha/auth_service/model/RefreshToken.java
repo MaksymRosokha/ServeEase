@@ -1,4 +1,4 @@
-package com.rosokha.auth_service.entity;
+package com.rosokha.auth_service.model;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
