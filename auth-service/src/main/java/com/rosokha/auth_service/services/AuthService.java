@@ -12,6 +12,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -42,10 +43,15 @@ public class AuthService {
 
     public ResponseEntity<TokenResponse> login(LoginRequest request) {
         String email = request.getEmail().trim().toLowerCase(Locale.ROOT);
-        log.info("Login attempt for email={}", email);
+        log.info("Login attempt: email={}", email);
 
-        authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(email, request.getPassword()));
+        try {
+            authenticationManager.authenticate(
+                    new UsernamePasswordAuthenticationToken(email, request.getPassword()));
+        } catch (AuthenticationException exception) {
+            log.warn("Login failed: email={}, reason={}", email, exception.getClass().getSimpleName());
+            throw exception;
+        }
 
         User user = userRepository.findByEmailIgnoreCase(email)
                 .orElseThrow(() -> {
@@ -63,6 +69,7 @@ public class AuthService {
                 .expiresIn(jwtService.getAccessTtlSeconds())
                 .build();
 
+        log.info("Login successful: userId={}, role={}", user.getId(), user.getRole());
         return ResponseEntity.ok(response);
     }
 
@@ -83,9 +90,9 @@ public class AuthService {
                 .phone(normalizePhone(request.getPhone()))
                 .role(UserRole.CUSTOMER)
                 .build();
-        userRepository.save(newUser);
-        log.info("Customer registered successfully with email={}", email);
-        CustomerResponse response = new CustomerResponse(newUser.getEmail(), newUser.getFullName(), newUser.getPhone(), newUser.getRole());
+        User savedUser = userRepository.save(newUser);
+        log.info("Customer registered: userId={}, email={}", savedUser.getId(), savedUser.getEmail());
+        CustomerResponse response = new CustomerResponse(savedUser.getEmail(), savedUser.getFullName(), savedUser.getPhone(), savedUser.getRole());
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
@@ -101,7 +108,7 @@ public class AuthService {
 //    }
 
     public ResponseEntity<TokenResponse> refresh(RefreshRequest request) {
-        log.info("Refreshing tokens");
+        log.info("Refresh token rotation requested");
         RefreshTokenService.Rotation rotation = refreshTokenService.rotate(request.getRefreshToken());
         User user = rotation.user();
         String newRefreshToken = rotation.newRefreshToken();
@@ -116,12 +123,13 @@ public class AuthService {
                 .expiresIn(jwtService.getAccessTtlSeconds())
                 .build();
 
+        log.info("Tokens refreshed: userId={}, role={}", user.getId(), user.getRole());
         return ResponseEntity.ok(response);
     }
 
     public ResponseEntity<MeResponse> getMe() {
-        log.info("Fetching current user profile");
         String email = SecurityContextHolder.getContext().getAuthentication().getName();
+        log.debug("Fetching current user profile: email={}", email);
         User user = userRepository.findByEmailIgnoreCase(email)
                 .orElseThrow(() -> {
                     log.warn("Fetching profile failed: User with email={} not found", email);
@@ -140,12 +148,14 @@ public class AuthService {
                 .createdAt(user.getCreatedAt())
                 .build();
 
+        log.debug("Profile loaded: userId={}", user.getId());
         return ResponseEntity.ok(response);
     }
 
     public ResponseEntity<Void> logout(RefreshRequest request) {
-        log.info("Logging out");
+        log.info("Logout requested");
         refreshTokenService.revoke(request.getRefreshToken());
+        log.info("Logout completed");
         return ResponseEntity.noContent().build();
     }
 }

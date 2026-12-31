@@ -6,6 +6,7 @@ import com.rosokha.auth_service.repository.UserRepository;
 import com.rosokha.auth_service.security.JwtAuthenticationFilter;
 import com.rosokha.auth_service.services.JwtService;
 import jakarta.servlet.http.HttpServletResponse;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.MediaType;
@@ -26,6 +27,7 @@ import java.util.Set;
 
 @Configuration
 @EnableWebSecurity
+@Slf4j
 public class SecurityConfig {
 
     private final UserRepository userRepository;
@@ -49,6 +51,8 @@ public class SecurityConfig {
                 .httpBasic(AbstractHttpConfigurer::disable)
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .exceptionHandling(ex -> ex.authenticationEntryPoint((request, response, authException) -> {
+                    log.debug("Unauthorized request: {} {} ({})", request.getMethod(), request.getRequestURI(),
+                            authException.getClass().getSimpleName());
                     response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
                     response.setContentType(MediaType.APPLICATION_JSON_VALUE);
                     response.setCharacterEncoding("UTF-8");

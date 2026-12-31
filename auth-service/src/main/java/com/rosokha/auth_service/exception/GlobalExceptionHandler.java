@@ -26,25 +26,27 @@ public class GlobalExceptionHandler {
         for (FieldError fieldError : exception.getBindingResult().getFieldErrors()) {
             errors.putIfAbsent(fieldError.getField(), fieldError.getDefaultMessage());
         }
+        log.debug("Validation failed: fields={}", errors.keySet());
 
         return ResponseEntity.badRequest().body(errors);
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<Map<String, String>> handleUnreadableMessage(HttpMessageNotReadableException exception) {
+        log.debug("Malformed JSON request");
         return ResponseEntity.badRequest().body(Map.of("error", "Malformed JSON request"));
     }
 
     @ExceptionHandler(AuthenticationException.class)
     public ResponseEntity<Map<String, String>> handleAuthentication(AuthenticationException exception) {
-        log.warn("Authentication failed: {}", exception.getClass().getSimpleName());
+        log.debug("Authentication failed: {}", exception.getClass().getSimpleName());
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                 .body(Map.of("error", "Invalid email or password"));
     }
 
     @ExceptionHandler(InvalidRefreshTokenException.class)
     public ResponseEntity<Map<String, String>> handleInvalidRefreshToken(InvalidRefreshTokenException exception) {
-        log.warn("Refresh token rejected");
+        log.debug("Invalid refresh token response returned");
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                 .body(Map.of("error", "Invalid or expired refresh token"));
     }
