@@ -41,7 +41,7 @@ public class RefreshTokenService {
         repository.save(RefreshToken.builder()
                 .user(user)
                 .tokenHash(hash(rawToken))
-                .expiresAt(OffsetDateTime.now().plus(ttl))
+                .expiresAt(OffsetDateTime.now(ZoneOffset.UTC).plus(ttl))
                 .build());
 
         return rawToken;

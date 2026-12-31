@@ -99,7 +99,7 @@ public class AuthService {
 //    public ResponseEntity<ProviderResponse> registerProvider(RegisterProviderRequest request) {
 //        log.info("Registering provider with email={}", request.getEmail());
 //    }
-//
+
     public ResponseEntity<TokenResponse> refresh(RefreshRequest request) {
         log.info("Refreshing tokens");
         RefreshTokenService.Rotation rotation = refreshTokenService.rotate(request.getRefreshToken());
@@ -143,7 +143,9 @@ public class AuthService {
         return ResponseEntity.ok(response);
     }
 
-//    public ResponseEntity<Void> logout() {
-//        log.info("Logging out");
-//    }
+    public ResponseEntity<Void> logout(RefreshRequest request) {
+        log.info("Logging out");
+        refreshTokenService.revoke(request.getRefreshToken());
+        return ResponseEntity.noContent().build();
+    }
 }

@@ -90,16 +90,16 @@ public class AuthController {
         return authService.getMe();
     }
 
-//    @Operation(
-//            summary = "Log out",
-//            description = "Revokes the refresh token and ends the user session."
-//    )
-//    @ApiResponses({
-//            @ApiResponse(responseCode = "204", description = "Logged out successfully"),
-//            @ApiResponse(responseCode = "401", description = "Unauthorized")
-//    })
-//    @PostMapping("/logout")
-//    public ResponseEntity<Void> logout() {
-//        return authService.logout();
-//    }
+    @Operation(
+            summary = "Log out",
+            description = "Revokes the refresh token and ends the user session."
+    )
+    @ApiResponses({
+            @ApiResponse(responseCode = "204", description = "Logged out successfully"),
+            @ApiResponse(responseCode = "400", description = "Validation failed")
+    })
+    @PostMapping("/logout")
+    public ResponseEntity<Void> logout(@Valid @RequestBody RefreshRequest request) {
+        return authService.logout(request);
+    }
 }
