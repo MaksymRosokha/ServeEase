@@ -12,6 +12,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -117,11 +118,31 @@ public class AuthService {
 
         return ResponseEntity.ok(response);
     }
-//
-//    public ResponseEntity<MeResponse> getMe() {
-//        log.info("Fetching current user profile");
-//    }
-//
+
+    public ResponseEntity<MeResponse> getMe() {
+        log.info("Fetching current user profile");
+        String email = SecurityContextHolder.getContext().getAuthentication().getName();
+        User user = userRepository.findByEmailIgnoreCase(email)
+                .orElseThrow(() -> {
+                    log.warn("Fetching profile failed: User with email={} not found", email);
+                    return new BadCredentialsException("User with email " + email + " not found");
+                });
+
+        MeResponse response = MeResponse.builder()
+                .id(user.getId())
+                .email(user.getEmail())
+                .fullName(user.getFullName())
+                .phone(user.getPhone())
+                .avatarUrl(user.getAvatarUrl())
+                .address(user.getAddress())
+                .role(user.getRole())
+                .active(user.isActive())
+                .createdAt(user.getCreatedAt())
+                .build();
+
+        return ResponseEntity.ok(response);
+    }
+
 //    public ResponseEntity<Void> logout() {
 //        log.info("Logging out");
 //    }

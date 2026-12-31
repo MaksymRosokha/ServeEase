@@ -77,19 +77,19 @@ public class AuthController {
         return authService.refresh(request);
     }
 
-//    @Operation(
-//            summary = "Get current user",
-//            description = "Returns the profile of the currently authenticated user."
-//    )
-//    @ApiResponses({
-//            @ApiResponse(responseCode = "200", description = "Current user profile"),
-//            @ApiResponse(responseCode = "401", description = "Unauthorized")
-//    })
-//    @GetMapping("/me")
-//    public ResponseEntity<MeResponse> getMe() {
-//        return authService.getMe();
-//    }
-//
+    @Operation(
+            summary = "Get current user",
+            description = "Returns the profile of the currently authenticated user."
+    )
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Current user profile"),
+            @ApiResponse(responseCode = "401", description = "Unauthorized")
+    })
+    @GetMapping("/me")
+    public ResponseEntity<MeResponse> getMe() {
+        return authService.getMe();
+    }
+
 //    @Operation(
 //            summary = "Log out",
 //            description = "Revokes the refresh token and ends the user session."
