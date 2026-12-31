@@ -11,10 +11,22 @@ services:
       - ./infra/postgres/init-databases.sql:/docker-entrypoint-initdb.d/init.sql
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME} -d postgres"]
+      test: [ "CMD-SHELL", "pg_isready -U ${DB_USERNAME} -d postgres" ]
       interval: 5s
       timeout: 5s
       retries: 10
+
+  api-gateway:
+    build: ./api-gateway
+    container_name: api-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      AUTH_SERVICE_URL: ${AUTH_SERVICE_URL}
+      PROVIDER_SERVICE_URL: ${PROVIDER_SERVICE_URL}
+      BOOKING_SERVICE_URL: ${BOOKING_SERVICE_URL}
+      REVIEW_SERVICE_URL: ${REVIEW_SERVICE_URL}
+      NOTIFICATION_SERVICE_URL: ${NOTIFICATION_SERVICE_URL}
 
   auth-service:
     build: ./auth-service
