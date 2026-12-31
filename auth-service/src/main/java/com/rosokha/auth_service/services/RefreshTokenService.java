@@ -14,6 +14,7 @@ import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.time.Duration;
 import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 import java.util.Base64;
 import java.util.HexFormat;
 
@@ -53,19 +54,19 @@ public class RefreshTokenService {
         User user = token.getUser();
 
         if (token.getRevokedAt() != null
-                || !token.getExpiresAt().isAfter(OffsetDateTime.now())
+                || !token.getExpiresAt().isAfter(OffsetDateTime.now(ZoneOffset.UTC))
                 || !user.isActive()) {
             throw new InvalidRefreshTokenException();
         }
 
-        token.setRevokedAt(OffsetDateTime.now());
+        token.setRevokedAt(OffsetDateTime.now(ZoneOffset.UTC));
         return new Rotation(user, create(user));
     }
 
     public void revoke(String rawToken) {
         repository.findByTokenHash(hash(rawToken))
                 .filter(t -> t.getRevokedAt() == null)
-                .ifPresent(t -> t.setRevokedAt(OffsetDateTime.now()));
+                .ifPresent(t -> t.setRevokedAt(OffsetDateTime.now(ZoneOffset.UTC)));
     }
 
     private String hash(String rawToken) {

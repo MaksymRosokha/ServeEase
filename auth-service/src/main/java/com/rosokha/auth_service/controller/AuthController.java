@@ -62,21 +62,21 @@ public class AuthController {
 //    public ResponseEntity<ProviderResponse> registerProvider(@RequestBody RegisterProviderRequest request) {
 //        return authService.registerProvider(request);
 //    }
-//
-//    @Operation(
-//            summary = "Refresh tokens",
-//            description = "Exchanges a valid refresh token for a new access token and a rotated refresh token."
-//    )
-//    @ApiResponses({
-//            @ApiResponse(responseCode = "200", description = "Tokens refreshed successfully"),
-//            @ApiResponse(responseCode = "400", description = "Validation failed"),
-//            @ApiResponse(responseCode = "401", description = "Invalid, expired or revoked refresh token")
-//    })
-//    @PostMapping("/refresh")
-//    public ResponseEntity<TokenResponse> refresh(@RequestBody RefreshRequest request) {
-//        return authService.refresh(request);
-//    }
-//
+
+    @Operation(
+            summary = "Refresh tokens",
+            description = "Exchanges a valid refresh token for a new access token and a rotated refresh token."
+    )
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Tokens refreshed successfully"),
+            @ApiResponse(responseCode = "400", description = "Validation failed"),
+            @ApiResponse(responseCode = "401", description = "Invalid, expired or revoked refresh token")
+    })
+    @PostMapping("/refresh")
+    public ResponseEntity<TokenResponse> refresh(@Valid @RequestBody RefreshRequest request) {
+        return authService.refresh(request);
+    }
+
 //    @Operation(
 //            summary = "Get current user",
 //            description = "Returns the profile of the currently authenticated user."

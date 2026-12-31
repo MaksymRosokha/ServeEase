@@ -4,7 +4,6 @@ import com.rosokha.auth_service.exception.EmailAlreadyExistsException;
 import com.rosokha.auth_service.model.User;
 import com.rosokha.auth_service.model.UserRole;
 import com.rosokha.auth_service.model.dto.*;
-import com.rosokha.auth_service.repository.RefreshTokenRepository;
 import com.rosokha.auth_service.repository.UserRepository;
 import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
@@ -100,9 +99,24 @@ public class AuthService {
 //        log.info("Registering provider with email={}", request.getEmail());
 //    }
 //
-//    public ResponseEntity<TokenResponse> refresh(RefreshRequest request) {
-//        log.info("Refreshing tokens");
-//    }
+    public ResponseEntity<TokenResponse> refresh(RefreshRequest request) {
+        log.info("Refreshing tokens");
+        RefreshTokenService.Rotation rotation = refreshTokenService.rotate(request.getRefreshToken());
+        User user = rotation.user();
+        String newRefreshToken = rotation.newRefreshToken();
+
+
+        String accessToken = jwtService.generateToken(user);
+
+        TokenResponse response = TokenResponse.builder()
+                .accessToken(accessToken)
+                .refreshToken(newRefreshToken)
+                .tokenType("Bearer")
+                .expiresIn(jwtService.getAccessTtlSeconds())
+                .build();
+
+        return ResponseEntity.ok(response);
+    }
 //
 //    public ResponseEntity<MeResponse> getMe() {
 //        log.info("Fetching current user profile");
