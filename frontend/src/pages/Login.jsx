@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import Logo from '../components/Logo'
 import ImageUploadField from '../components/ui/ImageUploadField'
 import { useAdmin } from '../context/AdminContext'
+import { useAuth } from '../context/AuthContext'
 
 const INITIAL_FORM = {
   name: '',
@@ -20,16 +21,40 @@ const INPUT_CLASS =
 
 const LABEL_CLASS = 'mb-1.5 block text-sm font-semibold text-ink-950'
 
+function getApiErrorMessage(error) {
+  if (!error?.response) {
+    return 'Unable to reach the server. Make sure the backend is running.'
+  }
+
+  const data = error.response.data
+
+  if (typeof data?.error === 'string') {
+    return data.error
+  }
+
+  if (data && typeof data === 'object') {
+    const messages = Object.values(data).filter((value) => typeof value === 'string')
+    if (messages.length > 0) {
+      return messages.join(' ')
+    }
+  }
+
+  return 'Something went wrong. Please try again.'
+}
+
 export default function Login() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const { submitProviderApplication } = useAdmin()
+  const { login, registerCustomer } = useAuth()
   const isRegister = searchParams.get('mode') === 'register'
   const initialRole = searchParams.get('role') === 'PROVIDER' ? 'PROVIDER' : 'CUSTOMER'
 
   const [role, setRole] = useState(initialRole)
   const [form, setForm] = useState(INITIAL_FORM)
   const [submitted, setSubmitted] = useState(false)
+  const [customerRegistered, setCustomerRegistered] = useState(false)
+  const [loading, setLoading] = useState(false)
   const [formError, setFormError] = useState('')
 
   const handleChange = (field) => (event) => {
@@ -37,8 +62,9 @@ export default function Login() {
     setForm((prev) => ({ ...prev, [field]: event.target.value }))
   }
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
+    setFormError('')
 
     if (isRegister && role === 'PROVIDER') {
       if (!form.identityDocument || !form.certificate) {
@@ -55,16 +81,60 @@ export default function Login() {
         identityDocument: form.identityDocument,
         certificate: form.certificate,
       })
+      setCustomerRegistered(false)
+      setSubmitted(true)
+      return
     }
 
+    setLoading(true)
+
+    try {
+      if (isRegister) {
+        await registerCustomer({
+          fullName: form.name.trim(),
+          email: form.email.trim(),
+          phone: form.phone.trim() || undefined,
+          password: form.password,
+        })
+        setCustomerRegistered(true)
+        setSubmitted(true)
+        return
+      }
+
+      const profile = await login({
+        email: form.email.trim(),
+        password: form.password,
+      })
+
+      const dashboardPath =
+        profile.role === 'ADMIN'
+          ? '/admin'
+          : profile.role === 'PROVIDER'
+            ? '/provider'
+            : '/customer'
+      navigate(dashboardPath, { replace: true })
+    } catch (error) {
+      setFormError(getApiErrorMessage(error))
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const resetState = () => {
+    setSubmitted(false)
+    setCustomerRegistered(false)
     setFormError('')
-    setSubmitted(true)
+    setForm(INITIAL_FORM)
+    setLoading(false)
   }
 
   const handleModeSwitch = () => {
-    setSubmitted(false)
-    setFormError('')
-    setForm(INITIAL_FORM)
+    resetState()
+  }
+
+  const handleGoToLogin = () => {
+    resetState()
+    navigate('/login')
   }
 
   return (
@@ -114,44 +184,44 @@ export default function Login() {
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-slate-500">
             {isRegister
-              ? 'Fields match the ServeEase users and provider_profiles schema. Submission will connect to the Spring Boot API.'
-              : 'Sign in will connect to the Spring Boot JWT authentication endpoint.'}
+              ? role === 'PROVIDER'
+                ? 'Provider applications are still stored locally as a preview until provider-service is connected.'
+                : 'Create a customer account with the Spring Boot authentication API.'
+              : 'Sign in with your ServeEase account.'}
           </p>
 
           {submitted ? (
             <div className="mt-6 rounded-lg border border-emerald-300/70 bg-emerald-50 p-5">
               <h2 className="text-lg font-semibold text-ink-950">
-                {isRegister ? 'Registration payload ready' : 'Login preview submitted'}
+                {customerRegistered ? 'Account created' : 'Registration payload ready'}
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                {isRegister ? (
+                {customerRegistered ? (
+                  <>
+                    Customer account for{' '}
+                    <span className="font-semibold">{form.email}</span> is ready. You can
+                    sign in now.
+                  </>
+                ) : (
                   <>
                     Account for <span className="font-semibold">{form.name}</span> ({form.email}) as{' '}
                     <span className="rounded bg-white px-1.5 py-0.5 font-semibold text-ink-950">
                       {role}
-                    </span>
-                    {role === 'PROVIDER' && (
-                      <>
-                        {' '}
-                        with profile status{' '}
-                        <span className="rounded bg-amber-100 px-1.5 py-0.5 font-semibold text-amber-800">
-                          PENDING
-                        </span>{' '}
-                        and identity/trade documents attached for admin review
-                      </>
-                    )}
-                    .
+                    </span>{' '}
+                    with profile status{' '}
+                    <span className="rounded bg-amber-100 px-1.5 py-0.5 font-semibold text-amber-800">
+                      PENDING
+                    </span>{' '}
+                    and identity/trade documents attached for admin review.
                   </>
-                ) : (
-                  <>Backend authentication for {form.email} is not connected yet.</>
                 )}
               </p>
               <button
                 type="button"
-                onClick={() => setSubmitted(false)}
+                onClick={customerRegistered ? handleGoToLogin : () => setSubmitted(false)}
                 className="mt-4 w-full cursor-pointer rounded-md bg-ink-950 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-ink-800"
               >
-                Back to form
+                {customerRegistered ? 'Go to login' : 'Back to form'}
               </button>
             </div>
           ) : (
@@ -321,9 +391,10 @@ export default function Login() {
 
               <button
                 type="submit"
-                className="btn-brand-glow mt-2 w-full cursor-pointer rounded-md bg-brand-500 px-6 py-3 text-sm font-bold text-white transition hover:bg-brand-600"
+                disabled={loading}
+                className="btn-brand-glow mt-2 w-full cursor-pointer rounded-md bg-brand-500 px-6 py-3 text-sm font-bold text-white transition hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                {isRegister ? 'Create account' : 'Log in'}
+                {loading ? 'Please wait...' : isRegister ? 'Create account' : 'Log in'}
               </button>
 
               <div className="grid grid-cols-3 gap-2">

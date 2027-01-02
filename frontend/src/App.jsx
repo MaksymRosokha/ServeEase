@@ -3,6 +3,7 @@ import { Outlet, Route, Routes } from 'react-router-dom'
 import Footer from './components/Footer'
 import Navbar from './components/Navbar'
 import { AdminProvider } from './context/AdminProvider'
+import { AuthProvider } from './context/AuthProvider'
 import { CustomerProvider } from './context/CustomerProvider'
 import { ProviderProvider } from './context/ProviderProvider'
 import { ThemeProvider } from './context/ThemeProvider'
@@ -53,59 +54,61 @@ export default function App() {
 
   return (
     <ThemeProvider>
-      <CustomerProvider>
-        <ProviderProvider>
-          <AdminProvider>
-            <Routes>
-              <Route element={<PublicLayout onSelectCategory={setSelectedCategory} />}>
-                <Route
-                  path="/"
-                  element={
-                    <Home
-                      selectedCategory={selectedCategory}
-                      onSelectCategory={setSelectedCategory}
-                    />
-                  }
-                />
-                <Route path="/login" element={<Login />} />
-              </Route>
+      <AuthProvider>
+        <CustomerProvider>
+          <ProviderProvider>
+            <AdminProvider>
+              <Routes>
+                <Route element={<PublicLayout onSelectCategory={setSelectedCategory} />}>
+                  <Route
+                    path="/"
+                    element={
+                      <Home
+                        selectedCategory={selectedCategory}
+                        onSelectCategory={setSelectedCategory}
+                      />
+                    }
+                  />
+                  <Route path="/login" element={<Login />} />
+                </Route>
 
-              <Route path="/customer" element={<CustomerLayout />}>
-                <Route index element={<CustomerOverview />} />
-                <Route path="browse" element={<CustomerBrowse />} />
-                <Route path="providers" element={<CustomerProviders />} />
-                <Route path="bookings" element={<CustomerBookings />} />
-                <Route path="bookings/:id" element={<CustomerBookingDetail />} />
-                <Route path="history" element={<CustomerHistory />} />
-                <Route path="reviews" element={<CustomerReviews />} />
-                <Route path="notifications" element={<CustomerNotifications />} />
-                <Route path="profile" element={<CustomerProfile />} />
-              </Route>
+                <Route path="/customer" element={<CustomerLayout />}>
+                  <Route index element={<CustomerOverview />} />
+                  <Route path="browse" element={<CustomerBrowse />} />
+                  <Route path="providers" element={<CustomerProviders />} />
+                  <Route path="bookings" element={<CustomerBookings />} />
+                  <Route path="bookings/:id" element={<CustomerBookingDetail />} />
+                  <Route path="history" element={<CustomerHistory />} />
+                  <Route path="reviews" element={<CustomerReviews />} />
+                  <Route path="notifications" element={<CustomerNotifications />} />
+                  <Route path="profile" element={<CustomerProfile />} />
+                </Route>
 
-              <Route path="/provider" element={<ProviderLayout />}>
-                <Route index element={<ProviderOverview />} />
-                <Route path="services" element={<ProviderServices />} />
-                <Route path="requests" element={<ProviderRequests />} />
-                <Route path="availability" element={<ProviderAvailability />} />
-                <Route path="reviews" element={<ProviderReviews />} />
-                <Route path="notifications" element={<ProviderNotifications />} />
-                <Route path="profile" element={<ProviderProfile />} />
-              </Route>
+                <Route path="/provider" element={<ProviderLayout />}>
+                  <Route index element={<ProviderOverview />} />
+                  <Route path="services" element={<ProviderServices />} />
+                  <Route path="requests" element={<ProviderRequests />} />
+                  <Route path="availability" element={<ProviderAvailability />} />
+                  <Route path="reviews" element={<ProviderReviews />} />
+                  <Route path="notifications" element={<ProviderNotifications />} />
+                  <Route path="profile" element={<ProviderProfile />} />
+                </Route>
 
-              <Route path="/admin" element={<AdminLayout />}>
-                <Route index element={<AdminOverview />} />
-                <Route path="customers" element={<AdminCustomers />} />
-                <Route path="providers" element={<AdminProviders />} />
-                <Route path="approvals" element={<AdminApprovals />} />
-                <Route path="categories" element={<AdminCategories />} />
-                <Route path="complaints" element={<AdminComplaints />} />
-                <Route path="notifications" element={<AdminNotifications />} />
-                <Route path="profile" element={<AdminProfile />} />
-              </Route>
-            </Routes>
-          </AdminProvider>
-        </ProviderProvider>
-      </CustomerProvider>
+                <Route path="/admin" element={<AdminLayout />}>
+                  <Route index element={<AdminOverview />} />
+                  <Route path="customers" element={<AdminCustomers />} />
+                  <Route path="providers" element={<AdminProviders />} />
+                  <Route path="approvals" element={<AdminApprovals />} />
+                  <Route path="categories" element={<AdminCategories />} />
+                  <Route path="complaints" element={<AdminComplaints />} />
+                  <Route path="notifications" element={<AdminNotifications />} />
+                  <Route path="profile" element={<AdminProfile />} />
+                </Route>
+              </Routes>
+            </AdminProvider>
+          </ProviderProvider>
+        </CustomerProvider>
+      </AuthProvider>
     </ThemeProvider>
   )
 }
