@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 
 const MAX_FILE_SIZE = 2 * 1024 * 1024
+const ACCEPTED_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 
 export default function ImageUploadField({
   id,
@@ -10,6 +11,7 @@ export default function ImageUploadField({
   disabled = false,
   hint = 'JPG, PNG or WebP, up to 2 MB.',
   previewClassName = 'aspect-[4/3] w-36',
+  returnFile = false,
 }) {
   const inputRef = useRef(null)
   const [error, setError] = useState('')
@@ -19,8 +21,8 @@ export default function ImageUploadField({
     event.target.value = ''
     if (!file) return
 
-    if (!file.type.startsWith('image/')) {
-      setError('Please choose an image file.')
+    if (!ACCEPTED_TYPES.includes(file.type)) {
+      setError('Please choose a JPG, PNG or WebP image.')
       return
     }
 
@@ -30,6 +32,11 @@ export default function ImageUploadField({
     }
 
     setError('')
+    if (returnFile) {
+      onChange?.(file)
+      return
+    }
+
     const reader = new FileReader()
     reader.onload = () => onChange?.(String(reader.result || ''))
     reader.onerror = () => setError('Could not read the image. Please try another file.')
@@ -65,7 +72,7 @@ export default function ImageUploadField({
               ref={inputRef}
               id={id}
               type="file"
-              accept="image/*"
+              accept="image/jpeg,image/png,image/webp"
               className="sr-only"
               onChange={handleFileChange}
             />
@@ -81,7 +88,7 @@ export default function ImageUploadField({
                 type="button"
                 onClick={() => {
                   setError('')
-                  onChange?.('')
+                  onChange?.(returnFile ? null : '')
                 }}
                 className="cursor-pointer rounded-md border border-rose-200 px-3.5 py-1.5 text-xs font-semibold text-rose-600 transition hover:bg-rose-50"
               >

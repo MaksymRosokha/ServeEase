@@ -10,6 +10,9 @@ import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import org.springframework.web.multipart.MultipartException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.util.LinkedHashMap;
 import java.util.Locale;
@@ -56,6 +59,30 @@ public class GlobalExceptionHandler {
         log.warn("Registration failed: {}", exception.getMessage());
         return ResponseEntity.status(HttpStatus.CONFLICT)
                 .body(Map.of("error", "Email is already registered"));
+    }
+
+    @ExceptionHandler(InvalidAvatarException.class)
+    public ResponseEntity<Map<String, String>> handleInvalidAvatar(InvalidAvatarException exception) {
+        log.debug("Invalid avatar: {}", exception.getMessage());
+        return ResponseEntity.badRequest().body(Map.of("error", exception.getMessage()));
+    }
+
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    public ResponseEntity<Map<String, String>> handleMaxUploadSize(MaxUploadSizeExceededException exception) {
+        log.debug("Avatar upload exceeded maximum size");
+        return ResponseEntity.badRequest().body(Map.of("error", "Avatar must be 2 MB or smaller"));
+    }
+
+    @ExceptionHandler(MultipartException.class)
+    public ResponseEntity<Map<String, String>> handleMultipart(MultipartException exception) {
+        log.debug("Invalid multipart request");
+        return ResponseEntity.badRequest().body(Map.of("error", "Invalid multipart request"));
+    }
+
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ResponseEntity<Map<String, String>> handleNoResource(NoResourceFoundException exception) {
+        log.debug("Resource not found: {}", exception.getResourcePath());
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", "Not found"));
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)

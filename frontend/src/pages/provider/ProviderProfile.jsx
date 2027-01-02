@@ -88,7 +88,7 @@ export default function ProviderProfile() {
 
             {[
               { key: 'name', label: 'Full name', type: 'text' },
-              { key: 'email', label: 'Email', type: 'email' },
+              { key: 'email', label: 'Email', type: 'email', readOnly: true },
               { key: 'phone', label: 'Phone number', type: 'tel' },
               { key: 'service_area', label: 'Service area', type: 'text' },
             ].map((field) => (
@@ -99,13 +99,15 @@ export default function ProviderProfile() {
                 <input
                   type={field.type}
                   disabled={!editing}
+                  readOnly={field.readOnly}
+                  title={field.readOnly ? 'Email cannot be changed' : undefined}
                   value={form[field.key]}
                   onChange={(e) => setForm((p) => ({ ...p, [field.key]: e.target.value }))}
                   className={`w-full rounded-lg border px-3.5 py-2.5 text-sm outline-none transition ${
-                    editing
+                    editing && !field.readOnly
                       ? 'border-slate-300 bg-white focus:border-brand-500'
                       : 'border-slate-100 bg-surface text-slate-700'
-                  }`}
+                  } ${field.readOnly ? 'cursor-not-allowed' : ''}`}
                 />
               </div>
             ))}

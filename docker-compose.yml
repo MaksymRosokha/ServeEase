@@ -28,6 +28,14 @@ services:
       REVIEW_SERVICE_URL: ${REVIEW_SERVICE_URL}
       NOTIFICATION_SERVICE_URL: ${NOTIFICATION_SERVICE_URL}
 
+  frontend:
+    build: ./frontend
+    container_name: frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - api-gateway
+
   auth-service:
     build: ./auth-service
     container_name: auth-service
@@ -40,9 +48,13 @@ services:
       JWT_SECRET: ${JWT_SECRET}
       JWT_ACCESS_TTL_MINUTES: ${JWT_ACCESS_TTL_MINUTES}
       JWT_REFRESH_TTL_DAYS: ${JWT_REFRESH_TTL_DAYS}
+      AVATAR_STORAGE_DIR: /app/uploads/avatars
+    volumes:
+      - auth_uploads:/app/uploads
     depends_on:
       postgres:
         condition: service_healthy
 
 volumes:
   postgres_data:
+  auth_uploads:

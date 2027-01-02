@@ -7,6 +7,9 @@
 application-local.yml
 application-local.yaml
 
+# Uploaded files stored by auth-service during local development
+auth-service/uploads/
+
 # IDE files
 .idea/
 *.iml

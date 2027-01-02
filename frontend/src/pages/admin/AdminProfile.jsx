@@ -78,7 +78,7 @@ export default function AdminProfile() {
 
           {[
             { key: 'name', label: 'Full name', type: 'text' },
-            { key: 'email', label: 'Email', type: 'email' },
+            { key: 'email', label: 'Email', type: 'email', readOnly: true },
             { key: 'phone', label: 'Phone number', type: 'tel' },
           ].map((field) => (
             <div key={field.key}>
@@ -92,15 +92,17 @@ export default function AdminProfile() {
                 id={`admin-profile-${field.key}`}
                 type={field.type}
                 disabled={!editing}
+                readOnly={field.readOnly}
+                title={field.readOnly ? 'Email cannot be changed' : undefined}
                 value={form[field.key]}
                 onChange={(event) =>
                   setForm((prev) => ({ ...prev, [field.key]: event.target.value }))
                 }
                 className={`w-full rounded-lg border px-3.5 py-2.5 text-sm text-ink-900 outline-none transition ${
-                  editing
+                  editing && !field.readOnly
                     ? 'border-slate-300 bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-500/15'
                     : 'border-slate-100 bg-surface text-slate-700'
-                }`}
+                } ${field.readOnly ? 'cursor-not-allowed' : ''}`}
               />
             </div>
           ))}

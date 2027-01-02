@@ -11,9 +11,17 @@ spring:
     open-in-view: false
   flyway:
     enabled: true
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 3MB
 
 server:
   port: 8081
+
+storage:
+  avatar-dir: ${AVATAR_STORAGE_DIR}
+  avatar-url-prefix: /api/auth/avatars
 
 jwt:
   secret: ${JWT_SECRET}

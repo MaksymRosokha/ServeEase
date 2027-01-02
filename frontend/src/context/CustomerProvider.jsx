@@ -5,10 +5,30 @@ import {
   INITIAL_CUSTOMER_REVIEWS,
   INITIAL_CUSTOMER_USER,
 } from '../data/mockData'
+import { useAuth } from './AuthContext'
 import { CustomerContext } from './CustomerContext'
 
+function mapAuthCustomer(authUser) {
+  return {
+    id: authUser.id ?? authUser.email,
+    name: authUser.fullName || '',
+    email: authUser.email || '',
+    phone: authUser.phone || '',
+    address: authUser.address || '',
+    photo: authUser.avatarUrl || '',
+    role: authUser.role,
+    is_active: authUser.active,
+  }
+}
+
 export function CustomerProvider({ children }) {
-  const [user, setUser] = useState(INITIAL_CUSTOMER_USER)
+  const { user: authUser } = useAuth()
+  const isAuthenticatedCustomer = authUser?.role === 'CUSTOMER'
+  const [mockUser, setMockUser] = useState(INITIAL_CUSTOMER_USER)
+  const user = useMemo(
+    () => (isAuthenticatedCustomer ? mapAuthCustomer(authUser) : mockUser),
+    [isAuthenticatedCustomer, authUser, mockUser]
+  )
   const [bookings, setBookings] = useState(INITIAL_CUSTOMER_BOOKINGS)
   const [reviews, setReviews] = useState(INITIAL_CUSTOMER_REVIEWS)
   const [notifications, setNotifications] = useState(INITIAL_CUSTOMER_NOTIFICATIONS)
@@ -131,7 +151,7 @@ export function CustomerProvider({ children }) {
   }
 
   const updateProfile = (updates) => {
-    setUser((prev) => ({ ...prev, ...updates }))
+    setMockUser((prev) => ({ ...prev, ...updates }))
   }
 
   const value = {

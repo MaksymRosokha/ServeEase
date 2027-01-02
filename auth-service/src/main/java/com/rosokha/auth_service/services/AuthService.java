@@ -1,6 +1,7 @@
 package com.rosokha.auth_service.services;
 
 import com.rosokha.auth_service.exception.EmailAlreadyExistsException;
+import com.rosokha.auth_service.exception.InvalidAvatarException;
 import com.rosokha.auth_service.model.User;
 import com.rosokha.auth_service.model.UserRole;
 import com.rosokha.auth_service.model.dto.*;
@@ -16,8 +17,10 @@ import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.Locale;
+import java.util.Objects;
 
 @Service
 @Transactional
@@ -28,17 +31,20 @@ public class AuthService {
     private final JwtService jwtService;
     private final AuthenticationManager authenticationManager;
     private final RefreshTokenService refreshTokenService;
+    private final AvatarStorageService avatarStorageService;
 
     public AuthService(UserRepository userRepository,
                        PasswordEncoder passwordEncoder,
                        JwtService jwtService,
                        AuthenticationManager authenticationManager,
-                       RefreshTokenService refreshTokenService) {
+                       RefreshTokenService refreshTokenService,
+                       AvatarStorageService avatarStorageService) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
         this.authenticationManager = authenticationManager;
         this.refreshTokenService = refreshTokenService;
+        this.avatarStorageService = avatarStorageService;
     }
 
     public ResponseEntity<TokenResponse> login(LoginRequest request) {
@@ -87,7 +93,7 @@ public class AuthService {
                 .email(email)
                 .fullName(request.getFullName().trim())
                 .passwordHash(encodedPassword)
-                .phone(normalizePhone(request.getPhone()))
+                .phone(normalizeOptional(request.getPhone()))
                 .role(UserRole.CUSTOMER)
                 .build();
         User savedUser = userRepository.save(newUser);
@@ -96,11 +102,11 @@ public class AuthService {
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
-    private String normalizePhone(String phone) {
-        if (phone == null || phone.isBlank()) {
+    private String normalizeOptional(String value) {
+        if (value == null || value.isBlank()) {
             return null;
         }
-        return phone.trim();
+        return value.trim();
     }
 
 //    public ResponseEntity<ProviderResponse> registerProvider(RegisterProviderRequest request) {
@@ -130,13 +136,67 @@ public class AuthService {
     public ResponseEntity<MeResponse> getMe() {
         String email = SecurityContextHolder.getContext().getAuthentication().getName();
         log.debug("Fetching current user profile: email={}", email);
-        User user = userRepository.findByEmailIgnoreCase(email)
+        User user = findCurrentUser(email, "Fetching profile");
+        log.debug("Profile loaded: userId={}", user.getId());
+        return ResponseEntity.ok(toMeResponse(user));
+    }
+
+    public ResponseEntity<MeResponse> updateMe(UpdateMeRequest request) {
+        String email = SecurityContextHolder.getContext().getAuthentication().getName();
+        log.info("Updating current user profile: email={}", email);
+        User user = findCurrentUser(email, "Updating profile");
+
+        user.setFullName(request.getFullName().trim());
+        if (request.getPhone() != null) {
+            user.setPhone(normalizeOptional(request.getPhone()));
+        }
+        if (request.getAddress() != null) {
+            user.setAddress(normalizeOptional(request.getAddress()));
+        }
+
+        String previousAvatarUrl = user.getAvatarUrl();
+        if (request.getAvatarUrl() != null) {
+            String requestedAvatarUrl = normalizeOptional(request.getAvatarUrl());
+            if (requestedAvatarUrl == null) {
+                user.setAvatarUrl(null);
+            } else if (!avatarStorageService.existsByUrl(requestedAvatarUrl)) {
+                throw new InvalidAvatarException("Avatar file not found");
+            } else {
+                user.setAvatarUrl(requestedAvatarUrl);
+            }
+        }
+
+        User updatedUser = userRepository.save(user);
+        if (!Objects.equals(previousAvatarUrl, updatedUser.getAvatarUrl())) {
+            avatarStorageService.deleteIfManaged(previousAvatarUrl);
+        }
+
+        log.info("Profile updated: userId={}", updatedUser.getId());
+        return ResponseEntity.ok(toMeResponse(updatedUser));
+    }
+
+    public ResponseEntity<AvatarUploadResponse> uploadAvatar(MultipartFile file) {
+        String email = SecurityContextHolder.getContext().getAuthentication().getName();
+        User user = findCurrentUser(email, "Uploading avatar");
+
+        String avatarUrl = avatarStorageService.store(user.getId(), file);
+        log.info("Avatar uploaded: userId={}, avatarUrl={}", user.getId(), avatarUrl);
+
+        return ResponseEntity.ok(AvatarUploadResponse.builder()
+                .avatarUrl(avatarUrl)
+                .build());
+    }
+
+    private User findCurrentUser(String email, String action) {
+        return userRepository.findByEmailIgnoreCase(email)
                 .orElseThrow(() -> {
-                    log.warn("Fetching profile failed: User with email={} not found", email);
+                    log.warn("{} failed: User with email={} not found", action, email);
                     return new BadCredentialsException("User with email " + email + " not found");
                 });
+    }
 
-        MeResponse response = MeResponse.builder()
+    private MeResponse toMeResponse(User user) {
+        return MeResponse.builder()
                 .id(user.getId())
                 .email(user.getEmail())
                 .fullName(user.getFullName())
@@ -147,9 +207,6 @@ public class AuthService {
                 .active(user.isActive())
                 .createdAt(user.getCreatedAt())
                 .build();
-
-        log.debug("Profile loaded: userId={}", user.getId());
-        return ResponseEntity.ok(response);
     }
 
     public ResponseEntity<Void> logout(RefreshRequest request) {

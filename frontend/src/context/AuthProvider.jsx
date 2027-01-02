@@ -71,6 +71,19 @@ export function AuthProvider({ children }) {
     return data
   }
 
+  const updateProfile = async (payload) => {
+    const { data } = await api.put('/auth/me', payload)
+    setUser(data)
+    return data
+  }
+
+  const uploadAvatar = async (file) => {
+    const formData = new FormData()
+    formData.append('file', file)
+    const { data } = await api.post('/auth/me/avatar', formData)
+    return data.avatarUrl
+  }
+
   const logout = async () => {
     const refreshToken = getRefreshToken()
 
@@ -86,7 +99,15 @@ export function AuthProvider({ children }) {
     }
   }
 
-  const value = { user, loading, login, registerCustomer, logout }
+  const value = {
+    user,
+    loading,
+    login,
+    registerCustomer,
+    updateProfile,
+    uploadAvatar,
+    logout,
+  }
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

@@ -149,14 +149,14 @@ export default function DashboardLayout({
 
       {/* Main area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-20 items-center justify-between border-b border-ink-900/10 bg-surface/90 px-5 backdrop-blur-md lg:px-9">
+        <header className="sticky top-0 z-30 flex h-20 items-center justify-between gap-3 border-b border-ink-900/10 bg-surface/90 px-5 backdrop-blur-md lg:px-9">
           <span
             className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] overflow-hidden"
             aria-hidden="true"
           >
             <span className="animate-header-beam block h-full w-1/3 bg-gradient-to-r from-transparent via-brand-500/70 to-transparent" />
           </span>
-          <div className="flex items-center gap-3">
+          <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
@@ -178,7 +178,7 @@ export default function DashboardLayout({
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 sm:gap-3.5">
+          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3.5">
             <label className="hidden items-center gap-2 rounded-md border border-ink-900/15 bg-white px-3 py-1.5 text-xs font-medium text-slate-500 sm:inline-flex">
               <span className="hidden text-[10px] font-bold uppercase tracking-wider text-slate-400 md:inline">
                 View as
@@ -216,21 +216,23 @@ export default function DashboardLayout({
               )}
             </Link>
 
-            <div className="flex items-center gap-2.5 border-l border-ink-900/10 pl-3.5">
+            <div className="flex min-w-0 items-center gap-2.5 border-l border-ink-900/10 pl-3.5">
               {user.photo ? (
                 <img
                   src={user.photo}
                   alt={user.name}
-                  className="h-9 w-9 rounded-md object-cover"
+                  className="h-9 w-9 shrink-0 rounded-md object-cover"
                 />
               ) : (
-                <div className="flex h-9 w-9 items-center justify-center rounded-md bg-brand-500 text-xs font-bold text-white">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-brand-500 text-xs font-bold text-white">
                   {initials}
                 </div>
               )}
-              <div className="hidden leading-tight sm:block">
-                <p className="text-xs font-bold text-ink-950">{user.name}</p>
-                <p className="text-[11px] text-slate-500">{roleLabel}</p>
+              <div className="hidden min-w-0 max-w-[10rem] leading-tight sm:block lg:max-w-[14rem]">
+                <p className="truncate text-xs font-bold text-ink-950" title={user.name}>
+                  {user.name}
+                </p>
+                <p className="truncate text-[11px] text-slate-500">{roleLabel}</p>
               </div>
             </div>
           </div>

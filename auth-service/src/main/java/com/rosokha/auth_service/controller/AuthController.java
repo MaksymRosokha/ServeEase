@@ -7,8 +7,10 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -88,6 +90,36 @@ public class AuthController {
     @GetMapping("/me")
     public ResponseEntity<MeResponse> getMe() {
         return authService.getMe();
+    }
+
+
+    @Operation(
+            summary = "Update current user",
+            description = "Updates the profile of the currently authenticated user."
+    )
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Current user profile updated"),
+            @ApiResponse(responseCode = "400", description = "Validation failed"),
+            @ApiResponse(responseCode = "401", description = "Unauthorized")
+    })
+    @PutMapping("/me")
+    public ResponseEntity<MeResponse> updateMe(@Valid @RequestBody UpdateMeRequest request) {
+        return authService.updateMe(request);
+    }
+
+    @Operation(
+            summary = "Upload current user's avatar",
+            description = "Stores the avatar image and returns its URL. Send the returned URL in the profile update request to assign it."
+    )
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Avatar uploaded"),
+            @ApiResponse(responseCode = "400", description = "Invalid image or file too large"),
+            @ApiResponse(responseCode = "401", description = "Unauthorized")
+    })
+    @PostMapping(value = "/me/avatar", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<AvatarUploadResponse> uploadAvatar(
+            @RequestParam(value = "file", required = false) MultipartFile file) {
+        return authService.uploadAvatar(file);
     }
 
     @Operation(
